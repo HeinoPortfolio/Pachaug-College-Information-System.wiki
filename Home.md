@@ -26,9 +26,9 @@ This repository follows a structured, sequential documentation pipeline before w
 
 ## Core Architectural Pillars
 
-* **100% Offline-First:** Every query, validation rule, and reminder runs locally on the device with zero external APIs or ongoing operational costs.
-* **Dual-Engine Local Storage:** Structured academic hierarchies (**Terms → Courses → Assessments**) live in **SQLite**, while fast, unstructured study notes live in **Hive**.
-* **Future-Ready Extensibility:** Designed with clean repository interfaces to support future Role-Based Access Control (Admin views) and on-device Generative AI hooks.
+>  **100% Offline-First:** Every query, validation rule, and reminder runs locally on the device with zero external APIs or ongoing operational costs.
+>  **Dual-Engine Local Storage:** Structured academic hierarchies (**Terms → Courses → Assessments**) live in **SQLite**, while fast, unstructured study notes live in **Hive**. <br>
+>  **Future-Ready Extensibility:** Designed with clean repository interfaces to support future Role-Based Access Control (Admin views) and on-device Generative AI hooks.
 
 ---
 
