@@ -1,0 +1,14 @@
+# Test Plan & Traceability Matrix
+
+> **Status:** Placeholder
+
+## 1. Testing Strategy
+* **Unit Tests:** *(Repositories, business logic, GPA/date validation)*
+* **Widget Tests:** *(UI components and forms)*
+* **Integration Tests:** *(End-to-end offline workflows)*
+
+## 2. Requirements Traceability Matrix
+
+| Test Case ID | Test Type | Description | Maps to FR/NFR | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| TC-01 | Unit | *Placeholder* | FR-01 | Pending |
