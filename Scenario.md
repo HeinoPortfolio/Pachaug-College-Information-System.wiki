@@ -1,5 +1,3 @@
-# Scenario
-
 ### Morning
 * Leo sits down at his desk with a travel mug of coffee, staring blankly at a 10-page syllabus PDF on his laptop. It's the first official week of the Fall semester at Pachaug College. He opens his phone's calendar, trying to type in his class times, exam dates, and project milestones, but the interface feels clunky. He frowns, realizing he accidentally set his "Systems Architecture" project due date to a Sunday after the semester already ends. He sighs, hits delete, and mutters, "There has to be a better way to map this entire semester out without losing my mind."
 
