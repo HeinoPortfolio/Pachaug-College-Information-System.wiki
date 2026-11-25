@@ -1,10 +1,20 @@
 ### PCS-1.0 Documentation
 
 * **[Home](Home)**
-* **[Operational Scenario](Operational-Scenario)**
-* **[Business Requirements](Business-Requirements)**
-* **[Functional & Non-Functional Requirements](Functional-and-Non-Functional-Requirements)**
+* **[1. Project Charter](Project-Charter)**
+* **[2. Operational Scenario](Operational-Scenario)**
+* **[3. Business Requirements (BRD)](Business-Requirements)**
+* **[4. Software Requirements (SRS)](Software-Requirements-Specification)**
+* **[5. System Architecture & Design (SDD)](System-Architecture-and-Data-Design)**
+* **[6. Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)**
+
+---
+
+### Supporting Artifacts
+
 * **[Use Case Catalog (UC1–UC21)](Use-Case-Catalog)**
+
+---
 
 ---
 
