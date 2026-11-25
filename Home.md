@@ -13,7 +13,7 @@ This repository follows a structured, sequential documentation pipeline before w
 | Phase | Document | Primary Focus | Status |
 | :--- | :--- | :--- | :--- |
 | **01** | **[Project Charter](Project-Charter)** | Vision, target users, constraints, and V1 scope boundaries | 🟡 Skeleton Ready |
-| **02** | **[Operational Scenario](Operational-Scenario)** | Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
+| **02** | **[Project Scenario](Scenario)** | Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
 | **03** | **[Business Requirements (BRD)](Business-Requirements)** | Business objectives, capabilities (`BR-01`–`BR-07`), and ROI | 🟢 Complete |
 | **04** | **[Software Requirements (SRS)](Software-Requirements-Specification)** | Technical functional (`FR`) and non-functional (`NFR`) specs | ⚪ Planned |
 | **05** | **[System Architecture & Design (SDD)](System-Architecture-and-Data-Design)** | Layered Flutter architecture, SQLite ERD, and Hive schemas | ⚪ Planned |
