@@ -2,7 +2,7 @@
 
 * **[Home](Home)**
 * **[1. Project Charter](Project-Charter)**
-* **[2. Operational Scenario](Operational-Scenario)**
+* **[2. Project Scenario](Scenario)**
 * **[3. Business Requirements (BRD)](Business-Requirements)**
 * **[4. Software Requirements (SRS)](Software-Requirements-Specification)**
 * **[5. System Architecture & Design (SDD)](System-Architecture-and-Data-Design)**
