@@ -33,7 +33,7 @@ This repository follows a structured, sequential documentation pipeline before w
 ---
 
 ## Quick Links
-* **[Main Code Repository](../../tree/main)** – View source code, tests, and diagrams (`docs/diagrams/`).
+* **[Main Code Repository](../../tree/main)** – View source code and diagrams.
 * **[README.md](../../blob/main/README.md)** – Setup instructions and high-level project summary.
 
 
