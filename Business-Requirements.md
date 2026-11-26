@@ -4,7 +4,7 @@
 **Version:** 1.0 (Baselined)  
 **Effective Date:** November 26, 2026  
 **Status:** Phase 1 – Completed & Baselined  
-**Author / Business Analyst:** Matthew Heino 
+**Author / Business Analyst:** Matthew Heino  <br>
 **Upstream Input:** [Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario)  
 **Downstream Documents:** [Project Charter (`PACIS-CHARTER-001`)](Project-Charter) | [Software Requirements Specification (`PACIS-SRS-001`)](Software-Requirements-Specification)  
 
