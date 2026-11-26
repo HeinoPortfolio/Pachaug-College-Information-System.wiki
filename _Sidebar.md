@@ -12,12 +12,12 @@
 
 
 ---
-
-### Supporting Artifacts
+<details>
+<summary><strong> Supporting Artifacts </strong></summary>
 
 * **[Use Case Catalog (UC1–UC21)](Use-Case-Catalog)**
 
----
+</details>
 
 ---
 <details>
@@ -32,4 +32,4 @@
 
 ---
 
-* **[← Back to Code Repository](../../tree/main)**
+> **[← Back to Code Repository](../../tree/main)**
