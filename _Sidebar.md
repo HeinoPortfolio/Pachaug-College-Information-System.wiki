@@ -23,10 +23,10 @@
 <details>
 <summary><strong> Architecture & Design </strong></summary>
 
-* **[Domain Model](Domain-Model)**
-* **[Architecture Diagram](Architecture-Diagram)**
-* **[UI Wireframes & Prototypes](UI-Wireframes)**
-* **[Relational Schema & Security](Relational-Schema)**
+> **[Domain Model](Domain-Model)** <br>
+> **[Architecture Diagram](Architecture-Diagram)** <br>
+> **[UI Wireframes & Prototypes](UI-Wireframes)** <br>
+> **[Relational Schema & Security](Relational-Schema)** <br>
 
 </details>
 
