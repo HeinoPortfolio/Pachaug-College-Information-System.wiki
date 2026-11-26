@@ -3,7 +3,7 @@
 
 > **[Home](Home)** <br>
 > **[1. Project Charter](Project-Charter)** <br>
-> **[2. Project Scenario](Scenario)** <br>
+> **[2. Project Scenario](OPerational-Scenario)** <br>
 > **[3. Business Requirements (BRD)](Business-Requirements)** <br>
 > **[4. Software Requirements (SRS)](Software-Requirements-Specification)** <br> 
 > **[5. System Architecture & Design (SDD)](System-Architecture-and-Data-Design)** <br>
