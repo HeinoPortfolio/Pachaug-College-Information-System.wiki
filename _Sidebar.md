@@ -12,7 +12,7 @@
 
 
 ---
-<details>
+<details closed>
 <summary><strong> Supporting Artifacts </strong></summary>
 
 * **[Use Case Catalog (UC1–UC21)](Use-Case-Catalog)**
