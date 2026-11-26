@@ -1,3 +1,17 @@
+# Business Requirements Document (BRD): Pachaug College Information System (PaCIS)
+
+**Document ID:** PACIS-BRD-001  
+**Version:** 1.0 (Baselined)  
+**Effective Date:** November 26, 2026  
+**Status:** Phase 1 – Completed & Baselined  
+**Author / Business Analyst:** HeinoPortfolio  
+**Upstream Input:** [Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario)  
+**Downstream Documents:** [Project Charter (`PACIS-CHARTER-001`)](Project-Charter) | [Software Requirements Specification (`PACIS-SRS-001`)](Software-Requirements-Specification)  
+
+> **Document Purpose:** This Business Requirements Document translates the workflows and pain points identified in the Operational Scenario (`PACIS-OPS-001`) into formal, testable business objectives and high-level functional capabilities that govern the Project Charter (`PACIS-CHARTER-001`) and downstream Software Requirements Specification (`PACIS-SRS-001`).
+
+---
+
 # Business Requirements
 
 ## 1. Executive Summary & Core Requirement
