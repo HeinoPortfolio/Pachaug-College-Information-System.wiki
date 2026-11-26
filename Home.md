@@ -41,7 +41,7 @@ This repository follows a structured, sequential documentation pipeline before w
 ---
 
 ## Quick Links
-> **[Main Code Repository](../../tree/main)** – View source code and diagrams. <br>
-> **[README.md](../../blob/main/README.md)** – Setup instructions and high-level project summary.
+> **[Main Code Repository]()** – View source code and diagrams. (Not Available) <br>
+> **[README.md]()** – Setup instructions and high-level project summary. Not Available) 
 
 
