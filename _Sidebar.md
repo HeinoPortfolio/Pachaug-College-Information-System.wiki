@@ -1,5 +1,5 @@
 <details>
-<summary><strong>PCS-1.0 Documentation</strong></summary>
+<summary><strong>PaCIS Documentation</strong></summary>
 
 > **[Home](Home)** <br>
 > **[1. Project Charter](Project-Charter)** <br>
