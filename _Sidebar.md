@@ -32,4 +32,5 @@
 
 ---
 
-> **[← Back to Code Repository](../../tree/main)**
+> **[← Back to Code Repository](../../tree/main)** <br>
+> **[← Back to Main README](https://github.com/HeinoPortfolio/Pachaug-College-Information-System)**
