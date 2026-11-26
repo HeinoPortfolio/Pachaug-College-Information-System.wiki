@@ -42,6 +42,6 @@ This repository follows a structured, sequential documentation pipeline before w
 
 ## Quick Links
 > **[Main Code Repository]()** – View source code and diagrams. (Not Available) <br>
-> **[README.md]()** – Setup instructions and high-level project summary. Not Available) 
+> **[README.md](https://github.com/HeinoPortfolio/Pachaug-College-Information-System)** – Setup instructions and high-level project summary. Not Available) 
 
 
