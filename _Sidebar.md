@@ -1,4 +1,5 @@
-### PCS-1.0 Documentation
+<details>
+<summary><strong>PCS-1.0 Documentation</strong></summary>
 
 * **[Home](Home)**
 * **[1. Project Charter](Project-Charter)**
@@ -7,6 +8,8 @@
 * **[4. Software Requirements (SRS)](Software-Requirements-Specification)**
 * **[5. System Architecture & Design (SDD)](System-Architecture-and-Data-Design)**
 * **[6. Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)**
+</details>
+
 
 ---
 
