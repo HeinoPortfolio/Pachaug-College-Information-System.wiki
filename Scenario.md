@@ -1,3 +1,16 @@
+# Operational Scenario: Pachaug College Information System (PaCIS)
+
+**Document ID:** PACIS-OPS-001  
+**Version:** 1.0 (Baselined)  
+**Effective Date:** November 26, 2026  
+**Status:** Phase 1 – Completed & Baselined  
+**Author / Systems Analyst:** HeinoPortfolio  
+**Downstream Documents:** [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)  
+
+> **Document Purpose:** This Operational Scenario defines the end-to-end user environment, daily academic workflows, connectivity pain points, and target operational state that serve as the baseline input for the PaCIS Business Requirements Document (`PACIS-BRD-001`).
+
+---
+
 ### Morning
 > Leo sits down at his desk with a travel mug of coffee, staring blankly at a 10-page syllabus PDF on his laptop. It's the first official week of the Fall semester at Pachaug College. He opens his phone's calendar, trying to type in his class times, exam dates, and project milestones, but the interface feels clunky. He frowns, realizing he accidentally set his "Systems Architecture" project due date to a Sunday after the semester already ends. He sighs, hits delete, and mutters, "There has to be a better way to map this entire semester out without losing my mind."
 
