@@ -24,16 +24,22 @@ This repository follows a structured, sequential documentation pipeline before w
 
 ---
 
+
+
+
 ## Core Architectural Pillars
 
->  **100% Offline-First:** Every query, validation rule, and reminder runs locally on the device with zero external APIs or ongoing operational costs.
->  **Dual-Engine Local Storage:** Structured academic hierarchies (**Terms → Courses → Assessments**) live in **SQLite**, while fast, unstructured study notes live in **Hive**. <br>
->  **Future-Ready Extensibility:** Designed with clean repository interfaces to support future Role-Based Access Control (Admin views) and on-device Generative AI hooks.
+| Pillar | Architecture & Tech Stack | Engineering Impact |
+| :--- | :--- | :--- |
+| 🟢 **100% Offline-First** | Local query execution, validation rules, and background reminders. | **Zero latency** and **$0 ongoing cloud/API costs** with full functionality anywhere. |
+| 🟢 **Dual-Engine Storage** | **SQLite** for relational hierarchies (`Terms → Courses → Assessments`) + **Hive** for key-value study notes. | Pairs strict relational integrity with **sub-millisecond read/write speeds** for unstructured data. |
+| 🟢 **Modular Extensibility** | Decoupled **Repository Pattern** with abstract data interfaces. | Plug-and-play readiness for **Role-Based Access Control (RBAC)** and **on-device GenAI** without core rewrites. |
+
 
 ---
 
 ## Quick Links
-* **[Main Code Repository](../../tree/main)** – View source code and diagrams.
-* **[README.md](../../blob/main/README.md)** – Setup instructions and high-level project summary.
+> **[Main Code Repository](../../tree/main)** – View source code and diagrams. <br>
+> **[README.md](../../blob/main/README.md)** – Setup instructions and high-level project summary.
 
 
