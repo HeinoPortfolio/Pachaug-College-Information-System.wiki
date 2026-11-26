@@ -1,13 +1,13 @@
 <details>
 <summary><strong>PCS-1.0 Documentation</strong></summary>
 
-* **[Home](Home)**
-* **[1. Project Charter](Project-Charter)**
-* **[2. Project Scenario](Scenario)**
-* **[3. Business Requirements (BRD)](Business-Requirements)**
-* **[4. Software Requirements (SRS)](Software-Requirements-Specification)**
-* **[5. System Architecture & Design (SDD)](System-Architecture-and-Data-Design)**
-* **[6. Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)**
+> **[Home](Home)** <br>
+> **[1. Project Charter](Project-Charter)** <br>
+> **[2. Project Scenario](Scenario)** <br>
+> **[3. Business Requirements (BRD)](Business-Requirements)** <br>
+> **[4. Software Requirements (SRS)](Software-Requirements-Specification)** <br> 
+> **[5. System Architecture & Design (SDD)](System-Architecture-and-Data-Design)** <br>
+> **[6. Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** <br>
 </details>
 
 
