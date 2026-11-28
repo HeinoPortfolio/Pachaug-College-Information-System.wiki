@@ -1,7 +1,7 @@
 # Project Charter: Vision & Scope
 # Pachaug College Information System (PaCIS)
 
-**Project Charter:** Pachaug College Information System (PaCIS)  
+**Project Charter:**  Project Charter: Pachaug College Information System (PaCIS)
 **Document ID:** PACIS-CHARTER-001  
 **Version:** 1.0 (Baseline)  
 **Effective Date:** November 26, 2026  
@@ -62,7 +62,7 @@ Although PaCIS is built as a non-commercial portfolio system rather than an inst
 To prevent scope creep and preserve the 100% offline-first architectural guarantee, the following items are explicitly excluded from MVP v1.0:
 
 > 🟢 Cloud synchronization, multi-device backup, or remote database hosting (e.g., Firebase, AWS, REST APIs). <br>
-> 🟢External LMS integrations (Canvas, Blackboard, Moodle) or institutional SIS scraping. <br>
+> 🟢 External LMS integrations (Canvas, Blackboard, Moodle) or institutional SIS scraping. <br>
 > 🟢 Multi-user role-based access control (faculty, registrar, or administrator portals). <br>
 > 🟢 Real-time collaborative note editing or in-app peer messaging. <br>
 > 🟢 App Store / Google Play commercial publication and monetization features. <br>
