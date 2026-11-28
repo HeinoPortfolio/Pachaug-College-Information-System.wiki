@@ -1,6 +1,6 @@
 Welcome to the Pachaug-College-Information-System wiki!
 
-# Pachaug College School Info Application (PaCIS)
+# Pachaug College Information System (PaCIS)
 
 Welcome to the official project documentation for **PaCIS**—a self-contained, 100% offline-first Flutter mobile application designed to help college students organize academic terms, courses, assessments, and study notes without relying on slow portals or constant internet access. 
 
@@ -42,6 +42,6 @@ This repository follows a structured, sequential documentation pipeline before w
 
 ## Quick Links
 > **[Main Code Repository]()** – View source code and diagrams. (Not Available) <br>
-> **[README.md](https://github.com/HeinoPortfolio/Pachaug-College-Information-System)** – Setup instructions and high-level project summary. Not Available) 
+> **[README.md](https://github.com/HeinoPortfolio/Pachaug-College-Information-System)** – Setup instructions and high-level project summary. (Not Available) 
 
 
