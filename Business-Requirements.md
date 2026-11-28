@@ -12,8 +12,6 @@
 
 ---
 
-# Business Requirements
-
 ## 1. Executive Summary & Core Requirement
 Develop a self-contained academic scheduling application (**PCS-1.0 – Pachaug College Information System**) that optimizes student organization by structuring terms, courses, assessments, and notes into a strict local hierarchy, operating entirely offline to ensure instant access and zero ongoing operational costs.
 
