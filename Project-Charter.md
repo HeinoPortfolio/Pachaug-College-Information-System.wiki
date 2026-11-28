@@ -22,10 +22,10 @@ The Pachaug College Information System (PaCIS) addresses this gap by providing a
 ### 1.3 Portfolio & Engineering Rationale
 Although PaCIS is built as a non-commercial portfolio system rather than an institutional deployment, it is governed under full Software Development Life Cycle (SDLC) rigor. Its primary engineering purpose is to demonstrate end-to-end competency across:
 
-* **Business & Requirements Analysis:** Translating operational scenarios into traceable business and software requirements.
-* **Hybrid Local Data Engineering:** Designing a dual-engine persistence architecture combining relational modeling (SQLite) with high-speed document/key-value storage (Hive).
-* **Cross-Platform Mobile Engineering:** Implementing clean, layered architecture in Flutter/Dart with native OS integrations.
-* **Verification & Quality Assurance:** Enforcing requirements traceability and automated unit/widget testing.
+🟢 **Business & Requirements Analysis:** Translating operational scenarios into traceable business and software requirements. <br>
+🟢 **Hybrid Local Data Engineering:** Designing a dual-engine persistence architecture combining relational modeling (SQLite) with high-speed document/key-value storage (Hive). <br>
+🟢 **Cross-Platform Mobile Engineering:** Implementing clean, layered architecture in Flutter/Dart with native OS integrations. <br>
+🟢 **Verification & Quality Assurance:** Enforcing requirements traceability and automated unit/widget testing. <br>
 
 ---
 
@@ -44,28 +44,28 @@ Although PaCIS is built as a non-commercial portfolio system rather than an inst
 ## 3. Scope Definition & Boundaries
 
 ### 3.1 In-Scope Deliverables (MVP v1.0)
-* **Documentation & Governance Suite (GitHub Wiki):**
-  * Operational Scenario (`PACIS-OPS-001`)
-  * Business Requirements Document (`PACIS-BRD-001`)
-  * Project Charter (`PACIS-CHARTER-001`)
-  * Software Requirements Specification (`PACIS-SRS-001`)
-  * System Architecture & Data Design (`PACIS-SDD-001`)
-  * Test Plan & Requirements Traceability Matrix (`PACIS-QA-001`)
-* **Local Profile & Access Control:** Device-local student profile initialization (name, major/program, active semester selection) and optional local PIN/privacy lock without remote authentication.
-* **Academic Hierarchy & Syllabus Management (SQLite):** Full CRUD operations for Semesters, Courses (course code, title, instructor, credit hours, meeting days/times, room), and Assessments/Deliverables (exams, quizzes, assignments, projects, due dates, weight percentages, completion status).
-* **Timeline & Weekly Deadline Filtering:** Chronological dashboard filtering upcoming assessments by current week, next 7 days, course, and completion status.
-* **Study Notes & Native Sharing (Hive + OS Intent):** Fast creation, tagging, editing, and deletion of course-linked lecture notes stored in Hive, with one-tap export to the device's native email client.
-* **Native Platform Integrations:** Local OS push notifications for upcoming assessment deadlines and native calendar date/time pickers.
-* **Automated Verification Suite:** Unit tests for repositories, models, and state logic; widget tests for primary user screens and forms.
+
+| Deliverable | Scope Details |
+| :--- | :--- |
+| **Documentation & Governance Suite (GitHub Wiki)** | Operational Scenario (`PACIS-OPS-001`), Business Requirements Document (`PACIS-BRD-001`), Project Charter (`PACIS-CHARTER-001`), Software Requirements Specification (`PACIS-SRS-001`), System Architecture & Data Design (`PACIS-SDD-001`), and Test Plan & Requirements Traceability Matrix (`PACIS-QA-001`). |
+| **Local Profile & Access Control** | Device-local student profile initialization (name, major/program, active semester selection) and optional local PIN/privacy lock without remote authentication. |
+| **Academic Hierarchy & Syllabus Management (SQLite)** | Full CRUD operations for Semesters, Courses (course code, title, instructor, credit hours, meeting days/times, room), and Assessments/Deliverables (exams, quizzes, assignments, projects, due dates, weight percentages, completion status). |
+| **Timeline & Weekly Deadline Filtering** | Chronological dashboard filtering upcoming assessments by current week, next 7 days, course, and completion status. |
+| **Study Notes & Native Sharing (Hive + OS Intent)** | Fast creation, tagging, editing, and deletion of course-linked lecture notes stored in Hive, with one-tap export to the device's native email client. |
+| **Native Platform Integrations** | Local OS push notifications for upcoming assessment deadlines and native calendar date/time pickers. |
+| **Automated Verification Suite** | Unit tests for repositories, models, and state logic; widget tests for primary user screens and forms. |
+
+
+
 
 ### 3.2 Out-of-Scope Exclusions (Deferred / Non-Goals)
 To prevent scope creep and preserve the 100% offline-first architectural guarantee, the following items are explicitly excluded from MVP v1.0:
 
-* Cloud synchronization, multi-device backup, or remote database hosting (e.g., Firebase, AWS, REST APIs).
-* External LMS integrations (Canvas, Blackboard, Moodle) or institutional SIS scraping.
-* Multi-user role-based access control (faculty, registrar, or administrator portals).
-* Real-time collaborative note editing or in-app peer messaging.
-* App Store / Google Play commercial publication and monetization features.
+> 🟢 Cloud synchronization, multi-device backup, or remote database hosting (e.g., Firebase, AWS, REST APIs). <br>
+> 🟢External LMS integrations (Canvas, Blackboard, Moodle) or institutional SIS scraping. <br>
+> 🟢 Multi-user role-based access control (faculty, registrar, or administrator portals). <br>
+> 🟢 Real-time collaborative note editing or in-app peer messaging. <br>
+> 🟢 App Store / Google Play commercial publication and monetization features. <br>
 
 ---
 
@@ -87,17 +87,17 @@ Because PaCIS is an individual engineering project modeled on enterprise governa
 ## 5. Technical Architecture & Governance Constraints
 
 ### 5.1 Approved Technology Stack
-* **Application Framework:** Flutter (latest stable SDK) & Dart (null-safe)
-* **Relational Persistence Engine:** SQLite via `sqflite` (normalized tables, indexed foreign keys, parameterized queries)
-* **NoSQL / Key-Value Engine:** Hive via `hive` & `hive_flutter` (typed adapters for lecture notes and lightweight app settings)
-* **State Management:** Layered reactive state management decoupled from data access layers
-* **Native Device Services:** Local notifications plugin (`flutter_local_notifications`), native date/time pickers, and native email/share launcher (`url_launcher` / `share_plus`)
-* **Version Control & CI:** Git & GitHub (`main` branch protected by clean commit history and automated test verification)
+⚪  **Application Framework:** Flutter (latest stable SDK) & Dart (null-safe) <br>
+⚪  **Relational Persistence Engine:** SQLite via `sqflite` (normalized tables, indexed foreign keys, parameterized queries) <br>
+⚪  **NoSQL / Key-Value Engine:** Hive via `hive` & `hive_flutter` (typed adapters for lecture notes and lightweight app settings) <br>
+⚪  **State Management:** Layered reactive state management decoupled from data access layers <br>
+⚪  **Native Device Services:** Local notifications plugin (`flutter_local_notifications`), native date/time pickers, and native email/share launcher (`url_launcher` / `share_plus`)<br>
+⚪  **Version Control & CI:** Git & GitHub (`main` branch protected by clean commit history and automated test verification) <br>
 
 ### 5.2 Architectural & Design Constraints
-* **Zero Network Calls:** The application manifest/permissions shall require no internet permission for core functionality.
-* **Referential Integrity Across Dual Engines:** Because SQLite enforces relational foreign keys while Hive operates as an independent key-value store, deleting a Course or Semester in SQLite must trigger a coordinated cleanup of associated Note entries in Hive through a unified repository/service boundary.
-* **Testability Mandate:** No direct `sqflite` or Hive calls are permitted inside UI widget files; all data access must flow through abstract repository interfaces to support mock/in-memory testing.
+⚪  **Zero Network Calls:** The application manifest/permissions shall require no internet permission for core functionality. <br>
+⚪  **Referential Integrity Across Dual Engines:** Because SQLite enforces relational foreign keys while Hive operates as an independent key-value store, deleting a Course or Semester in SQLite must trigger a coordinated cleanup of associated Note entries in Hive through a unified repository/service boundary. <br>
+⚪  **Testability Mandate:** No direct `sqflite` or Hive calls are permitted inside UI widget files; all data access must flow through abstract repository interfaces to support mock/in-memory testing. <br>
 
 ---
 
