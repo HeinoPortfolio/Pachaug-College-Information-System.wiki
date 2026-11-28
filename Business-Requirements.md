@@ -18,10 +18,10 @@
 Develop a self-contained academic scheduling application (**PCS-1.0 – Pachaug College Information System**) that optimizes student organization by structuring terms, courses, assessments, and notes into a strict local hierarchy, operating entirely offline to ensure instant access and zero ongoing operational costs.
 
 ## 2. Business Objectives
-> * **Eliminate Portal Dependency:** Provide students with instant, reliable access to their semester schedule, course details, and exam types in areas with poor or no cellular reception (e.g., campus basements).
-> * **Reduce Academic Stress & Missed Deadlines:** Replace scattered sticky notes and clunky general-purpose calendars with a clean, chronological timeline and date-based reminders.
-> * **Zero Ongoing Operational Cost:** Operate 100% locally on the user's device without cloud servers, external APIs, or subscription fees.
-> * **Ensure Data Privacy & Integrity:** Protect student data behind a local encrypted profile while enforcing strict parent-child data relationships (Terms → Courses → Assessments/Notes) and providing local backup exports.
+🟣 **Eliminate Portal Dependency:** Provide students with instant, reliable access to their semester schedule, course details, and exam types in areas with poor or no cellular reception (e.g., campus basements). <br>
+🟣 **Reduce Academic Stress & Missed Deadlines:** Replace scattered sticky notes and clunky general-purpose calendars with a clean, chronological timeline and date-based reminders. <br>
+🟣 **Zero Ongoing Operational Cost:** Operate 100% locally on the user's device without cloud servers, external APIs, or subscription fees. <br>
+🟣 **Ensure Data Privacy & Integrity:** Protect student data behind a local encrypted profile while enforcing strict parent-child data relationships (Terms → Courses → Assessments/Notes) and providing local backup exports. <br>
 
 ## 3. High-Level Business Capabilities
 
