@@ -10,7 +10,7 @@
 
 **Author / Systems Analyst:** Matthew Heino
 
-**Downstream Documents:** [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)  
+**Related Documents:** [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)  
 
 > **Document Purpose:** This Operational Scenario defines the end-to-end user environment, daily academic workflows, connectivity pain points, and target operational state that serve as the baseline input for the PaCIS Business Requirements Document (`PACIS-BRD-001`).
 
