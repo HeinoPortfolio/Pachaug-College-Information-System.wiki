@@ -2,12 +2,14 @@
 <summary><strong>PaCIS Documentation</strong></summary>
 
 > **[Home](Home)** <br>
-> **[1. Project Charter](Project-Charter)** <br>
-> **[2. Operational Scenario](OPerational-Scenario)** <br>
-> **[3. Business Requirements (BRD)](Business-Requirements)** <br>
-> **[4. Software Requirements (SRS)](Software-Requirements-Specification)** <br> 
-> **[5. System Architecture & Design (SDD)](System-Architecture-and-Data-Design)** <br>
-> **[6. Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** <br>
+> **[1. Business Case](Business-Case%3A-Pachaug-College-Information-System)** <br>
+> **[2. Project Charter](Project-Charter)** <br>
+> **[3. Operational Scenario](Operational-Scenario)** <br>
+> **[4. Business Requirements (BRD)](Business-Requirements)** <br>
+> **[5. Software Requirements (SRS)](Software-Requirements-Specification)** <br> 
+> **[6. System Architecture & Design (SDD)](System-Architecture-and-Data-Design)** <br>
+> **[7. Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** <br>
+
 </details>
 
 
