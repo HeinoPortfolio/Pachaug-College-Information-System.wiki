@@ -14,12 +14,13 @@ This repository follows a structured, sequential documentation pipeline before w
 
 | Phase | Document | Primary Focus | Status |
 | :--- | :--- | :--- | :--- |
-| **01** | **[Project Charter](Project-Charter)** | Vision, target users, constraints, and V1 scope boundaries | 🟢 Complete  |
-| **02** | **[Project Scenario](OPerational-Scenario)** | Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
-| **03** | **[Business Requirements (BRD)](Business-Requirements)** | Business objectives, capabilities (`BR-01`–`BR-07`), and ROI | 🟢 Complete |
-| **04** | **[Software Requirements (SRS)](Software-Requirements-Specification)** | Technical functional (`FR`) and non-functional (`NFR`) specs | 🟡 Skeleton Ready |
-| **05** | **[System Architecture & Design (SDD)](System-Architecture-and-Data-Design)** | Layered Flutter architecture, SQLite ERD, and Hive schemas | 🟡 Skeleton Ready  |
-| **06** | **[Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** | Unit/widget/integration strategy mapped to requirements | 🟡 Skeleton Ready |
+| **01** | **[Business Case](Business-Case%3A-Pachaug-College-Information-System)** | Vision, target users, constraints, and V1 scope boundaries | 🟢 Complete  |
+| **02** | **[Project Charter](Project-Charter)** | Vision, target users, constraints, and V1 scope boundaries | 🟢 Complete  |
+| **03** | **[Project Scenario](Operational-Scenario)** | Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
+| **04** | **[Business Requirements (BRD)](Business-Requirements)** | Business objectives, capabilities (`BR-01`–`BR-07`), and ROI | 🟢 Complete |
+| **05** | **[Software Requirements (SRS)](Software-Requirements-Specification)** | Technical functional (`FR`) and non-functional (`NFR`) specs | 🟡 Skeleton Ready |
+| **06** | **[System Architecture & Design (SDD)](System-Architecture-and-Data-Design)** | Layered Flutter architecture, SQLite ERD, and Hive schemas | 🟡 Skeleton Ready  |
+| **07** | **[Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** | Unit/widget/integration strategy mapped to requirements | 🟡 Skeleton Ready |
 
 ### Supporting Reference Artifacts
 > **[Use Case Catalog (UC1–UC21)](Use-Case-Catalog)** – Detailed actor-system interactions supporting the SRS.
