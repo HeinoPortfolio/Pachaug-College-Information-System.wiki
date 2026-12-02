@@ -1,3 +1,5 @@
+<img src="https://github.com/HeinoPortfolio/Pachaug-College-Information-System/blob/main/Resources/Resources/Banner.png" alt="Pachaug College Information System Banner" width="100%">
+
 # Software Requirements Specification (SRS): Pachaug College Information System (PaCIS)
 
 **Document ID:** PACIS-SRS-001  
