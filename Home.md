@@ -4,7 +4,7 @@ Welcome to the Pachaug-College-Information-System wiki!
 
 Welcome to the official project documentation for **PaCIS**—a self-contained, 100% offline-first Flutter mobile application designed to help college students organize academic terms, courses, assessments, and study notes without relying on slow portals or constant internet access. 
 
-ℹ️ This is a personal portfolio project and is not intended for production use. It is designed to demonstrate technical skills and project lifecycle management across multiple disciplines. 
+ℹ️ **About This Project:** PaCIS is a personal portfolio showcase engineered to demonstrate full-lifecycle software development, system architecture, and UX planning. While built as a demonstration project rather than a live production service, all features and documentation reflect production-level design standards.
 
 ---
 
