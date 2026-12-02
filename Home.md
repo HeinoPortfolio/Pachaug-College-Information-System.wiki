@@ -15,7 +15,7 @@ Welcome to the official project documentation for **PaCIS**—a self-contained, 
 
 ## Pre-Code Documentation Pipeline
 
-This repository follows a structured, sequential documentation pipeline before writing application code. Track our progress and explore each phase below:
+This repository follows a structured, sequential documentation pipeline before writing application code. Track the progress and explore each phase below:
 
 | Phase | Document | Primary Focus | Status |
 | :--- | :--- | :--- | :--- |
