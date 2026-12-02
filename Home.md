@@ -23,6 +23,7 @@ This repository follows a structured, sequential documentation pipeline before w
 | **07** | **[Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** | Unit/widget/integration strategy mapped to requirements | 🟡 Skeleton Ready |
 
 ### Supporting Reference Artifacts
+> **[Leo Persona](Leo-Persona)** – Use case persona for Leo the university  student. <br>
 > **[Use Case Catalog (UC1–UC21)](Use-Case-Catalog)** – Detailed actor-system interactions supporting the SRS.
 
 ---
