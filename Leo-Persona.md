@@ -1,4 +1,15 @@
-# User Persona: Leo Vance
+# User Persona: Leo
+
+<table>
+<tr>
+    <td width="240" valign="top">
+
+![Leo Vance](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/blob/main/Resources/Resources/Leo_persona.jpg?raw=true)
+
+</td>
+ 
+ </tr>
+</table>
 
 ## Attributes and Details
 
