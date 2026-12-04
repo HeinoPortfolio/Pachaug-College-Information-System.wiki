@@ -21,7 +21,7 @@ This repository follows a structured, sequential documentation pipeline before w
 | :--- | :--- | :--- | :--- |
 | **01** | **[Business Case](Business-Case%3A-Pachaug-College-Information-System)** | Problem statement, strategic justification, feasibility, and value proposition | 🟢 Complete  |
 | **02** | **[Project Charter](Project-Charter)** | Vision, target users, constraints, and V1 scope boundaries | 🟢 Complete  |
-| **03** | **[Project Scenario](Operational-Scenario)** | Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
+| **03** | **[Operational Scenario](Operational-Scenario)** | Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
 | **04** | **[Business Requirements (BRD)](Business-Requirements)** | Business objectives, capabilities (`BR-01`–`BR-07`), and ROI | 🟢 Complete |
 | **05** | **[Software Requirements (SRS)](Software-Requirements-Specification)** | Technical functional (`FR`) and non-functional (`NFR`) specs | 🟢 Complete|
 | **06** | **[System Architecture & Design (SDD)](System-Architecture-and-Data-Design)** | Layered Flutter architecture, SQLite ERD, and Hive schemas | 🟡 Skeleton Ready  |
