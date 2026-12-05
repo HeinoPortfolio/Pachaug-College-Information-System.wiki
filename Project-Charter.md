@@ -38,8 +38,7 @@ Although PaCIS is built as a non-commercial portfolio system rather than an inst
 | **OBJ-01** | Offline Autonomy | Eliminate all runtime dependencies on external APIs, authentication servers, or internet connectivity. | 100% of core user workflows execute with zero errors in Airplane Mode / offline test environments; cold-start load time ≤ 1.5s. |
 | **OBJ-02** | Dual-Engine Persistence | Implement clean separation between structured relational academic data and unstructured note data. | Relational schema (`Semesters`, `Courses`, `Assessments`, `ClassSchedules`) implemented in SQLite with foreign-key integrity; study notes and user preferences persisted in Hive boxes with automated cross-store cleanup. |
 | **OBJ-03** | Academic Workflow Utility | Provide actionable deadline visibility, reminders, and peer note sharing. | Weekly deadline filter accurately queries and sorts upcoming assessments; local OS notifications fire on scheduled lead times; native email share intent populates subject and note body cleanly. |
-| **OBJ-04** | SDLC Documentation Rigor | Complete and baseline all pre-code engineering artifacts prior to writing application code. | Business Case, Project Charter, Operational Scenario, BRD, SRS, SDD, and Test Plan & Traceability Matrix published in the GitHub Wiki with 100% bidirectional requirement ID traceability.
-|
+| **OBJ-04** | SDLC Documentation Rigor | Complete and baseline all pre-code engineering artifacts prior to writing application code. | Business Case, Project Charter, Operational Scenario, BRD, SRS, SDD, and Test Plan & Traceability Matrix published in the GitHub Wiki with 100% bidirectional requirement ID traceability.|
 | **OBJ-05** | Code Quality & Testability | Enforce modular architecture and automated verification. | Business logic, state management, and repository layers decoupled from UI widgets; ≥ 80% automated unit and widget test coverage via `flutter_test` with zero critical lint warnings. |
 
 ---
