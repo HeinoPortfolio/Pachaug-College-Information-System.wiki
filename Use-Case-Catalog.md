@@ -4,10 +4,10 @@
 # Use Case Catalog (UC1–UC21): Pachaug College Information System (PaCIS)
 
 **Document ID:** PACIS-UC-001 
-**Version:** 1.0 (Draft)
+**Version:** 1.0 (Draft) <br>
 **Author:** Matthew Heino  <br>
-**Upstream Inputs:** PACIS-BRD-001, PACIS-OPS-001
-**Downstream Documents:** PACIS-SRS-001, PACIS-QA-001  
+**Upstream Inputs:** PACIS-BRD-001, PACIS-OPS-001 <br>
+**Downstream Documents:** PACIS-SRS-001, PACIS-QA-001  <br> 
 
 ## 1. Use Case Summary Index
 
@@ -17,6 +17,10 @@
 | **UC2** | Create Academic Term | Student (Leo) | SQLite | BR-02, BR-03, FR-04, FR-05 |
 | **UC3** | View & Update Academic Term | Student (Leo) | SQLite | BR-02, BR-03, FR-05, FR-06 |
 | **UC4** | Delete Academic Term | Student (Leo) | SQLite | BR-02, FR-07 |
+| **UC5** | Add Course to Term | Student (Leo) | SQLite | BR-02, BR-03, FR-08, FR-09 |
+| **UC6** | View & Update Course | Student (Leo) | SQLite & Hive | BR-02, BR-03, FR-09, FR-10 |
+| **UC7** | Delete Course (Cascading Cleanup) | Student (Leo) | SQLite & Hive | BR-02, FR-11, NFR-03 |
+| **UC8** | Add Assessment to Course | Student (Leo) | SQLite | BR-02, BR-03, FR-12, FR-13 |
 | *UC2–UC21* | *[Refer to full documentation for remaining use cases]* | *Various* | *SQLite / Hive* | *BR/FR Traceability* |
 
 ## 2. Detailed Use Case Specifications
@@ -164,6 +168,162 @@
 #### Postconditions
 * **Success:** The empty Academic Term record is permanently removed from SQLite.
 * **Failure:** The Academic Term record and all linked Courses remain intact in SQLite.
+
+</details>
+
+### 2.3 Course Management
+
+<details>
+<summary><b>UC5: Add Course to Term</b></summary>
+<br>
+
+| Attribute | Details |
+| :--- | :--- |
+| **Primary Actor** | Student (Leo) |
+| **Secondary Actor** | Local SQLite Persistence Engine, Native OS Date Picker |
+| **Traces To** | `BR-02`, `BR-03`, `FR-08`, `FR-09`, `NFR-01` |
+| **UI Wireframe** | *TBD (Legacy Reference: Figures 8–10 – Term Details & Add a Course)* |
+
+**Goal:** Create and assign a new course under a parent academic term in SQLite while enforcing term date boundaries.
+
+#### Preconditions
+1. The Student is authenticated and viewing the **Term Details Screen** for an existing Academic Term.
+2. At least one parent Academic Term exists in SQLite (courses cannot be created without a parent term).
+
+#### Basic Flow
+1. On the Term Details Screen, the Student taps the **Add (+)** icon to open the Add a Course Screen.
+2. The Student enters the **Course Title**.
+3. The Student taps **Start Date**, selects a date from the native OS date picker, and confirms.
+4. The Student taps **End Date**, selects a date from the native OS date picker, and confirms.
+5. The Student selects a **Course Status** (e.g., *In Progress*, *Completed*, *Dropped*, *Plan to Take*).
+6. The Student enters or selects the **Instructor** details (name, phone number, email).
+7. The Student taps the **Save** icon.
+8. The system validates that all required fields are filled, the Course End Date does not precede the Start Date, and both dates fall inclusively within the parent Term's Start and End Dates.
+9. The system inserts the Course record into SQLite with a foreign-key link to the parent Term and returns to the Term Details Screen displaying the new Course.
+
+#### Alternative & Exception Flows
+* **8a. Missing Required Fields (`FR-08`):** One or more required fields (title, dates, status, or instructor) are blank. The system blocks saving, displays a validation error message, and stays on the Add a Course Screen.
+* **8b. Course Dates Outside Term Boundaries (`FR-09`):** The Course Start Date is earlier than the parent Term's Start Date, the Course End Date is later than the parent Term's End Date, or the Course End Date precedes its Start Date. The system rejects the entry, displays a date boundary error message, and stays on the Add a Course Screen.
+* **7a. Set Course Notification During Creation (`UC14`):** Before or after saving, the Student taps the **Notification** icon to launch **UC14 (Schedule Course or Assessment Notification)** for the course's start and/or end dates.
+* **2a. Cancel Creation:** The Student taps the **Back** arrow before saving. The system discards unsaved inputs and returns to the Term Details Screen.
+
+#### Postconditions
+* **Success:** A new Course record is saved in SQLite under the parent Term and is visible on both the Term Details Screen and the All Courses Screen.
+* **Failure:** No Course record is written to SQLite.
+
+</details>
+<details>
+<summary><b>UC6: View & Update Course</b></summary>
+<br>
+
+| Attribute | Details |
+| :--- | :--- |
+| **Primary Actor** | Student (Leo) |
+| **Secondary Actor** | Local SQLite Engine, Local Hive Engine, Native OS Date Picker |
+| **Traces To** | `BR-02`, `BR-03`, `FR-09`, `FR-10`, `NFR-01` |
+| **UI Wireframe** | *TBD (Legacy Reference: Figures 11–12 – Update Course & Course Details)* |
+
+**Goal:** View a course's full syllabus details (including associated assessments and study notes) or update its attributes in SQLite while maintaining parent term date boundaries.
+
+#### Preconditions
+1. The Student is authenticated and viewing either the **All Courses Screen** (via the main navigation menu) or the **Term Details Screen**.
+2. At least one Course record exists in SQLite.
+
+#### Basic Flow
+1. The Student locates the target Course card and taps its **Options (⋮)** icon.
+2. The Student selects **Update Course** from the menu to open the Update Course Screen, pre-populated with the Course's current title, dates, status, and instructor details.
+3. The Student edits any required fields (title, start/end dates via the native OS date picker, status, or instructor details).
+4. The Student taps the **Save** icon.
+5. The system validates that no required fields are blank, the Course End Date does not precede its Start Date, and both dates remain inclusively within the parent Term's Start and End Dates.
+6. The system updates the Course record in SQLite and returns to the previous screen, displaying the updated Course card.
+
+#### Alternative & Exception Flows
+* **2a. View Course Details Only (`FR-10`):** Instead of Update Course, the Student selects **View Course Details** from the options menu. The system retrieves the Course record and its child Assessments from SQLite, fetches associated Study Notes from Hive, and displays them together on the Course Details Screen.
+* **5a. Missing Required Fields (`FR-10`):** One or more required fields are cleared before saving. The system blocks the update, displays a validation error message, and stays on the Update Course Screen.
+* **5b. Course Dates Outside Term Boundaries (`FR-09`):** The updated Course dates fall outside the parent Term's Start/End Dates or the End Date precedes the Start Date. The system rejects the update, displays a boundary error message, and stays on the Update Course Screen.
+* **4a. Set Course Notification (`UC14`):** From the Update Course Screen or Course card menu, the Student taps the **Notification** icon to launch **UC14 (Schedule Course or Assessment Notification)**.
+* **3a. Cancel Edit:** The Student taps the **Back** arrow before saving. The system discards unsaved edits and returns to the previous screen.
+
+#### Postconditions
+* **Success:** The Course record in SQLite reflects the updated information, and all associated Assessments and Study Notes remain linked.
+* **Failure:** The existing Course record in SQLite remains unchanged.
+
+</details>
+
+<details>
+<summary><b>UC7: Delete Course (Cascading Cross-Store Cleanup)</b></summary>
+<br>
+
+| Attribute | Details |
+| :--- | :--- |
+| **Primary Actor** | Student (Leo) |
+| **Secondary Actor** | Local SQLite Engine, Local Hive Engine |
+| **Traces To** | `BR-02`, `FR-11`, `NFR-01`, `NFR-03` |
+| **UI Wireframe** | *TBD (Legacy Reference: Page 12 – Course Card Options Menu)* |
+
+**Goal:** Remove a course from the schedule while automatically deleting its child assessments in SQLite and cleaning up all associated study notes in Hive to prevent orphaned records.
+
+#### Preconditions
+1. The Student is authenticated and viewing either the **All Courses Screen** or the **Term Details Screen**.
+2. At least one Course record exists in SQLite.
+
+#### Basic Flow
+1. The Student locates the target Course card and taps its **Options (⋮)** icon.
+2. The Student selects **Delete** from the options menu.
+3. The system initiates a coordinated delete operation through the abstract repository layer.
+4. The system deletes the Course record and all cascading child Assessment records from SQLite via foreign-key constraints.
+5. The system queries the Hive study notes box for all notes linked to the deleted Course ID and removes them.
+6. The system displays a confirmation message and refreshes the screen without the deleted Course card.
+
+#### Alternative & Exception Flows
+* **3a. Cancel Deletion (Optional Confirmation):** If a confirmation prompt is displayed before deletion, the Student taps **Cancel**. The system aborts the operation and leaves the Course, Assessments, and Study Notes intact.
+* **5a. Hive Cleanup Interruption (`RSK-01` / `NFR-03`):** If an unexpected local write error occurs during Hive cleanup, the repository logs the failure and retries the purge on next initialization so zero orphaned notes remain accessible.
+
+#### Postconditions
+* **Success:** The Course and its child Assessments are permanently removed from SQLite, and zero orphaned Study Notes remain in Hive.
+* **Failure:** The Course, Assessments, and Study Notes remain intact across both local storage engines.
+
+</details>
+
+### 2.4 Assessment Management
+
+<details>
+<summary><b>UC8: Add Assessment to Course</b></summary>
+<br>
+
+| Attribute | Details |
+| :--- | :--- |
+| **Primary Actor** | Student (Leo) |
+| **Secondary Actor** | Local SQLite Persistence Engine, Native OS Date Picker |
+| **Traces To** | `BR-02`, `BR-03`, `FR-12`, `FR-13`, `NFR-01` |
+| **UI Wireframe** | *TBD (Legacy Reference: Figures 12–14 – Course Details & Add an Assessment)* |
+
+**Goal:** Create and assign a new graded assessment (such as an exam, quiz, or project) under a parent course in SQLite while enforcing date validity.
+
+#### Preconditions
+1. The Student is authenticated and viewing the **Course Details Screen** for an existing Course.
+2. At least one parent Course exists in SQLite.
+
+#### Basic Flow
+1. On the Course Details Screen, the Student taps the **Options (⋮)** icon and selects **Add an Assessment** to open the Add an Assessment Screen.
+2. The Student enters the **Assessment Title** (e.g., *Midterm Exam*).
+3. The Student taps **Start Date**, selects a date from the native OS date picker, and confirms.
+4. The Student taps **End Date**, selects a date from the native OS date picker, and confirms.
+5. The Student selects the **Assessment Type** (e.g., *Objective* or *Performance*).
+6. The Student taps the **Save** icon.
+7. The system validates that all required fields are populated and that the Assessment End Date does not precede its Start Date.
+8. The system inserts the Assessment record into SQLite linked to the parent Course ID and displays a confirmation message.
+9. The Student taps the **Back** arrow (or returns automatically) to view the new Assessment card listed on the Course Details Screen.
+
+#### Alternative & Exception Flows
+* **7a. Missing Required Fields (`FR-12`):** The Assessment Title, Start Date, End Date, or Assessment Type is left blank. The system blocks saving, displays an error message prompting completion of all fields, and stays on the Add an Assessment Screen.
+* **7b. Invalid Date Chronology (`FR-13`):** The selected End Date is earlier than the Start Date. The system rejects the entry, displays a validation error message, and stays on the Add an Assessment Screen.
+* **6a. Set Assessment Notification (`UC14`):** Before or after saving, the Student taps the **Notification** icon to launch **UC14 (Schedule Course or Assessment Notification)** for the assessment's start and/or end dates.
+* **2a. Cancel Creation:** The Student taps the **Back** arrow before saving. The system discards unsaved inputs and returns to the Course Details Screen.
+
+#### Postconditions
+* **Success:** A new Assessment record is saved in SQLite under the parent Course and appears in both Course Details and Assessment Search views.
+* **Failure:** No Assessment record is written to SQLite.
 
 </details>
 
