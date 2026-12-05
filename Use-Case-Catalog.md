@@ -9,6 +9,20 @@
 **Upstream Inputs:** PACIS-BRD-001, PACIS-OPS-001 <br>
 **Downstream Documents:** PACIS-SRS-001, PACIS-QA-001  <br> 
 
+## 1. Document Purpose & Reviewer Guide
+
+This Use Case Catalog serves as the behavioral bridge between high-level business rules (**PACIS-BRD-001**) and technical software specifications (**PACIS-SRS-001**), defining all 21 end-to-end user workflows (**UC1–UC21**) for the **Pachaug College Information System (PaCIS v1.0)**.
+
+### For Recruiters & Engineering Reviewers
+* **Legacy-to-Modern Migration:** Demonstrates how an earlier native Android Java academic scheduler was systematically reverse-engineered and modernized into a clean, offline-first **Flutter/Dart** architecture.
+* **Polyglot Persistence Rigor:** Illustrates coordinated state management across two distinct local storage engines—**SQLite** for relational academic hierarchies (Terms, Courses, Assessments) and **Hive** for fast key-value Study Notes—including complex cross-store operations like cascading deletions (**UC7**) and atomic backup/restore (**UC20–UC21**).
+* **Defensive Edge-Case Design:** Every use case explicitly documents preconditions, happy paths, exception flows, and postconditions, establishing a direct 1-to-1 baseline for automated unit and widget testing in **PACIS-QA-001**.
+
+> **How to Navigate This Page:** Use the **Master Index Table** below for a 10-second overview of system scope and requirement traceability, or expand any individual use case accordion to inspect step-by-step interactions and validation rules.
+
+
+
+
 ## 1. Use Case Summary
 
 | UC ID | Use Case Name | Primary Actor | Storage Engine | Traces To |
