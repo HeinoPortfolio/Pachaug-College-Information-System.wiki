@@ -31,13 +31,9 @@
 | **UC16** | Search & Filter Assessments | Student (Leo) | SQLite | BR-06, FR-19, NFR-02 |
 | **UC17** | Search & Filter Study Notes | Student (Leo) | Hive & SQLite | BR-06, FR-20, NFR-02 |
 | **UC18** | View Global Courses & Assessments Lists | Student (Leo) | SQLite | BR-02, FR-10, FR-12 |
-
-
-
-
-
-
-
+| **UC19** | Access In-App Contextual Screen Help | Student (Leo) | Local UI / Static Assets | BR-02, NFR-01 |
+| **UC20** | Restore Local Database from Backup | Student (Leo) | SQLite & Hive | BR-07, FR-21, NFR-01, NFR-03 |
+| **UC21** | Export Local Database Backup | Student (Leo) | SQLite & Hive | BR-07, FR-21, NFR-01, NFR-03 |
 
 
 ## 2. Detailed Use Case Specifications
@@ -697,4 +693,106 @@
 
 </details>
 
+<details>
+<summary><b>UC19: Access In-App Contextual Screen Help (?)</b></summary>
+<br>
+
+| Attribute | Details |
+| :--- | :--- |
+| **Primary Actor** | Student (Leo) |
+| **Secondary Actor** | None (100% Local Offline UI) |
+| **Traces To** | `BR-02`, `NFR-01` |
+| **UI Wireframe** | *TBD (Legacy Reference: Figures 2, 4–9, 11–13, 15, 17–18, 20 – App Bar Help Icon)* |
+
+**Goal:** View instant, screen-specific usage instructions and workflow rules offline by tapping the contextual help (`?`) icon on any application screen.
+
+#### Preconditions
+1. The Student is authenticated and viewing any screen within the PaCIS application (such as Main Dashboard, Terms, Courses, Assessments, Notes, or Search).
+
+#### Basic Flow 
+1. While on an active screen, the Student taps the **Help (`?`)** icon in the top application bar.
+2. The system loads the locally bundled help content mapped to the active screen without making any network requests.
+3. The system displays a modal dialog or bottom sheet explaining the screen's purpose, required fields, and available actions (e.g., date boundary rules or navigation steps).
+4. After reviewing the guidance, the Student taps **Close** (or dismisses the dialog) to return directly to their active workflow with all form inputs preserved.
+
+#### Alternative & Exception Flows
+* **1a. Main Dashboard Guidance:** On the Main Screen, the Student reads the built-in quick-start card explaining how to open the navigation drawer (`≡`) to access Terms, Courses, Assessments, and Search without tapping the `?` icon.
+
+#### Postconditions
+* **Success:** The Student receives clear, offline guidance for the current screen and resumes their task without losing unsaved data.
+* **Failure:** Not applicable; help content is bundled locally with the application.
+
+</details>
+
+<details>
+<summary><b>UC20: Restore Local Database from Backup</b></summary>
+<br>
+
+| Attribute | Details |
+| :--- | :--- |
+| **Primary Actor** | Student (Leo) |
+| **Secondary Actor** | Local SQLite Engine, Local Hive Engine, Native OS File Picker |
+| **Traces To** | `BR-07`, `FR-21`, `NFR-01`, `NFR-03` |
+| **UI Wireframe** | *TBD (New Flutter Feature – Backup & Data Management Screen)* |
+
+**Goal:** Import a previously exported local PaCIS backup archive to restore academic terms, courses, assessments, and study notes across SQLite and Hive when switching devices or recovering data offline.
+
+#### Preconditions
+1. The Student is authenticated and on the Main Navigation Screen (or Settings / Data Management Screen).
+2. A valid PaCIS local backup file exists on the device's local storage.
+
+#### Basic Flow (Happy Path)
+1. The Student navigates to **Backup & Data Management** and taps **Restore from Backup**.
+2. The system opens the native OS file picker so the Student can browse local device storage.
+3. The Student selects a valid PaCIS backup file.
+4. The system validates the backup file's structure, schema version, and integrity checksum.
+5. The system prompts the Student to confirm overwriting existing local data.
+6. Upon confirmation, the system restores the relational records (Profile, Terms, Courses, Assessments) into SQLite and the Study Notes into Hive within an atomic repository operation.
+7. The system displays a confirmation message indicating the restore succeeded and refreshes the application state.
+
+#### Alternative & Exception Flows
+* **4a. Invalid or Corrupted Backup File (`NFR-03`):** The selected file is not a valid PaCIS backup archive or fails schema/integrity checks. The system aborts the import, displays a descriptive error message, and leaves existing SQLite and Hive data untouched.
+* **5a. Student Cancels Overwrite:** The Student taps **Cancel** at the overwrite confirmation prompt (or dismisses the file picker at Step 2). The system aborts the operation without modifying local storage.
+* **6a. Restore Write Failure:** An unexpected storage error occurs mid-restore. The repository rolls back the transaction so neither SQLite nor Hive is left in a partially overwritten or corrupted state.
+
+#### Postconditions
+* **Success:** All academic hierarchy records in SQLite and study notes in Hive are restored from the backup archive with referential integrity intact.
+* **Failure:** Existing SQLite and Hive databases remain completely unchanged.
+
+</details>
+
+<details>
+<summary><b>UC21: Export Local Database Backup</b></summary>
+<br>
+
+| Attribute | Details |
+| :--- | :--- |
+| **Primary Actor** | Student (Leo) |
+| **Secondary Actor** | Local SQLite Engine, Local Hive Engine, Native OS File System / Share Sheet |
+| **Traces To** | `BR-07`, `FR-21`, `NFR-01`, `NFR-03` |
+| **UI Wireframe** | *TBD (New Flutter Feature – Backup & Data Management Screen)* |
+
+**Goal:** Package and export all local SQLite academic records and Hive study notes into a portable local backup file without internet connectivity so the student can safeguard data or migrate to a new device.
+
+#### Preconditions
+1. The Student is authenticated and on the Main Navigation Screen (or Settings / Data Management Screen).
+2. Both SQLite and Hive persistence engines are initialized locally.
+
+#### Basic Flow
+1. The Student navigates to **Backup & Data Management** and taps **Export Local Backup**.
+2. The system queries SQLite for all relational records (User Profile, Terms, Courses, Assessments) and reads all Study Notes from the Hive box.
+3. The system serializes the combined snapshot into a timestamped, portable local backup file (including schema version metadata and integrity checksum) inside the device's local export directory.
+4. The system presents the native OS file save dialog or share sheet so the Student can save the backup file to local device storage (e.g., Downloads, SD card, or local files).
+5. The system displays a confirmation message displaying the exported filename and local path.
+
+#### Alternative & Exception Flows
+* **2a. Empty Database Export:** The Student initiates a backup when no Terms, Courses, Assessments, or Notes have been created yet. The system exports a valid baseline backup containing only the local User Profile and schema metadata.
+* **3a. Insufficient Device Storage or Write Permission Denied (`RSK-02`):** The local file system lacks sufficient free space or blocks file creation. The system aborts the export, displays a clear storage error message, and leaves existing SQLite and Hive databases unaffected.
+* **4a. Student Cancels Save/Share Dialog:** The Student dismisses the native OS file dialog without saving externally. The system cleans up any temporary export buffer and returns cleanly to the Backup & Data Management Screen.
+
+#### Postconditions
+* **Success:** A self-contained, portable backup file containing all SQLite and Hive data is saved locally on the device without modifying live application records.
+* **Failure:** No external backup file is created, and existing SQLite and Hive records remain intact.
+
+</details>
 
