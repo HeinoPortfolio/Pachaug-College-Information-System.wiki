@@ -27,6 +27,12 @@
 | **UC12** | Update Study Note | Student (Leo) | Hive | BR-02, FR-15 |
 | **UC13** | View & Delete Study Note | Student (Leo) | Hive | BR-02, FR-16 |
 | **UC14** | Schedule Course or Assessment Notification | Student (Leo) | SQLite & Native OS | BR-04, FR-18 |
+| **UC15** | Share Study Note via Native Email | Student (Leo) | Hive & Native OS | BR-05, FR-17 |
+| **UC16** | Search & Filter Assessments | Student (Leo) | SQLite | BR-06, FR-19, NFR-02 |
+| **UC17** | Search & Filter Study Notes | Student (Leo) | Hive & SQLite | BR-06, FR-20, NFR-02 |
+| **UC18** | View Global Courses & Assessments Lists | Student (Leo) | SQLite | BR-02, FR-10, FR-12 |
+
+
 
 
 
@@ -392,7 +398,7 @@
 1. The Student is authenticated and viewing either the **Course Details Screen** or the **All Assessments Screen**.
 2. At least one Assessment record exists in SQLite.
 
-#### Basic Flow (Happy Path)
+#### Basic Flow 
 1. The Student locates the target Assessment card and taps its **Options (⋮)** icon.
 2. The Student selects **Delete** from the options menu.
 3. The system deletes the Assessment record from SQLite and cancels any pending local OS notifications linked to that Assessment ID.
@@ -426,7 +432,7 @@
 1. The Student is authenticated and viewing the **Course Details Screen** for an existing Course.
 2. Both the SQLite Course record and the local Hive study notes box are initialized.
 
-#### Basic Flow (Happy Path)
+#### Basic Flow 
 1. On the Course Details Screen, the Student taps the **Options (⋮)** icon and selects **Add a Note** to open the Add Note Screen.
 2. The Student enters a required title into the **Note Title** field.
 3. The Student optionally enters lecture notes or a study checklist into the **Note Body** field.
@@ -462,7 +468,7 @@
 1. The Student is authenticated and viewing either the **Course Details Screen** or the **Search Notes Screen**.
 2. At least one Study Note exists in the local Hive box.
 
-#### Basic Flow (Happy Path)
+#### Basic Flow 
 1. The Student locates the target Note card and taps its **Options (⋮)** icon.
 2. The Student selects **Update Note** from the options menu to open the Update Note Screen, pre-populated with the Note's current title and body.
 3. The Student modifies the **Note Title** and/or **Note Body** fields.
@@ -499,7 +505,7 @@
 1. The Student is authenticated and viewing either the **Course Details Screen** or the **Search Notes Screen**.
 2. At least one Study Note exists in the local Hive box.
 
-#### Basic Flow (Happy Path – View Note Details)
+#### Basic Flow (View Note Details)
 1. The Student locates the target Note card and taps its **Options (⋮)** icon.
 2. The Student selects **View Note Details** from the options menu.
 3. The system fetches the Note's full title and body text from Hive and opens the Read-Only Note Details Screen with all text fields locked against editing.
@@ -534,7 +540,7 @@
 1. The Student is authenticated and either creating/updating a Course (`UC5`/`UC6`), creating/updating an Assessment (`UC8`/`UC9`), or selecting **Add Notification** from a Course or Assessment card options menu.
 2. Device notification permissions are granted to the PaCIS application.
 
-#### Basic Flow (Happy Path)
+#### Basic Flow 
 1. The Student taps the **Notification** icon (or selects **Add Course/Assessment Notification** from the card menu) to open the Add Notifications Screen.
 2. To schedule a start reminder, the Student taps the **Start Date** field, picks the alert date via the native OS date picker, and taps **Set Start Date**.
 3. To schedule an end/due reminder, the Student taps the **End Date** field, picks the alert date via the native OS date picker, and taps **Set End Date**.
@@ -552,6 +558,143 @@
 
 </details>
 
+<details>
+<summary><b>UC15: Share Study Note via Native Email</b></summary>
+<br>
 
+| Attribute | Details |
+| :--- | :--- |
+| **Primary Actor** | Student (Leo) |
+| **Secondary Actor** | Local Hive Persistence Engine, Native OS Email / Share Client |
+| **Traces To** | `BR-05`, `FR-17`, `NFR-01` |
+| **UI Wireframe** | *TBD (Legacy Reference: Figure 19 – Share a Note Sheet)* |
+
+**Goal:** Export a study note's title and body directly into the device's native email client (or OS share sheet) with a single tap so the student can share lecture notes with classmates.
+
+#### Preconditions
+1. The Student is authenticated and viewing either the **Course Details Screen** or the **Search Notes Screen**.
+2. At least one Study Note exists in the local Hive box.
+3. A native email client or compatible sharing application is installed on the device.
+
+#### Basic Flow 
+1. The Student locates the target Note card and taps its **Options (⋮)** icon.
+2. The Student selects **Share the Note** from the options menu.
+3. The system retrieves the Note's title and body text from Hive.
+4. The system invokes the native OS share/email intent (`url_launcher` / `share_plus`), passing the Note Title as the email subject and the Note Body as the message body.
+5. The Student selects their email app (e.g., Gmail, Apple Mail) from the native share sheet, enters a classmate's recipient address, and sends (or queues offline) the email.
+6. Upon completing or dismissing the native share sheet, the Student returns to the PaCIS screen.
+
+#### Alternative & Exception Flows
+* **4a. No Email Client Configured (`FR-17`):** The device has no configured email client or compatible share target. The system catches the unhandled intent exception and displays a message advising the Student to configure an email app in device settings (or copy the note text to the clipboard).
+* **5a. Student Cancels Share:** The Student dismisses the native share sheet or cancels the email draft. Control returns cleanly to PaCIS with the Note unchanged in Hive.
+
+#### Postconditions
+* **Success:** The Note's title and body are transferred to the native email client ready for delivery, while the original Note remains intact in Hive.
+* **Failure:** No external share occurs, and the Note remains unchanged in Hive.
+
+</details>
+
+<details>
+<summary><b>UC16: Search & Filter Assessments</b></summary>
+<br>
+
+| Attribute | Details |
+| :--- | :--- |
+| **Primary Actor** | Student (Leo) |
+| **Secondary Actor** | Local SQLite Persistence Engine |
+| **Traces To** | `BR-06`, `FR-19`, `NFR-01`, `NFR-02` |
+| **UI Wireframe** | *TBD (Legacy Reference: Figure 20 – Search Assessments Screen)* |
+
+**Goal:** Filter and search stored assessments offline by keyword text, parent course, or upcoming weekly (7-day) and monthly (30-day) deadline windows so the student can rapidly review upcoming coursework.
+
+#### Preconditions
+1. The Student is authenticated and on the Main Navigation Screen.
+2. The SQLite database is initialized locally.
+
+#### Basic Flow (Weekly / Monthly Snapshot)
+1. The Student opens the navigation menu and selects **Search Assessments** to open the Search Assessments Screen.
+2. The Student selects either the **Weekly** (next 7 days) or **Monthly** (next 30 days) report radio option.
+3. The Student taps **Select Weekly or Monthly Report**.
+4. The system queries SQLite offline for all Assessments whose due/end dates fall within the selected 7-day or 30-day window from the current device date.
+5. The system displays the matching Assessment cards sorted chronologically within 100ms (`NFR-02`).
+
+#### Alternative & Exception Flows
+* **2a. Filter by Keyword Text (`FR-19`):** The Student taps the **Search (🔍)** icon and enters a keyword string. The system queries SQLite for Assessments matching the keyword in their title and updates the displayed card list.
+* **2b. Filter by Parent Course (`FR-19`):** The Student selects a specific Course from the course dropdown menu and taps **Select Course**. The system queries SQLite for all Assessments linked to that Course ID and displays the filtered list.
+* **2c. Reset Search Filters:** At any time (or after editing an assessment via its card menu), the Student taps **Reset Search**. The system clears all active keyword, course, and date-range filters and refreshes the full Assessment list.
+* **4a. No Matching Assessments Found:** The SQLite query returns zero records for the selected filter. The system displays an empty-state message indicating no assessments match the current filter criteria.
+
+#### Postconditions
+* **Success:** Only Assessments matching the Student's selected filter criteria are displayed on screen without modifying underlying SQLite records.
+* **Failure:** No records are displayed, and the Student can reset filters or adjust search parameters.
+
+</details>
+
+<details>
+<summary><b>UC17: Search & Filter Study Notes</b></summary>
+<br>
+
+| Attribute | Details |
+| :--- | :--- |
+| **Primary Actor** | Student (Leo) |
+| **Secondary Actor** | Local Hive Persistence Engine, Local SQLite Persistence Engine |
+| **Traces To** | `BR-06`, `FR-20`, `NFR-01`, `NFR-02` |
+| **UI Wireframe** | *TBD (Legacy Reference: Page 23 – Search Notes Screen)* |
+
+**Goal:** Quickly locate stored study notes offline by keyword text or parent course so the student can review lecture topics between classes without portal latency.
+
+#### Preconditions
+1. The Student is authenticated and on the Main Navigation Screen.
+2. Both the local Hive study notes box and SQLite Courses table are initialized.
+
+#### Basic Flow (Happy Path – Search by Keyword Text)
+1. The Student opens the navigation menu and selects **Search Notes** to open the Search Notes Screen.
+2. The Student taps the **Search (🔍)** icon to reveal the text search bar and enters a keyword or phrase.
+3. The system searches the local Hive study notes box offline for notes whose title or body contains the entered keyword.
+4. The system displays matching Note cards on screen within 100ms (`NFR-02`).
+
+#### Alternative & Exception Flows
+* **2a. Filter by Parent Course (`FR-20`):** Instead of text search, the Student selects a Course from the course dropdown menu (populated from SQLite) and taps **Select Course**. The system filters the Hive notes box by the selected Course ID and displays all notes linked to that course.
+* **2b. Reset Search Filters:** At any time (or after updating/deleting a note via its card menu), the Student taps **Reset Search**. The system clears active keyword and course filters and refreshes the complete Study Notes list.
+* **3a. No Matching Notes Found:** Zero notes in Hive match the keyword or selected course. The system displays a clear empty-state message indicating no study notes match the search criteria.
+
+#### Postconditions
+* **Success:** Matching Study Notes are displayed cleanly on screen without altering Hive records.
+* **Failure:** An empty state is displayed, and the Student can reset or adjust search parameters.
+
+</details>
+
+<details>
+<summary><b>UC18: View Global Courses & Assessments Lists</b></summary>
+<br>
+
+| Attribute | Details |
+| :--- | :--- |
+| **Primary Actor** | Student (Leo) |
+| **Secondary Actor** | Local SQLite Persistence Engine |
+| **Traces To** | `BR-02`, `FR-10`, `FR-12`, `NFR-01`, `NFR-02` |
+| **UI Wireframe** | *TBD (Legacy Reference: Figures 2–3 & Pages 6, 12, 19 – Main Navigation Drawer)* |
+
+**Goal:** Browse a consolidated, cross-term list of all stored courses or all stored assessments directly from the main navigation menu without drilling down through individual term screens.
+
+#### Preconditions
+1. The Student is authenticated and on the Main Navigation Screen.
+2. The SQLite database is initialized locally.
+
+#### Basic Flow (View All Courses)
+1. The Student opens the main navigation drawer (`≡`) and selects **Courses**.
+2. The system queries SQLite offline for all Course records across all saved Terms.
+3. The system displays the **All Courses Screen**, rendering each Course as a summary card with an **Options (⋮)** menu (View Course Details, Update Course, Delete, Add Course Notification).
+4. The Student taps a Course card or selects **View Course Details** to inspect its syllabus, assessments, and notes (`UC6`).
+
+#### Alternative & Exception Flows
+* **1a. View All Assessments (`FR-12`):** From the main navigation drawer, the Student selects **Assessments**. The system queries SQLite for all Assessment records across all courses (unfiltered by course) and displays them as interactive cards on the **All Assessments Screen** (`UC9`, `UC10`).
+* **2a. Empty State:** Zero Courses (or zero Assessments) exist in SQLite. The system displays an empty-state prompt instructing the Student to add a Course via **Term Details** (`UC5`) or add an Assessment via **Course Details** (`UC8`).
+
+#### Postconditions
+* **Success:** All stored Courses or Assessments are displayed cleanly on screen without modifying SQLite records.
+* **Failure:** An empty state is shown, and the Student can navigate back to create records.
+
+</details>
 
 
