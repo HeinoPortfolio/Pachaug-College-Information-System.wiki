@@ -1,4 +1,4 @@
-<img src="https://github.com/HeinoPortfolio/Pachaug-College-Information-System/blob/main/Resources/Resources/Banner.png" alt="Pachaug College Information System Banner" width="100%">
+<img src="https://github.com/HeinoPortfolio/Pachaug-College-Information-System/blob/main/Resources/Images/Banner.png" alt="Pachaug College Information System Banner" width="100%">
 
 # System Architecture & Data Design Document (SDD)
 
