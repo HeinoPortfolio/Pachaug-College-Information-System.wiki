@@ -79,12 +79,12 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 5. The system confirms the credentials match and navigates the Student to the Main Navigation Screen.
 
 #### Alternative & Exception Flows
-* **2a. Clear Form (`FR-03`):** At any point before logging in, the Student taps **Clear**. The system wipes both input fields and resets focus to the Username field.
-* **4a. Blank or Invalid Credentials (`FR-02`):** One or both fields are empty, or no matching record is found in SQLite. The system blocks navigation, displays a transient error message for a few seconds, and returns to Step 1.
+**2a. Clear Form (`FR-03`):** At any point before logging in, the Student taps **Clear**. The system wipes both input fields and resets focus to the Username field. <br>
+**4a. Blank or Invalid Credentials (`FR-02`):** One or both fields are empty, or no matching record is found in SQLite. The system blocks navigation, displays a transient error message for a few seconds, and returns to Step 1.
 
 #### Postconditions
-* **Success:** The Student is authenticated locally and positioned on the Main Navigation Screen.
-* **Failure:** No session is started, and the Student remains on the Login Screen.
+🟢 **Success:** The Student is authenticated locally and positioned on the Main Navigation Screen. <br>
+🔴 **Failure:** No session is started, and the Student remains on the Login Screen.
 
 </details>
 
@@ -123,8 +123,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **2a. Cancel Creation:** The Student taps the **Back** arrow before saving. The system discards any unsaved inputs and returns to the Terms Screen.
 
 #### Postconditions
-* **Success:** A new Academic Term record is persisted in SQLite and appears in the Terms list.
-* **Failure:** No record is written to SQLite, and the database remains unchanged.
+* **Success:** A new Academic Term record is persisted in SQLite and appears in the Terms list. <br>
+🔴 **Failure:** No record is written to SQLite, and the database remains unchanged.
 
 </details>
 <details>
@@ -160,8 +160,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **3a. Cancel Edit:** The Student taps the **Back** arrow before saving. The system discards unsaved changes and returns to the Terms Screen.
 
 #### Postconditions
-* **Success:** The Academic Term record in SQLite reflects the updated values, and all child Course date boundaries remain valid.
-* **Failure:** The existing Term record in SQLite remains unchanged.
+🟢 **Success:** The Academic Term record in SQLite reflects the updated values, and all child Course date boundaries remain valid. <br>
+🔴 **Failure:** The existing Term record in SQLite remains unchanged.
 
 </details>
 
@@ -193,8 +193,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **3a. Term Has Assigned Courses (`FR-07`):** The SQLite check finds one or more Courses linked to the Term. The system blocks the deletion, displays an explanatory error message stating that courses must be removed first, and keeps the Term intact on the Terms Screen.
 
 #### Postconditions
-* **Success:** The empty Academic Term record is permanently removed from SQLite.
-* **Failure:** The Academic Term record and all linked Courses remain intact in SQLite.
+* **Success:** The empty Academic Term record is permanently removed from SQLite. <br>
+🔴 **Failure:** The Academic Term record and all linked Courses remain intact in SQLite.
 
 </details>
 
@@ -235,8 +235,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **2a. Cancel Creation:** The Student taps the **Back** arrow before saving. The system discards unsaved inputs and returns to the Term Details Screen.
 
 #### Postconditions
-* **Success:** A new Course record is saved in SQLite under the parent Term and is visible on both the Term Details Screen and the All Courses Screen.
-* **Failure:** No Course record is written to SQLite.
+* **Success:** A new Course record is saved in SQLite under the parent Term and is visible on both the Term Details Screen and the All Courses Screen.<br>
+🔴 **Failure:** No Course record is written to SQLite.
 
 </details>
 <details>
@@ -272,8 +272,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **3a. Cancel Edit:** The Student taps the **Back** arrow before saving. The system discards unsaved edits and returns to the previous screen.
 
 #### Postconditions
-* **Success:** The Course record in SQLite reflects the updated information, and all associated Assessments and Study Notes remain linked.
-* **Failure:** The existing Course record in SQLite remains unchanged.
+* **Success:** The Course record in SQLite reflects the updated information, and all associated Assessments and Study Notes remain linked. <br>
+🔴 **Failure:** The existing Course record in SQLite remains unchanged.
 
 </details>
 
@@ -307,8 +307,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **5a. Hive Cleanup Interruption (`RSK-01` / `NFR-03`):** If an unexpected local write error occurs during Hive cleanup, the repository logs the failure and retries the purge on next initialization so zero orphaned notes remain accessible.
 
 #### Postconditions
-* **Success:** The Course and its child Assessments are permanently removed from SQLite, and zero orphaned Study Notes remain in Hive.
-* **Failure:** The Course, Assessments, and Study Notes remain intact across both local storage engines.
+* **Success:** The Course and its child Assessments are permanently removed from SQLite, and zero orphaned Study Notes remain in Hive. <br>
+🔴 **Failure:** The Course, Assessments, and Study Notes remain intact across both local storage engines.
 
 </details>
 
@@ -349,8 +349,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **2a. Cancel Creation:** The Student taps the **Back** arrow before saving. The system discards unsaved inputs and returns to the Course Details Screen.
 
 #### Postconditions
-* **Success:** A new Assessment record is saved in SQLite under the parent Course and appears in both Course Details and Assessment Search views.
-* **Failure:** No Assessment record is written to SQLite.
+* **Success:** A new Assessment record is saved in SQLite under the parent Course and appears in both Course Details and Assessment Search views. <br>
+🔴 **Failure:** No Assessment record is written to SQLite.
 
 </details>
 
@@ -386,8 +386,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **3a. Cancel Edit:** The Student taps the **Back** arrow before saving. The system discards unsaved changes and returns to the previous screen.
 
 #### Postconditions
-* **Success:** The Assessment record in SQLite reflects the updated details across Course Details and Assessment Search views.
-* **Failure:** The existing Assessment record in SQLite remains unchanged.
+* **Success:** The Assessment record in SQLite reflects the updated details across Course Details and Assessment Search views. <br>
+🔴 **Failure:** The existing Assessment record in SQLite remains unchanged.
 
 </details>
 
@@ -418,8 +418,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **2a. Cancel Deletion (Optional Confirmation):** If a confirmation prompt is enabled, the Student taps **Cancel**. The system aborts the deletion and keeps the Assessment record intact.
 
 #### Postconditions
-* **Success:** The Assessment record is permanently removed from SQLite, and the parent Course remains unchanged.
-* **Failure:** The Assessment record remains intact in SQLite.
+* **Success:** The Assessment record is permanently removed from SQLite, and the parent Course remains unchanged. <br>
+🔴 **Failure:** The Assessment record remains intact in SQLite.
 
 </details>
 
@@ -457,8 +457,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **2a. Cancel Creation:** The Student taps the **Back** arrow before saving. The system discards unsaved inputs and returns to the Course Details Screen.
 
 #### Postconditions
-* **Success:** A new Study Note is saved in Hive linked to the parent Course ID and is visible in both Course Details and Note Search views.
-* **Failure:** No Study Note is written to Hive.
+* **Success:** A new Study Note is saved in Hive linked to the parent Course ID and is visible in both Course Details and Note Search views. <br>
+🔴 **Failure:** No Study Note is written to Hive.
 
 </details>
 <details>
@@ -493,8 +493,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **3b. Cancel Edit:** The Student taps the **Back** arrow before saving. The system discards unsaved changes and returns to the previous screen.
 
 #### Postconditions
-* **Success:** The Study Note in Hive reflects the updated title and body text across Course Details and Note Search views.
-* **Failure:** The existing Study Note in Hive remains unchanged.
+* **Success:** The Study Note in Hive reflects the updated title and body text across Course Details and Note Search views. <br>
+🔴 **Failure:** The existing Study Note in Hive remains unchanged.
 
 </details>
 
@@ -563,8 +563,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **4b. Past Date Selected:** The Student selects an alert date that has already passed. The system displays a warning message prompting the Student to pick a future date.
 
 #### Postconditions
-* **Success:** One or two local OS push notifications are queued on the device and will fire on the scheduled date(s) even in Airplane Mode.
-* **Failure:** No local notification is scheduled on the device.
+* **Success:** One or two local OS push notifications are queued on the device and will fire on the scheduled date(s) even in Airplane Mode. <br>
+🔴 **Failure:** No local notification is scheduled on the device.
 
 </details>
 
@@ -599,8 +599,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **5a. Student Cancels Share:** The Student dismisses the native share sheet or cancels the email draft. Control returns cleanly to PaCIS with the Note unchanged in Hive.
 
 #### Postconditions
-* **Success:** The Note's title and body are transferred to the native email client ready for delivery, while the original Note remains intact in Hive.
-* **Failure:** No external share occurs, and the Note remains unchanged in Hive.
+* **Success:** The Note's title and body are transferred to the native email client ready for delivery, while the original Note remains intact in Hive. <br>
+🔴 **Failure:** No external share occurs, and the Note remains unchanged in Hive.
 
 </details>
 
@@ -635,8 +635,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **4a. No Matching Assessments Found:** The SQLite query returns zero records for the selected filter. The system displays an empty-state message indicating no assessments match the current filter criteria.
 
 #### Postconditions
-* **Success:** Only Assessments matching the Student's selected filter criteria are displayed on screen without modifying underlying SQLite records.
-* **Failure:** No records are displayed, and the Student can reset filters or adjust search parameters.
+* **Success:** Only Assessments matching the Student's selected filter criteria are displayed on screen without modifying underlying SQLite records. <br>
+🔴 **Failure:** No records are displayed, and the Student can reset filters or adjust search parameters.
 
 </details>
 
@@ -669,8 +669,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **3a. No Matching Notes Found:** Zero notes in Hive match the keyword or selected course. The system displays a clear empty-state message indicating no study notes match the search criteria.
 
 #### Postconditions
-* **Success:** Matching Study Notes are displayed cleanly on screen without altering Hive records.
-* **Failure:** An empty state is displayed, and the Student can reset or adjust search parameters.
+* **Success:** Matching Study Notes are displayed cleanly on screen without altering Hive records. <br>
+🔴 **Failure:** An empty state is displayed, and the Student can reset or adjust search parameters.
 
 </details>
 
@@ -702,8 +702,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **2a. Empty State:** Zero Courses (or zero Assessments) exist in SQLite. The system displays an empty-state prompt instructing the Student to add a Course via **Term Details** (`UC5`) or add an Assessment via **Course Details** (`UC8`).
 
 #### Postconditions
-* **Success:** All stored Courses or Assessments are displayed cleanly on screen without modifying SQLite records.
-* **Failure:** An empty state is shown, and the Student can navigate back to create records.
+* **Success:** All stored Courses or Assessments are displayed cleanly on screen without modifying SQLite records. <br>
+🔴 **Failure:** An empty state is shown, and the Student can navigate back to create records.
 
 </details>
 
@@ -733,8 +733,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **1a. Main Dashboard Guidance:** On the Main Screen, the Student reads the built-in quick-start card explaining how to open the navigation drawer (`≡`) to access Terms, Courses, Assessments, and Search without tapping the `?` icon.
 
 #### Postconditions
-* **Success:** The Student receives clear, offline guidance for the current screen and resumes their task without losing unsaved data.
-* **Failure:** Not applicable; help content is bundled locally with the application.
+* **Success:** The Student receives clear, offline guidance for the current screen and resumes their task without losing unsaved data. <br>
+🔴 **Failure:** Not applicable; help content is bundled locally with the application.
 
 </details>
 
@@ -770,8 +770,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **6a. Restore Write Failure:** An unexpected storage error occurs mid-restore. The repository rolls back the transaction so neither SQLite nor Hive is left in a partially overwritten or corrupted state.
 
 #### Postconditions
-* **Success:** All academic hierarchy records in SQLite and study notes in Hive are restored from the backup archive with referential integrity intact.
-* **Failure:** Existing SQLite and Hive databases remain completely unchanged.
+* **Success:** All academic hierarchy records in SQLite and study notes in Hive are restored from the backup archive with referential integrity intact.<br>
+🔴 **Failure:** Existing SQLite and Hive databases remain completely unchanged.
 
 </details>
 
@@ -805,8 +805,8 @@ This Use Case Catalog serves as the behavioral bridge between high-level busines
 * **4a. Student Cancels Save/Share Dialog:** The Student dismisses the native OS file dialog without saving externally. The system cleans up any temporary export buffer and returns cleanly to the Backup & Data Management Screen.
 
 #### Postconditions
-* **Success:** A self-contained, portable backup file containing all SQLite and Hive data is saved locally on the device without modifying live application records.
-* **Failure:** No external backup file is created, and existing SQLite and Hive records remain intact.
+* **Success:** A self-contained, portable backup file containing all SQLite and Hive data is saved locally on the device without modifying live application records. <br>
+🔴 **Failure:** No external backup file is created, and existing SQLite and Hive records remain intact.
 
 </details>
 
