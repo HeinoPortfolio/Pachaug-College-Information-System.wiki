@@ -30,7 +30,7 @@ PaCIS v1.0 is a standalone, single-user mobile application built with Flutter an
 
 | Req ID | Requirement Name | Specification | Maps To |
 | :--- | :--- | :--- | :--- |
-| **FR-01** | Local Profile Setup & Login | The system shall authenticate the user locally against credentials stored in Hive without network calls. | `BR-01`, `UC1` |
+| **FR-01** | Local Profile Setup & Login | The system shall authenticate the user locally against credentials stored in SQlite without network calls. | `BR-01`, `UC1` |
 | **FR-02** | Input Validation & Error Feedback | If the username or password is blank or invalid, the system shall prevent navigation and display a transient error notification. | `BR-01`, `UC1` |
 | **FR-03** | Form Reset | The login interface shall allow the user to clear entered credentials with a single action. | `BR-01`, `UC1` |
 
