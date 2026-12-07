@@ -168,7 +168,7 @@ classDiagram
         +String title
         +String? body
         +DateTime updatedAt
-        +hasBody() bool
+        +hasTextBody() bool
     }
 
     class CourseStatus {
