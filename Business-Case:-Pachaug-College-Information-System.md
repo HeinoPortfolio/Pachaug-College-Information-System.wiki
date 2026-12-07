@@ -2,7 +2,7 @@
 
 # Business Case: Pachaug College Information System (PaCIS)
 
-**Document ID:** PACIS-BC-001  
+**Document ID:** PACIS-BCASE-001  
 **Version:** 1.0 (Baseline)  
 **Effective Date:** November 26, 2026  
 **Status:** Phase 01 – Completed & Baselined  
