@@ -11,7 +11,7 @@
 
 ## 1. Document Purpose & Reviewer Guide
 
-This Use Case Catalog serves as the behavioral bridge between high-level business rules (**PACIS-BRD-001**) and technical software specifications (**PACIS-SRS-001**), defining all 21 end-to-end user workflows (**UC1–UC21**) for the **Pachaug College Information System (PaCIS v1.0)**.
+> This Use Case Catalog serves as the behavioral bridge between high-level business rules (**PACIS-BRD-001**) and technical software specifications (**PACIS-SRS-001**), defining all 21 end-to-end user workflows (**UC1–UC21**) for the **Pachaug College Information System (PaCIS v1.0)**.
 
 ### For Recruiters & Engineering Reviewers
 * **Legacy-to-Modern Migration:** Demonstrates how an earlier native Android Java academic scheduler was systematically reverse-engineered and modernized into a clean, offline-first **Flutter/Dart** architecture.
