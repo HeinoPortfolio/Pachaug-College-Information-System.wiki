@@ -17,7 +17,7 @@
 ## 1. System Overview & Operating Environment
 
 ### 1.1 Product Perspective
-PaCIS v1.0 is a standalone, single-user mobile application built with Flutter and Dart. It replaces legacy Android Java scheduling workflows with a modern, decoupled architecture backed by two local persistence engines: **SQLite** (relational academic records) and **Hive** (unstructured study notes and local profile preferences).
+PaCIS v1.0 is a standalone, single-user mobile application built with Flutter and Dart. It replaces legacy Android Java scheduling workflows with a modern, decoupled architecture backed by two local persistence engines: **SQLite** (relational academic records and local profile preferences) and **Hive** (unstructured study notes).
 
 ### 1.2 User Characteristics
 * **Primary Actor (Student):** Undergraduate or graduate student managing personal terms, courses, assessments, and study notes on a single mobile device without institutional network dependencies.
