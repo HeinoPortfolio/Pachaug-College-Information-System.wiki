@@ -3,9 +3,9 @@
 # Software Requirements Specification (SRS): Pachaug College Information System (PaCIS)
 
 **Document ID:** PACIS-SRS-001  
-**Version:** 1.0 (Draft)  
+**Version:** 1.0  
 **Effective Date:** November 28, 2026  
-**Status:** Phase 04 – In Progress  
+**Status:** Phase 04  
 **Author / Systems Engineer:** Matthew Heino  
 **Upstream Inputs:** Operational Scenario (`PACIS-OPS-001`) | Business Requirements Document (`PACIS-BRD-001`) | Project Charter (`PACIS-CHARTER-001`)  
 **Downstream Documents:** System Architecture & Data Design (`PACIS-SDD-001`) | Test Plan & Traceability Matrix (`PACIS-QA-001`)  
