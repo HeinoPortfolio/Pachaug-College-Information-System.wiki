@@ -29,7 +29,7 @@ Develop a self-contained academic scheduling application (**PCS-1.0 – Pachaug 
 | :--- | :--- | :--- | :--- |
 | **BR-01** | Local Profile Security | Authenticate users offline via a locally stored password profile. | UC1 |
 | **BR-02** | Hierarchical Academic Organization | Manage a structured hierarchy of Academic Terms, Courses, Assessments, and Study Notes. | UC2–UC4, UC5–UC7, UC8–UC10, UC11–UC13 |
-| **BR-03** | Automated Date & Chronology Validation | Enforce logical date boundaries so courses stay within term dates and end dates never precede start dates. | — |
+| **BR-03** | Automated Date & Chronology Validation | Enforce logical date boundaries so courses stay within term dates and end dates never precede start dates. | UC2, UC3, UC5, UC6, UC8, UC9 |
 | **BR-04** | Proactive Deadline Alerts | Trigger local device notifications for upcoming course start/end dates and assessment deadlines. | UC14 |
 | **BR-05** | Peer Collaboration via Native Sharing | Allow students to share study notes externally using the device's native email client. | UC15 |
 | **BR-06** | Snapshot Filtering & Search | Enable single-tap chronological report filtering and local text search across stored records. | UC16–UC17 |
