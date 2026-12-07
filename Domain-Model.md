@@ -50,6 +50,8 @@ To preserve academic schedule integrity and prevent orphaned or contradictory re
 ### 1. `UserProfile`
 Represents the authenticated device owner who manages the local academic workspace (`BR-01`, `FR-01`–`FR-03`, `UC1`).
 
+<details> 
+
 | Attribute | Type | Constraints / Business Rules |
 | :--- | :--- | :--- |
 | `id` | `int` | Primary identifier (`PK`) |
@@ -57,10 +59,14 @@ Represents the authenticated device owner who manages the local academic workspa
 | `passwordHash` | `String` | Required, locally hashed password credential |
 | `createdAt` | `DateTime` | Timestamp of local profile initialization |
 
+</details>
+
 ---
 
 ### 2. `AcademicTerm`
 Represents a bounded academic timeframe (e.g., Fall 2026) that acts as the top-level container for courses (`BR-02`, `BR-03`, `FR-04`–`FR-07`, `UC2`–`UC4`).
+
+<details> 
 
 | Attribute | Type | Constraints / Business Rules |
 | :--- | :--- | :--- |
@@ -69,10 +75,14 @@ Represents a bounded academic timeframe (e.g., Fall 2026) that acts as the top-l
 | `startDate` | `DateTime` | Required; must be `<= endDate` |
 | `endDate` | `DateTime` | Required; must be `>= startDate` |
 
+</details>
+
 ---
 
 ### 3. `Course`
-Represents an enrolled class owned by a single `AcademicTerm` and serving as the parent hub for assessments and study notes (`BR-02`, `BR-03`, `FR-08`–`FR-11`, `UC5`–`UC7`).
+Represents an enrolled class owned by a single `AcademicTerm` and serving as the parent hub for assessments and study notes (`BR-02`, `BR-03`, `FR-08`–`FR-11`, `UC5`–`UC7`). 
+
+<details> 
 
 | Attribute | Type | Constraints / Business Rules |
 | :--- | :--- | :--- |
@@ -86,10 +96,13 @@ Represents an enrolled class owned by a single `AcademicTerm` and serving as the
 | `instructorPhone` | `String` | Required instructor contact phone |
 | `instructorEmail` | `String` | Required instructor contact email |
 
+</details>
+
 ---
 
 ### 4. `Assessment`
 Represents a graded milestone (exam, quiz, or project) belonging to a parent `Course` (`BR-02`, `BR-03`, `FR-12`–`FR-14`, `UC8`–`UC10`).
+<details> 
 
 | Attribute | Type | Constraints / Business Rules |
 | :--- | :--- | :--- |
@@ -100,10 +113,14 @@ Represents a graded milestone (exam, quiz, or project) belonging to a parent `Co
 | `endDate` | `DateTime` | Required; must be `>= startDate` |
 | `type` | `AssessmentType` | Enum (`objective`, `performance`) |
 
+</details>
+
 ---
 
 ### 5. `StudyNote`
 Represents an unstructured lecture note or study checklist linked to a parent `Course` (`BR-02`, `BR-05`, `FR-15`–`FR-17`, `UC11`–`UC13`, `UC15`).
+
+<details> 
 
 | Attribute | Type | Constraints / Business Rules |
 | :--- | :--- | :--- |
@@ -113,9 +130,13 @@ Represents an unstructured lecture note or study checklist linked to a parent `C
 | `body` | `String?` | Optional free-form note content |
 | `updatedAt` | `DateTime` | Timestamp of creation or last edit |
 
+</details>
+
 --------
 
 ## Domain Class Diagram
+
+<details>
 
 ```mermaid
 classDiagram
@@ -193,7 +214,7 @@ classDiagram
     Assessment --> AssessmentType : type
 ```
 
-
+</details>
 
 
 
