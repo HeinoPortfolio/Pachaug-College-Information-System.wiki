@@ -113,4 +113,87 @@ Represents an unstructured lecture note or study checklist linked to a parent `C
 | `body` | `String?` | Optional free-form note content |
 | `updatedAt` | `DateTime` | Timestamp of creation or last edit |
 
+--------
+
+## Domain Class Diagram
+
+```mermaid
+classDiagram
+    direction TB
+
+    class UserProfile {
+        +int id
+        +String username
+        +String passwordHash
+        +DateTime createdAt
+        +verifyPassword(String input) bool
+    }
+
+    class AcademicTerm {
+        +int id
+        +String title
+        +DateTime startDate
+        +DateTime endDate
+        +isValidDateRange() bool
+        +containsDateRange(DateTime start, DateTime end) bool
+    }
+
+    class Course {
+        +int id
+        +int termId
+        +String title
+        +DateTime startDate
+        +DateTime endDate
+        +CourseStatus status
+        +String instructorName
+        +String instructorPhone
+        +String instructorEmail
+        +isValidDateRange() bool
+    }
+
+    class Assessment {
+        +int id
+        +int courseId
+        +String title
+        +DateTime startDate
+        +DateTime endDate
+        +AssessmentType type
+        +isValidDateRange() bool
+        +isDueWithinDays(int days) bool
+    }
+
+    class StudyNote {
+        +String id
+        +int courseId
+        +String title
+        +String? body
+        +DateTime updatedAt
+        +hasBody() bool
+    }
+
+    class CourseStatus {
+        <<enumeration>>
+        inProgress
+        completed
+        dropped
+        planToTake
+    }
+
+    class AssessmentType {
+        <<enumeration>>
+        objective
+        performance
+    }
+
+    UserProfile "1" -- "0..*" AcademicTerm : manages
+    AcademicTerm "1" *-- "0..*" Course : contains (ON DELETE RESTRICT)
+    Course "1" *-- "0..*" Assessment : evaluates (ON DELETE CASCADE)
+    Course "1" *-- "0..*" StudyNote : links (Cross-Store Purge)
+    Course --> CourseStatus : status
+    Assessment --> AssessmentType : type
+```
+
+
+
+
 
