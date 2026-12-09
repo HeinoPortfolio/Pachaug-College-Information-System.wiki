@@ -17,7 +17,7 @@
 
 The PaCIS Domain Model establishes a shared, technology-agnostic understanding of the academic scheduling domain. Rather than exposing underlying storage mechanics, it defines the core business concepts, hierarchical ownership rules, and temporal invariants that govern how a student organizes their academic workload entirely offline.
 
-At its core, the domain centers on a single autonomous actor—the **Student**—who structures their academic life through a strict top-down containment hierarchy. Every piece of academic information exists within a clear parent-child lifecycle, ensuring that schedules, deliverables, and study materials remain organized and traceable throughout an academic term.
+At its core, the domain centers on a single autonomous actor—the **Student**—who structures their academic life through a strict top-down document hierarchy. Every piece of academic information exists within a clear parent-child lifecycle, ensuring that schedules, deliverables, and study materials remain organized and traceable throughout an academic term.
 
 ---
 
@@ -28,7 +28,7 @@ The academic domain is governed by four primary structural tiers and two cross-c
 * **Local Student Identity:** Represents the single device owner. Access to the academic workspace is gated locally on the device without external identity providers, ensuring full privacy and offline autonomy.
 * **Academic Timeframes (Terms):** Serves as the top-level temporal container for academic planning. An academic timeframe defines a bounded start and end window into which coursework is organized.
 * **Instructional Units (Courses):** Represents individual classes enrolled within a specific academic timeframe. A course cannot exist independently; it is strictly owned by a single parent timeframe and acts as the central hub connecting scheduled deliverables and personal study materials.
-* **Evaluative Deliverables (Assessments):** Represents graded milestones—such as objective exams or performance-based projects—assigned to a specific course. Deliverables inherit their academic context from their parent course and drive deadline tracking.
+* **Evaluative Assessments:** Represents graded milestones—such as objective exams or performance-based projects—assigned to a specific course. Deliverables inherit their academic context from their parent course and drive deadline tracking.
 * **Unstructured Knowledge Artifacts (Study Notes):** Represents free-form lecture notes, study checklists, and review summaries authored by the student. Like deliverables, study notes are strictly scoped to a parent course and can be exported externally via native device sharing.
 * **Proactive Reminders & Portability Snapshots:** Represents time-triggered local alerts attached to course or deliverable milestones, alongside self-contained archive snapshots used to safeguard or migrate the student's entire academic workspace across devices.
 
