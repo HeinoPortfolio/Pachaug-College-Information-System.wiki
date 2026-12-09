@@ -1,6 +1,5 @@
 <img src="https://github.com/HeinoPortfolio/Pachaug-College-Information-System/blob/main/Resources/Images/Banner.png" alt="Pachaug College Information System Banner" width="100%">
 
-![Pachaug College Information System Banner](https://github.com)
 
 # Domain Model: Pachaug College Information System (PaCIS)
 
