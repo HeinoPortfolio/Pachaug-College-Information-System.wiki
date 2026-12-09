@@ -17,9 +17,9 @@
 
 This document defines the normalized **SQLite** relational database schema, integrity constraints, indexing strategy, and local security controls for **PaCIS v1.0**.
 
-In accordance with the dual-engine persistence boundary established in `PACIS-CHARTER-001` and `PACIS-DOM-001`:
-* **SQLite (`sqflite`):** Stores structured, hierarchical academic records (`user_profiles`, `academic_terms`, `courses`, and `assessments`) requiring strict relational foreign keys and indexed date/keyword queries.
-* **Hive (`hive_flutter`):** Stores unstructured `StudyNote` objects separately as key-value entries logically linked via `courseId` (detailed in Section 6).
+In accordance with the dual-engine persistence boundary established in `PACIS-CHARTER-001` and `PACIS-DOM-001`: <br>
+🔵 **SQLite (`sqflite`):** Stores structured, hierarchical academic records (`user_profiles`, `academic_terms`, `courses`, and `assessments`) requiring strict relational foreign keys and indexed date/keyword queries. <br>
+🔵 **Hive (`hive_flutter`):** Stores unstructured `StudyNote` objects separately as key-value entries logically linked via `courseId` (detailed in Section 6).
 
 ---
 
@@ -33,10 +33,10 @@ PRAGMA foreign_keys = ON;
 ```
 
 ### 2.2 Schema Naming & Data Type Conventions
-* **Table & Column Naming:** `snake_case` plural table names (`user_profiles`, `academic_terms`, `courses`, `assessments`) and `snake_case` column names.
-* **Primary Keys:** `INTEGER PRIMARY KEY AUTOINCREMENT` for guaranteed unique surrogate IDs.
-* **Timestamps & Dates:** Stored as **ISO-8601 UTC strings** (`TEXT`, e.g., `YYYY-MM-DD` for academic dates and `YYYY-MM-DDTHH:MM:SSZ` for audit timestamps) to support deterministic lexicographical sorting and native SQLite `date()` comparisons.
-* **Enumerations:** Stored as constrained `TEXT` values validated via `CHECK` constraints to preserve human readability during backup exports (`UC21`).
+🔵  **Table & Column Naming:** `snake_case` plural table names (`user_profiles`, `academic_terms`, `courses`, `assessments`) and `snake_case` column names. <br>
+🔵  **Primary Keys:** `INTEGER PRIMARY KEY AUTOINCREMENT` for guaranteed unique surrogate IDs. <br>
+🔵  **Timestamps & Dates:** Stored as **ISO-8601 UTC strings** (`TEXT`, e.g., `YYYY-MM-DD` for academic dates and `YYYY-MM-DDTHH:MM:SSZ` for audit timestamps) to support deterministic lexicographical sorting and native SQLite `date()` comparisons. <br>
+🔵  **Enumerations:** Stored as constrained `TEXT` values validated via `CHECK` constraints to preserve human readability during backup exports (`UC21`). <br>
 
 
 -------
@@ -75,8 +75,8 @@ CREATE TABLE user_profiles (
 </details>
 
 #### Design & Integrity Notes
-* **Whitespace Guardrail (`FR-02`):** The `CHECK(length(trim(...)) > 0)` constraint reinforces UI/repository validation at the database level so blank or whitespace-only usernames and hashes cannot be persisted.
-* **Implicit Unique Index:** SQLite automatically generates a unique B-tree index on `username` via the `UNIQUE` constraint, ensuring sub-millisecond credential lookups during `UC1`.
+🔵  **Whitespace Guardrail (`FR-02`):** The `CHECK(length(trim(...)) > 0)` constraint reinforces UI/repository validation at the database level so blank or whitespace-only usernames and hashes cannot be persisted. <br>
+🔵  **Implicit Unique Index:** SQLite automatically generates a unique B-tree index on `username` via the `UNIQUE` constraint, ensuring sub-millisecond credential lookups during `UC1`.
 
 ------
 
@@ -97,8 +97,8 @@ Represents bounded academic terms (e.g., *Fall 2026*, *Spring 2027*) that serve 
 </details>
 
 #### Table-Level Constraints & Indexes
-* **Chronology Guardrail (`FR-05` / `BR-03`):** `CHECK(date(end_date) >= date(start_date))` enforces at the storage layer that a term's end date can never precede its start date.
-* **Chronological Query Index:** `idx_academic_terms_start_date` optimizes sorting terms chronologically on the Terms Screen (`UC2`, `UC3`).
+🔵  **Chronology Guardrail (`FR-05` / `BR-03`):** `CHECK(date(end_date) >= date(start_date))` enforces at the storage layer that a term's end date can never precede its start date. <br>
+🔵  **Chronological Query Index:** `idx_academic_terms_start_date` optimizes sorting terms chronologically on the Terms Screen (`UC2`, `UC3`).
 
 #### DDL Statement
 
@@ -119,8 +119,8 @@ CREATE INDEX idx_academic_terms_start_date ON academic_terms (start_date);
 </details>
 
 #### Design & Integrity Notes
-* **Protected Deletion (`FR-07` / `UC4`):** Deletion protection when child courses exist is enforced via `ON DELETE RESTRICT` on the `courses.term_id` foreign key (defined in Step 4), preventing accidental deletion of an entire semester's coursework.
-* **Single-User Simplicity:** Per your `Domain Model` (`PACIS-DOM-001`) and `BRD` (`Section 4`), PaCIS is a single-actor device workspace, so `academic_terms` does not require a `user_id` foreign key.
+🔵  **Protected Deletion (`FR-07` / `UC4`):** Deletion protection when child courses exist is enforced via `ON DELETE RESTRICT` on the `courses.term_id` foreign key (defined in Step 4), preventing accidental deletion of an entire semester's coursework. <br>
+🔵  **Single-User Simplicity:** Per your `Domain Model` (`PACIS-DOM-001`) and `BRD` (`Section 4`), PaCIS is a single-actor device workspace, so `academic_terms` does not require a `user_id` foreign key. <br>
 
 
 
@@ -147,9 +147,9 @@ Represents individual courses assigned to a parent `academic_terms` record (`BR-
 
 #### Table-Level Constraints & Indexes
 
-* **Intra-Row Chronology Guardrail (`FR-09` / `BR-03`):** `CHECK(date(end_date) >= date(start_date))` ensures a course's end date never precedes its start date.
-* **Cross-Table Date Boundary Enforcement (`FR-09`):** Because standard SQLite `CHECK` constraints cannot reference columns in another table (`academic_terms.start_date` / `end_date`), inclusive containment within the parent term's dates (`course.start_date >= term.start_date` and `course.end_date <= term.end_date`) is enforced in the **Repository / Domain validation layer** prior to `INSERT` or `UPDATE` (with optional `BEFORE INSERT` / `BEFORE UPDATE` SQLite triggers if desired).
-* **Foreign-Key Index (`idx_courses_term_id`):** SQLite does not automatically index foreign-key columns. Indexing `term_id` prevents full table scans when loading courses for a term (`UC3`, `UC5`) or checking `ON DELETE RESTRICT` during term deletion (`UC4`).
+🔵  **Intra-Row Chronology Guardrail (`FR-09` / `BR-03`):** `CHECK(date(end_date) >= date(start_date))` ensures a course's end date never precedes its start date. <br>
+🔵  **Cross-Table Date Boundary Enforcement (`FR-09`):** Because standard SQLite `CHECK` constraints cannot reference columns in another table (`academic_terms.start_date` / `end_date`), inclusive containment within the parent term's dates (`course.start_date >= term.start_date` and `course.end_date <= term.end_date`) is enforced in the **Repository / Domain validation layer** prior to `INSERT` or `UPDATE` (with optional `BEFORE INSERT` / `BEFORE UPDATE` SQLite triggers if desired). <br>
+🔵 **Foreign-Key Index (`idx_courses_term_id`):** SQLite does not automatically index foreign-key columns. Indexing `term_id` prevents full table scans when loading courses for a term (`UC3`, `UC5`) or checking `ON DELETE RESTRICT` during term deletion (`UC4`). <br>
 
 #### DDL Statement
 
@@ -178,8 +178,8 @@ CREATE INDEX idx_courses_start_date ON courses (start_date);
 
 
 #### Design & Integrity Notes
-* **Enum Alignment:** The `status` `CHECK` values (`inProgress`, `completed`, `dropped`, `planToTake`) match the exact Dart `CourseStatus` enumeration defined in `PACIS-DOM-001` and `UC5`.
-* **Cross-Store Deletion Hook (`FR-11` / `UC7`):** Deleting a row from `courses` automatically cascades to child `assessments` in SQLite (Step 5) and triggers a coordinated repository cleanup of matching `courseId` entries in Hive (Step 6).
+🔵  **Enum Alignment:** The `status` `CHECK` values (`inProgress`, `completed`, `dropped`, `planToTake`) match the exact Dart `CourseStatus` enumeration defined in `PACIS-DOM-001` and `UC5`. <br>
+🔵  **Cross-Store Deletion Hook (`FR-11` / `UC7`):** Deleting a row from `courses` automatically cascades to child `assessments` in SQLite (Step 5) and triggers a coordinated repository cleanup of matching `courseId` entries in Hive (Step 6).
 
 ### 3.4 `assessments` (Graded Course Deliverables)
 Represents graded academic milestones—such as objective exams, quizzes, or performance-based projects—assigned to a parent `courses` record (`BR-02`, `BR-03`, `FR-12`–`FR-14`, `FR-19`, `UC8`–`UC10`, `UC16`, `UC18`).
@@ -200,9 +200,9 @@ Represents graded academic milestones—such as objective exams, quizzes, or per
 </details>
 
 #### Table-Level Constraints & Indexes
-* **Chronology Guardrail (`FR-13` / `BR-03`):** `CHECK(date(end_date) >= date(start_date))` enforces at the database layer that an assessment's due/end date never precedes its start date.
-* **Foreign-Key Index (`idx_assessments_course_id`):** Accelerates loading all assessments for a specific course (`UC6`, `UC16` course filter) and speeds up `ON DELETE CASCADE` lookups when a course is removed (`UC7`).
-* **Deadline Snapshot Index (`idx_assessments_end_date`):** Optimizes chronological range queries for the **Weekly (7-day)** and **Monthly (30-day)** deadline filters (`FR-19`, `UC16`), ensuring query execution remains well below the `≤ 100ms` latency requirement (`NFR-02`).
+🔵  **Chronology Guardrail (`FR-13` / `BR-03`):** `CHECK(date(end_date) >= date(start_date))` enforces at the database layer that an assessment's due/end date never precedes its start date. <br>
+🔵  **Foreign-Key Index (`idx_assessments_course_id`):** Accelerates loading all assessments for a specific course (`UC6`, `UC16` course filter) and speeds up `ON DELETE CASCADE` lookups when a course is removed (`UC7`). <br>
+🔵  **Deadline Snapshot Index (`idx_assessments_end_date`):** Optimizes chronological range queries for the **Weekly (7-day)** and **Monthly (30-day)** deadline filters (`FR-19`, `UC16`), ensuring query execution remains well below the `≤ 100ms` latency requirement (`NFR-02`).
 
 #### DDL Statement
 
@@ -227,8 +227,8 @@ CREATE INDEX idx_assessments_end_date ON assessments (end_date);
 </details>
 
 #### Design & Integrity Notes
-* **Cascading Referential Integrity (`FR-11` / `NFR-03`):** Setting `ON DELETE CASCADE` on `course_id` ensures that deleting a course in `UC7` atomically removes all child assessments in SQLite without leaving orphaned rows.
-* **Enum Alignment:** The `type` `CHECK` values (`objective`, `performance`) match the exact Dart `AssessmentType` enumeration defined in `PACIS-DOM-001` and `UC8`.
+🔵  **Cascading Referential Integrity (`FR-11` / `NFR-03`):** Setting `ON DELETE CASCADE` on `course_id` ensures that deleting a course in `UC7` atomically removes all child assessments in SQLite without leaving orphaned rows. <br>
+🔵  **Enum Alignment:** The `type` `CHECK` values (`objective`, `performance`) match the exact Dart `AssessmentType` enumeration defined in `PACIS-DOM-001` and `UC8`.
 
 
 ---
