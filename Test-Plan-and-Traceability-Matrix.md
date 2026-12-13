@@ -14,3 +14,10 @@
 | Test Case ID | Test Type | Description | Maps to FR/NFR | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | TC-01 | Unit | *Placeholder* | FR-01 | Pending |
+
+
+
+---
+
+[← Back to Wiki Home](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki) <br>
+[← Back to Code Repository](https://github.com)
