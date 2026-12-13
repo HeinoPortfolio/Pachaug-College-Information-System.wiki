@@ -113,3 +113,123 @@ flowchart TB
 | **6. Native OS Integrations** | Bridges local device capabilities (`flutter_local_notifications`, native date pickers, `url_launcher`/`share_plus`, file picker). | Operates 100% offline with zero network permissions (`NFR-01`) or external cloud dependencies. |
 
 </details>
+
+---
+
+## 4. Cross-Store Cascading Course Deletion (`UC7` / `FR-11`)
+
+Deleting a course triggers relational cascading deletes in SQLite while coordinating a matching purge of study notes in Hive so zero orphaned records remain (`NFR-03`).
+
+<details>
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Student as Student (Leo)
+    participant UI as Course Screen (UI)
+    participant State as State Provider
+    participant Coord as Cross-Store Coordinator
+    participant SQLite as SQLite Engine
+    participant Hive as Hive Box (study_notes)
+    participant OS as Native OS Notifications
+
+    Student->>UI: Tap Options (⋮) → Delete Course
+    UI->>State: deleteCourse(courseId)
+    State->>Coord: executeCascadingDelete(courseId)
+
+    activate Coord
+    Coord->>SQLite: DELETE FROM courses WHERE id = ?
+    activate SQLite
+    Note over SQLite: PRAGMA foreign_keys = ON<br/>Cascades DELETE to child assessments
+    SQLite-->>Coord: Course & Assessments deleted
+    deactivate SQLite
+
+    Coord->>OS: cancelNotificationsForCourse(courseId)
+    OS-->>Coord: Pending alerts cleared
+
+    Coord->>Hive: queryKeysWhere(note.courseId == courseId)
+    activate Hive
+    Hive-->>Coord: matchingNoteKeys[]
+    
+    alt Hive Purge Succeeds
+        Coord->>Hive: deleteAll(matchingNoteKeys)
+        Hive-->>Coord: Notes purged (0 orphans)
+    else Hive Write Interrupted (RSK-01)
+        Coord->>Coord: Log pending purge ID for startup reconciliation
+    end
+    deactivate Hive
+
+    Coord-->>State: DeleteResult.success
+    deactivate Coord
+
+    State-->>UI: Refresh course list & show confirmation
+    UI-->>Student: Display updated screen
+```
+
+</details>
+
+
+---
+
+## 5. Atomic Backup Export & Restore (`UC20`–`UC21` / `BR-07`)
+
+Because PaCIS stores data across two local engines with zero cloud sync, the Cross-Store Coordinator packages SQLite tables and Hive notes into a single SHA-256 checksummed archive and restores them inside a rollback-safe transaction.
+
+<details>
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Student as Student (Leo)
+    participant UI as Backup & Data Screen
+    participant State as State Provider
+    participant Coord as Cross-Store Coordinator
+    participant SQLite as SQLite Engine
+    participant Hive as Hive Box (study_notes)
+    participant FileSys as Native OS File Picker / FS
+
+    rect rgb(30, 41, 59)
+        Note over Student,FileSys: Flow A: Export Local Backup (UC21)
+        Student->>UI: Tap "Export Local Backup"
+        UI->>State: exportBackup()
+        State->>Coord: createBackupSnapshot()
+        activate Coord
+        Coord->>SQLite: Read user_profiles, terms, courses, assessments
+        SQLite-->>Coord: Relational payload
+        Coord->>Hive: Read all study_notes entries
+        Hive-->>Coord: NoSQL payload
+        Coord->>Coord: Bundle JSON + schemaVersion + SHA-256 checksum
+        Coord->>FileSys: Save timestamped .pacis archive
+        FileSys-->>Coord: File saved path
+        Coord-->>State: ExportSuccess(filePath)
+        deactivate Coord
+        State-->>UI: Show export confirmation & path
+    end
+
+    rect rgb(23, 37, 84)
+        Note over Student,FileSys: Flow B: Restore from Backup (UC20)
+        Student->>UI: Tap "Restore from Backup"
+        UI->>FileSys: Open Native File Picker
+        FileSys-->>UI: Selected backup file
+        UI->>State: restoreBackup(file)
+        State->>Coord: validateAndRestore(file)
+        activate Coord
+        Coord->>Coord: Verify schemaVersion & SHA-256 checksum
+
+        alt Checksum Invalid or Corrupted
+            Coord-->>State: RestoreError("Corrupted archive")
+            State-->>UI: Abort & show error (existing data untouched)
+        else Checksum Valid
+            Coord->>SQLite: BEGIN TRANSACTION → Replace tables → COMMIT
+            SQLite-->>Coord: Relational state restored
+            Coord->>Hive: Clear box & write restored study_notes
+            Hive-->>Coord: Notes restored
+            Coord-->>State: RestoreSuccess
+            State-->>UI: Refresh app state & confirm restore
+        end
+        deactivate Coord
+    end
+```
+
+</details>
+
