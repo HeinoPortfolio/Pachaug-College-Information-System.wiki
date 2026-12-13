@@ -325,6 +325,6 @@ In accordance with `BR-01`, `FR-01`–`FR-03`, and `NFR-01`, PaCIS enforces defe
 
 
 [← Back to Wiki Home](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki) <br>
-[← Back to Code Repository]()
+[← Back to Code Repository](https://github.com/HeinoPortfolio/PaCIS-code)
 
 
