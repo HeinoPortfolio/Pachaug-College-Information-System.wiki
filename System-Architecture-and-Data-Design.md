@@ -7,8 +7,8 @@
 **Effective Date:** December 12, 2026  
 **Status:** Phase 06 – Architecture & Design  
 **Author / Solutions Architect:** Matthew Heino  
-**Upstream Inputs:** Business Requirements (`PACIS-BRD-001`) | Software Requirements (`PACIS-SRS-001`) | Domain Model (`PACIS-DOM-001`) | Relational Schema (`PACIS-DB-001`)  
-**Downstream Documents:** Test Plan & Traceability Matrix (`PACIS-QA-001`)  
+**Upstream Inputs:** [Business Requirements (`PACIS-BRD-001`)](Business-Requirements) | [Software Requirements (`PACIS-SRS-001`)](Software-Requirements-Specification) | [Domain Model (`PACIS-DOM-001`)](Domain-Model) | [Relational Schema (`PACIS-DB-001`)](Relational-Schema)  
+**Downstream Documents:** [Test Plan & Traceability Matrix (`PACIS-QA-001`)](Test-Plan-and-Traceability-Matrix)  
 
 ---
 
