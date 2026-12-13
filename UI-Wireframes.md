@@ -696,6 +696,158 @@ flowchart LR
 | **Delete Note Action (`🗑️`)** | `IconButton` + `INoteRepository` | Removes the entry by UUID key from `study_notes.hive` while leaving the parent SQLite `Course` untouched (`FR-16`, `UC13` Flow 2a). |
 
 
+---
+
+## 6. Search, Notifications & Local Backup Wireframes
+
+### 6.1 UI-12a: Search & Filter Assessments (`UC16` | `FR-19`, `NFR-02`)
+
+Delivers sub-100ms offline filtering (`NFR-02`) over SQLite `assessments` using `idx_assessments_end_date` and `idx_assessments_course_id`, allowing Leo to isolate upcoming **Weekly (7-day)** or **Monthly (30-day)** deadlines, search by keyword, or filter by parent course within seconds.
+
+```mermaid
+flowchart TB
+    subgraph Screen_UI12A ["UI-12a: Search & Filter Assessments Screen"]
+        direction TB
+        subgraph AppBar_12A ["Top AppBar"]
+            direction LR
+            BtnDrawer12A["IconButton: Menu ≡"]
+            Title12A["Title: Search Assessments"]
+            BtnSearch12A["IconButton: Keyword Search 🔍"]
+            BtnHelp12A["IconButton: Help ?"]
+        end
+
+        KeywordBar["Collapsible SearchBar: Enter assessment title keyword..."]
+
+        subgraph SnapshotCard ["Chronological Snapshot Filter (FR-19)"]
+            direction TB
+            RadioRow["Radio Group: (•) Weekly (Next 7 Days)  |  ( ) Monthly (Next 30 Days)"]
+            BtnRunReport["FilledButton: Select Weekly or Monthly Report"]
+            RadioRow --- BtnRunReport
+        end
+
+        subgraph CourseFilterRow ["Parent Course Filter (FR-19)"]
+            direction LR
+            CourseDrop12A["DropdownButton: Select Parent Course"]
+            BtnFilterCourse["FilledTonalButton: Select Course"]
+        end
+
+        BtnReset12A["OutlinedButton: Reset Search (Clear All Filters)"]
+
+        subgraph FilteredAssessList ["Filtered Assessment Results (<= 100ms)"]
+            direction TB
+            ResCard1["Assessment Card: Midterm Exam • Due: 2026-10-15 | Menu ⋮"]
+            Empty12A["Empty State: No assessments match current filter criteria"]
+            ResCard1 -.->|0 Matches| Empty12A
+        end
+
+        AppBar_12A --- KeywordBar --- SnapshotCard --- CourseFilterRow --- BtnReset12A --- FilteredAssessList
+    end
+
+    ResCard1 -->|Update / Delete| EditAssess12A(["UI-10b: Update Assessment (UC9 / UC10)"])
+```
+
+#### Component & Interaction Specifications
+
+| Element | Widget Type | Behavior & Validation Rules |
+| :--- | :--- | :--- |
+| **Keyword Search Bar (`🔍`)** | `SearchBar` / `TextField` | Executes parameterized `LIKE` queries against `assessments.title` in SQLite (`FR-19`, `UC16` Flow 2a). |
+| **Weekly / Monthly Snapshot** | `RadioListTile` + `FilledButton` | Queries `getAssessmentsDueBetween(now, now + 7d/30d)` using `idx_assessments_end_date` under 100ms (`NFR-02`, `UC16`). |
+| **Parent Course Dropdown** | `DropdownButtonFormField` | Filters `assessments` by `course_id` (`idx_assessments_course_id`) (`UC16` Flow 2b). |
+| **Reset Search Button** | `OutlinedButton` | Clears active keyword, date-window, and course filters and restores the full chronological assessment list (`UC16` Flow 2c). |
+
+---
+
+### 6.2 Search & Filter Notes
+
+This screen lets the student filter local Hive study entries in under 100ms by typing text or choosing a linked SQLite class.
+
+```mermaid
+flowchart TB
+    subgraph Screen_Notes ["Notes Search View"]
+        direction TB
+        TopBar["Top Bar: Menu | Notes Search | Search Icon | Help"]
+        QueryInput["Text Input: Filter by headline or text"]
+        ClassPicker["Class Selector & Apply Button"]
+        ClearBtn["Clear Filters Button"]
+        ResultArea["Matching Note Cards or Empty Prompt"]
+        TopBar --- QueryInput --- ClassPicker --- ClearBtn --- ResultArea
+    end
+
+    ResultArea -->|Inspect or Share| DetailScreen(["Read-Only Note Screen"])
+```
+
+- **Search Bar:** Reveals a text input that matches keywords against local note headlines and bodies offline.
+- **Class Filter:** Populates a dropdown from SQLite classes so the student can narrow notes to one subject.
+- **Clear Filters:** Resets active text and class selections to restore the full note list.
+- **Card Menu:** Opens read-only viewing, editing, native email sharing, or local deletion for each result.
+
+
+---
+
+### 6.3 Notification Scheduler
+
+This screen allows the student to queue offline device reminders for a class or graded deliverable's start and due dates without cloud push servers.
+
+```mermaid
+flowchart TB
+    subgraph Screen_Alerts ["Notification Scheduler View"]
+        direction TB
+        TopBar["Top Bar: Back | Schedule Alerts | Help"]
+        RecordBanner["Target Item: Course or Assessment Title"]
+        StartRow["Start Alert Date Field & Set Start Button"]
+        EndRow["End Alert Date Field & Set End Button"]
+        ValidationBox["Alerts: Past Date Warning or OS Permission Prompt"]
+        TopBar --- RecordBanner --- StartRow --- EndRow
+        StartRow & EndRow -.->|Invalid Date or Permission Denied| ValidationBox
+    end
+
+    StartRow & EndRow -->|Pick Date| DateModal(["Native OS Date Picker"])
+    StartRow & EndRow -->|Valid Future Date| LocalAlarm(["Device Notification Queue"])
+```
+
+- **Target Item Banner:** Displays the linked class or deliverable title so the student confirms what the reminder covers.
+- **Independent Start & End Controls:** Lets the student schedule a start alert, a due alert, or both using native OS date pickers.
+- **Past Date Guardrail:** Blocks dates that have already passed and prompts the student to select a future reminder date.
+- **OS Permission Fallback:** Detects disabled notification permissions and offers a direct prompt to enable alerts in device settings.
+
+---
+
+### 6.4 Backup & Data Management
+
+This screen lets the student export all local SQLite records and Hive study entries into a single portable archive or restore an existing backup offline.
+
+```mermaid
+flowchart TB
+    subgraph Screen_Backup ["Backup & Data View"]
+        direction TB
+        TopBar["Top Bar: Menu | Backup & Data | Help"]
+        StatusCard["Local Vault Summary: SQLite + Hive Ready"]
+        ExportBtn["Export Local Backup Button"]
+        RestoreBtn["Restore from Backup Button"]
+        StatusBanner["Feedback: Export Path or Checksum Validation Alert"]
+        TopBar --- StatusCard --- ExportBtn --- RestoreBtn
+        ExportBtn & RestoreBtn -.->|Success or Error| StatusBanner
+    end
+
+    ExportBtn -->|Saves JSON Archive| FileSave(["Native OS Save / Share Dialog"])
+    RestoreBtn -->|Selects Archive| FilePick(["Native OS File Picker"])
+    FilePick -->|Validates Checksum| ConfirmModal(["Overwrite Confirmation Dialog"])
+```
+
+- **Vault Summary Card:** Displays local persistence status across SQLite and Hive with zero cloud dependencies.
+- **Export Local Backup:** Packages all profile, term, class, deliverable, and note records into a timestamped archive with a SHA-256 checksum and opens the native save dialog.
+- **Restore from Backup:** Opens the native file picker, verifies schema compatibility and archive integrity, and prompts for confirmation before replacing local data inside a rollback-safe transaction.
+- **Error Guardrails:** Aborts corrupted files or insufficient-storage writes cleanly while leaving live local records untouched.
+
+---
+
+[← Back to Wiki Home](https://github.com)
+
+[← Back to Code Repository](https://github.com)
+
+
+
+
 
 
 
