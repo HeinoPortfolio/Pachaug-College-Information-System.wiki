@@ -197,4 +197,22 @@ Exported backup files (`pacis_backup_YYYYMMDD_HHMMSS.json`) serialize both stora
 
 </details>
 
+---
+
+## 6. Extensibility & Future Interfaces
+
+Although MVP v1.0 operates strictly as a single-user offline application (`PACIS-CHARTER-001` §3.2), the layered repository and service abstractions establish clean extension seams for future roadmap phases without requiring changes to core SQLite or Hive schemas.
+
+### 6.1 Role-Based Access Control (RBAC) Seam
+* **Current State (v1.0):** Single local `UserProfile` row (`id = 1`) representing the Student actor.
+* **Extension Seam:** Introducing a `role` column (`student`, `faculty`, `admin`) on `user_profiles` and wrapping `IAcademicRepository` in a policy decorator (`AuthorizedAcademicRepository`) allows multi-role permissions (e.g., read-only advisor views or administrative term locks) without modifying UI widgets or database drivers.
+
+### 6.2 On-Device Generative AI (GenAI) Assistant Hooks
+* **Current State (v1.0):** Manual note entry (`UC11`–`UC12`) and keyword search (`UC17`).
+* **Extension Seam:** Because `INoteRepository` and `IAcademicRepository` expose clean, typed domain entities (`StudyNote`, `Course`, `Assessment`), an offline small language model (SLM) service (`IStudyAssistantService`) can be injected into the Application layer to generate flashcards, summarize lecture notes, or suggest study schedules 100% locally on-device—preserving the zero-network privacy guarantee (`NFR-01`).
+
+---
+
+[← Back to Architecture Diagram](https://github.com) | [← Back to Wiki Home](https://github.com) | [← Back to Code Repository](https://github.com)
+
 
