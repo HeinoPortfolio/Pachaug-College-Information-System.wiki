@@ -78,3 +78,8 @@ Because PaCIS is built as a dedicated software engineering showcase rather than 
 ## 7. Recommendation & Authorization
 Proceed with **Option 3 (Offline-First Dual-Engine Flutter Application)** under full SDLC documentation governance. Upon baseline approval of this Business Case, all downstream requirements and architectural specifications (`PACIS-OPS-001`, `PACIS-BRD-001`, `PACIS-CHARTER-001`, `PACIS-SRS-001`, `PACIS-SDD-001`, and `PACIS-QA-001`) are authorized for completion prior to application coding.
 
+---
+
+[← Back to Wiki Home](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki) <br>
+[← Back to Code Repository](https://github.com)
+
