@@ -8,7 +8,7 @@
 **Status:** Phase 01 – Completed & Baselined  
 **Author / Business Analyst:** Matthew Heino  
 **Upstream Input:** None (Initial Project Justification)  
-**Downstream Documents:** Operational Scenario (`PACIS-OPS-001`) | Business Requirements Document (`PACIS-BRD-001`) | Project Charter (`PACIS-CHARTER-001`)
+**Downstream Documents:** [Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario) | [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)
 
 **Document Purpose:** This Business Case establishes the strategic justification, problem analysis, cost-benefit evaluation, and scope boundaries for the Pachaug College Information System (`PCS-1.0` / `PaCIS`), authorizing the transition into formal operational analysis and charter definition.
 
