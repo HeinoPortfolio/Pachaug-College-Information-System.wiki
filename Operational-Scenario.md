@@ -2,16 +2,11 @@
 
 # Operational Scenario: Pachaug College Information System (PaCIS)
 
-**Document ID:** PACIS-OPS-001
-
-**Version:** 1.0 (Baselined)
-
-**Effective Date:** November 26, 2026
-
-**Status:** Phase 03 – Completed & Baseline
-
-**Author / Systems Analyst:** Matthew Heino
-
+**Document ID:** PACIS-OPS-001 <br>
+**Version:** 1.0 (Baselined) <br>
+**Effective Date:** November 26, 2026 <br>
+**Status:** Phase 03 – Completed & Baseline <br>
+**Author / Systems Analyst:** Matthew Heino <br>
 **Related Documents:** [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)  
 
 > **Document Purpose:** This Operational Scenario defines the end-to-end user environment, daily academic workflows, connectivity pain points, and target operational state that serve as the baseline input for the PaCIS Business Requirements Document (`PACIS-BRD-001`).
