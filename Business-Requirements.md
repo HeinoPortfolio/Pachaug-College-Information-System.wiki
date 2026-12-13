@@ -44,3 +44,8 @@ Develop a self-contained academic scheduling application (**PCS-1.0 – Pachaug 
 | **Single-Actor Scope** | The system is designed exclusively for a single primary actor (**Student**) managing personal academic records. |
 | **Platform Native Integration** | Relies on native OS capabilities for calendar date pickers, local push notifications, and email sharing rather than third-party paid services. |
 
+---
+
+[← Back to Wiki Home](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki) <br>
+[← Back to Code Repository](https://github.com)
+
