@@ -7,8 +7,8 @@
 **Effective Date:** December 12, 2026  
 **Status:** Phase 06 – Architecture & Design  
 **Author:** Matthew Heino  
-**Upstream Inputs:** [Project Charter](Project-Charter) | [SRS](Software-Requirements-Specification) | [Domain Model](Domain-Model) | [Relational Schema](Relational-Schema)  
-**Downstream Documents:** [System Architecture & Data Design](System-Architecture-and-Data-Design) | [Test Plan](Test-Plan-and-Traceability-Matrix)  
+**Upstream Inputs:** [Project Charter(`PACIS-CHARTER-001`)](Project-Charter) | [Software Requirements Specification (SRS) (`PACIS-SRS-001`)](Software-Requirements-Specification) | [Domain Model(`PACIS-DOM-001`)](Domain-Model) | [Relational Schema (`PACIS-DB-001`)](Relational-Schema)  
+**Downstream Documents:** [System Architecture & Data Design(`PACIS-SDD-001`)](System-Architecture-and-Data-Design) | [Test Plan and Traceability Matrix (PACIS-QA-001``)](Test-Plan-and-Traceability-Matrix)  
 
 ---
 
