@@ -48,7 +48,7 @@ This repository follows a structured, sequential documentation pipeline before w
 ---
 
 ## Quick Links
-> **[Main Code Repository]()** – View source code and diagrams. (Not Available - will be available once the coding has begun.) <br>
+> **[Main Code Repository](https://github.com/HeinoPortfolio/PaCIS-code)** – View source code and diagrams. (Not Available - will be available once the coding has begun.) <br>
 > **[README.md](https://github.com/HeinoPortfolio/Pachaug-College-Information-System)** – High-level project summary and documentation. 
 
 
