@@ -7,8 +7,8 @@
 **Version:** 1.0  
 **Status:** Phase 06 – Architecture & Design  
 **Author / Solutions Architect:** Matthew Heino  
-**Upstream Inputs:** Business Requirements Document (PACIS-BRD-001) | Software Requirements Specification (PACIS-SRS-001) | Use Case Catalog (PACIS-UC-001)  
-**Downstream Documents:** System Architecture & Data Design (PACIS-SDD-001) | Relational Schema & Security (PACIS-DB-001)  
+**Upstream Inputs:** [Business Requirements Document (PACIS-BRD-001)](Business-Requirements) | [Software Requirements Specification (PACIS-SRS-001)](Software-Requirements-Specification) | [Use Case Catalog (PACIS-UC-001)](Use-Case-Catalog)  
+**Downstream Documents:** [System Architecture & Data Design (PACIS-SDD-001)](System-Architecture-and-Data-Design) | [Relational Schema & Security (PACIS-DB-001)](Relational-Schema)  
 
 ---
 
