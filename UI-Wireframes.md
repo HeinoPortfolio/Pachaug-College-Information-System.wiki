@@ -1,23 +1,14 @@
 <img src="https://github.com/HeinoPortfolio/Pachaug-College-Information-System/blob/main/Resources/Images/Banner.png" alt="Pachaug College Information System Banner" width="100%">
 
-![PaCIS Banner](https://github.com)
-
 # UI Wireframes & Prototypes: PaCIS
 
 **Document ID:** PACIS-UI-001
-
 **Version:** 1.0
-
 **Effective Date:** December 12, 2026
-
 **Status:** Phase 06 – Architecture & Design
-
 **Author / UX & Systems Designer:** Matthew Heino
-
 **Upstream Inputs:** [Persona]() | [Requirements]() | [Use Cases]() | [System Design]()
-
 **Downstream Documents:** [Test Plan]()
-
 **Document Purpose:** This artifact translates user workflows, functional specifications, and storage constraints into concrete mobile layouts, navigation hierarchies, and interactive screen blueprints for the Flutter client.
 
 ---
@@ -26,17 +17,15 @@
 
 ### 1.1 Core Design Principles
 
-🟣 **Zero-Latency Offline Feedback:** Every screen renders instant local responses, explicit validation messages, and clear empty-state guidance without spinners or network timeouts.
-
-🟣 **Five-Second Deadline Clarity:** Navigation drawers, quick-filter chips, and chronological cards surface weekly and monthly coursework within two taps for busy students between lectures.
-
-🟣 **Hierarchy-First Layout:** Visual containment mirrors the relational academic structure (`Terms → Courses → Assessments & Study Notes`), keeping parent context visible while editing child records.
-
-🟣 **Native OS Familiarity:** Date pickers, local reminder scheduling, email sharing, and backup file pickers invoke standard Material 3 and native mobile dialogs.
-
+🟣 **Zero-Latency Offline Feedback:** Every screen renders instant local responses, explicit validation messages, and clear empty-state guidance without spinners or network timeouts. <br>
+🟣 **Five-Second Deadline Clarity:** Navigation drawers, quick-filter chips, and chronological cards surface weekly and monthly coursework within two taps for busy students between lectures.  <br>
+🟣 **Hierarchy-First Layout:** Visual containment mirrors the relational academic structure (`Terms → Courses → Assessments & Study Notes`), keeping parent context visible while editing child records. <br>
+🟣 **Native OS Familiarity:** Date pickers, local reminder scheduling, email sharing, and backup file pickers invoke standard Material 3 and native mobile dialogs. <br>
 🟣 **Built-In Contextual Guidance:** Every primary workspace includes a top-bar help trigger (`?`) that opens offline screen instructions without clearing unsaved form inputs.
 
 ### 1.2 Master Screen Inventory
+
+<details>
 
 | Screen ID | Screen Name | Purpose & Key UI Controls | Traces To |
 | :--- | :--- | :--- | :--- |
@@ -53,6 +42,8 @@
 | **UI-11** | **Study Note Views** | Add/edit note editor (`UI-11a`), read-only detail view (`UI-11b`), and native OS email share trigger. | `UC11`–`UC13`, `UC15`, `FR-15`–`FR-17` |
 | **UI-12** | **Alerts, Search & Backup** | Local notification scheduler (`UI-12d`), 7d/30d assessment search (`UI-12a`), note search (`UI-12b`), and JSON backup/restore (`UI-12c`). | `UC14`, `UC16`–`UC17`, `UC20`–`UC21`, `FR-18`–`FR-21` |
 
+</details>
+
 ---
 
 ## 2. Navigation Architecture & Screen Flow
@@ -60,6 +51,8 @@
 PaCIS uses a **hub-and-spoke navigation drawer (`≡`)** paired with **hierarchical drill-down views** (`Terms → Term Details → Course Details → Assessments & Notes`). Every authenticated screen keeps a uniform top `AppBar` with a navigation trigger (`≡` or `←`) and an offline contextual help trigger (`?`).
 
 ### 2.1 End-to-End Application Navigation Diagram
+
+<details>
 
 ```mermaid
 flowchart TD
@@ -92,7 +85,11 @@ flowchart TD
     UI11B -.->|Share Option| OSMail(["Native OS Email Client (UC15)"])
 ```
 
+</details>
+
 ### 2.2 Global AppBar & Interaction Patterns
+
+<details>
 
 | UI Element | Placement | Behavior & Traceability |
 | :--- | :--- | :--- |
@@ -102,6 +99,7 @@ flowchart TD
 | **Card Overflow Menu (`⋮`)** | Trailing edge of entity cards | Exposes contextual actions (**View Details**, **Update**, **Delete**, **Add Notification**, **Share Note**) without cluttering card layouts. |
 | **Validation & Status Feedback** | Bottom `SnackBar` / inline text | Displays transient local error messages (e.g., invalid date bounds, restricted term deletion) or confirmation banners within 100ms (`FR-02`, `FR-07`, `NFR-02`). |
 
+</details>
 
 ---
 
@@ -110,6 +108,8 @@ flowchart TD
 ### 3.1 UI-01: Local Login Screen (`UC1` | `FR-01`–`FR-03`)
 
 Provides offline authentication against the local `user_profiles` SQLite table with zero network dependency (`NFR-01`).
+
+<details>
 
 ```mermaid
 flowchart TB
@@ -133,6 +133,8 @@ flowchart TB
     BtnLogin -->|Valid Salted Hash| NextScreen(["Navigate to UI-02: Main Dashboard"])
 ```
 
+</details>
+
 #### Component & Interaction Specifications
 
 | Element | Widget Type | Behavior & Validation Rules |
@@ -143,12 +145,13 @@ flowchart TB
 | **Clear Button** | `OutlinedButton` | Clears both text controllers immediately and returns focus to **Username** (`FR-03`, `UC1` Flow 2a). |
 
 
-
 ---
 
 ### 3.2 UI-02: Main Dashboard (`UC18`, `UC19`)
 
 Acts as the authenticated landing screen, presenting Leo with a zero-clutter quick-start orientation card and immediate access to the navigation drawer (`≡`) or deadline filters.
+
+<details>
 
 ```mermaid
 flowchart TB
@@ -187,6 +190,8 @@ flowchart TB
     BtnDeadlines -->|Routes to| SearchAssess(["UI-12a: Search Assessments"])
 ```
 
+</details>
+
 #### Component & Interaction Specifications
 
 | Element | Widget Type | Behavior & Validation Rules |
@@ -196,10 +201,11 @@ flowchart TB
 | **Quick-Start Card** | `Card` (Material 3) | Displays built-in onboarding guidance without requiring network calls (`UC19` Flow 1a). |
 | **Shortcut Actions** | `FilledTonalButton` | Direct shortcuts to **UI-04 (Terms List)** and **UI-12a (Search Assessments)** for sub-5-second deadline checks. |
 
-
 ---
 
 ### 3.3 UI-03: Global Navigation Drawer & Contextual Help Modal (`UC18`, `UC19`)
+
+<details>
 
 ```mermaid
 flowchart LR
@@ -221,6 +227,8 @@ flowchart LR
     Drawer --> DrawerMenu
     HelpModal -->|Tap Close| AppBar
 ```
+</details>
+
 
 #### Component & Interaction Specifications
 
@@ -239,6 +247,8 @@ flowchart LR
 ### 4.1 UI-04: Terms List (`UC2`–`UC4` | `FR-04`–`FR-07`)
 
 Displays all top-level `AcademicTerm` records from SQLite sorted chronologically by `start_date`, with an overflow menu (`⋮`) per card and a protected-deletion guardrail (`ON DELETE RESTRICT`).
+
+<details>
 
 ```mermaid
 flowchart TB
@@ -277,6 +287,8 @@ flowchart TB
     Menu1 -->|Update Term| AddTerm
 ```
 
+</details>
+
 #### Component & Interaction Specifications
 
 | Element | Widget Type | Behavior & Validation Rules |
@@ -292,6 +304,8 @@ flowchart TB
 ### 4.2 UI-05: Add / Edit Term (`UC2`, `UC3` | `FR-04`–`FR-06`)
 
 Provides a unified create/edit form for `AcademicTerm` records, integrating the native OS date picker (`showDatePicker()`) and enforcing chronology validation (`end_date >= start_date`).
+
+<details>
 
 ```mermaid
 flowchart TB
@@ -325,6 +339,8 @@ flowchart TB
     BtnSave05 -->|Valid Record| ReturnTerms(["Persist in SQLite & Return to UI-04"])
 ```
 
+</details>
+
 #### Component & Interaction Specifications
 
 | Element | Widget Type | Behavior & Validation Rules |
@@ -339,6 +355,8 @@ flowchart TB
 ### 4.3 UI-06: Term Details (`UC3`, `UC5` | `FR-06`, `FR-08`)
 
 Displays a read-only summary header for the selected `AcademicTerm` alongside a filtered list of all assigned child `Course` cards (`courses.term_id = term.id`), providing the primary entry point (`+`) to add new courses within that term's date boundaries.
+
+<details>
 
 ```mermaid
 flowchart TB
@@ -370,6 +388,8 @@ flowchart TB
     CourseCard1 -->|Tap Card or View Details| CourseDetails(["UI-09: Course Details (UC6)"])
 ```
 
+</details>
+
 #### Component & Interaction Specifications
 
 | Element | Widget Type | Behavior & Validation Rules |
@@ -384,6 +404,8 @@ flowchart TB
 ### 4.4 UI-07: Courses List (`UC6`, `UC7`, `UC18` | `FR-10`, `FR-11`)
 
 Provides a consolidated, cross-term catalog of all `Course` records stored in SQLite (accessed via the global Navigation Drawer `≡`), allowing students to inspect, edit, schedule reminders for, or execute cascading cross-store deletions (`UC7`) on any class without drilling down through individual terms.
+
+<details>
 
 ```mermaid
 flowchart TB
@@ -417,6 +439,8 @@ flowchart TB
     CMenu1 -->|Add Notification| UI12D(["UI-12d: Schedule Alerts (UC14)"])
 ```
 
+</details>
+
 #### Component & Interaction Specifications
 
 | Element | Widget Type | Behavior & Validation Rules |
@@ -432,6 +456,8 @@ flowchart TB
 ### 4.5 UI-08: Add / Edit Course (`UC5`, `UC6` | `FR-08`–`FR-10`)
 
 Provides a unified create/edit form for `Course` records assigned to a parent `AcademicTerm`, capturing required syllabus and instructor contact fields while enforcing inclusive parent-term date containment (`term.start_date <= course.start_date <= course.end_date <= term.end_date`).
+
+<details>
 
 ```mermaid
 flowchart TB
@@ -471,6 +497,8 @@ flowchart TB
     BtnSave08 -->|Valid Record| ReturnPrev08(["Persist in SQLite & Return to Previous Screen"])
 ```
 
+</details>
+
 #### Component & Interaction Specifications
 
 | Element | Widget Type | Behavior & Validation Rules |
@@ -486,6 +514,8 @@ flowchart TB
 ### 4.6 UI-09: Course Details (`UC6`, `UC8`, `UC11` | `FR-10`)
 
 Serves as the central academic workspace for an individual `Course`, uniting relational syllabus details and child `Assessment` cards from **SQLite** with unstructured `StudyNote` cards from **Hive** on a single scrollable screen.
+
+<details> 
 
 ```mermaid
 flowchart TB
@@ -527,6 +557,8 @@ flowchart TB
     NCard1 -->|Overflow Menu ⋮| UI11B(["UI-11b: Read-Only Note View / Share (UC13, UC15)"])
 ```
 
+</details>
+
 #### Component & Interaction Specifications
 
 | Element | Widget Type | Behavior & Validation Rules |
@@ -544,6 +576,8 @@ flowchart TB
 ### 5.1 UI-10a: Global Assessments List (`UC9`, `UC10`, `UC18` | `FR-12`, `FR-14`)
 
 Displays a cross-course list of all graded `Assessment` records stored in SQLite (accessed via the global Navigation Drawer `≡`), allowing students to inspect, edit, schedule reminders for, or delete individual assessments without drilling into specific courses (`UC18` Flow 1a).
+
+<details>
 
 ```mermaid
 flowchart TB
@@ -576,6 +610,8 @@ flowchart TB
     AMenu1 -->|Add Notification| UI12D(["UI-12d: Schedule Alerts (UC14)"])
 ```
 
+</details>
+
 #### Component & Interaction Specifications
 
 | Element | Widget Type | Behavior & Validation Rules |
@@ -590,6 +626,8 @@ flowchart TB
 ### 5.2 UI-10b: Add / Edit Assessment Form (`UC8`, `UC9`, `UC14` | `FR-12`, `FR-13`, `FR-18`)
 
 Provides a unified create/edit form for graded `Assessment` records linked to a parent `Course`, capturing required title, start/end dates via native OS date pickers, and evaluation category (`objective` or `performance`) while enforcing date chronology (`end_date >= start_date`).
+
+<details>
 
 ```mermaid
 flowchart TB
@@ -626,6 +664,8 @@ flowchart TB
     BtnSave10B -->|Valid Record| ReturnCourse09(["Persist in SQLite & Return to Previous Screen"])
 ```
 
+</details>
+
 #### Component & Interaction Specifications
 
 | Element | Widget Type | Behavior & Validation Rules |
@@ -641,6 +681,8 @@ flowchart TB
 ### 5.3 UI-11: Study Note Editor, Read-Only View & Native Email Share (`UC11`–`UC13`, `UC15` | `FR-15`–`FR-17`)
 
 Manages unstructured lecture notes and study checklists persisted in the local **Hive** key-value box (`study_notes.hive`), separating active text editing (**UI-11a**) from safe read-only review and one-tap native email sharing (**UI-11b**).
+
+<details>
 
 ```mermaid
 flowchart LR
@@ -685,6 +727,8 @@ flowchart LR
     ShareBtn -->|url_launcher / share_plus| NativeMail(["Native OS Email Client<br/>Subject: Note Title • Body: Note Body"])
 ```
 
+</details>
+
 #### Component & Interaction Specifications
 
 | Element | Widget Type | Behavior & Validation Rules |
@@ -703,6 +747,8 @@ flowchart LR
 ### 6.1 UI-12a: Search & Filter Assessments (`UC16` | `FR-19`, `NFR-02`)
 
 Delivers sub-100ms offline filtering (`NFR-02`) over SQLite `assessments` using `idx_assessments_end_date` and `idx_assessments_course_id`, allowing Leo to isolate upcoming **Weekly (7-day)** or **Monthly (30-day)** deadlines, search by keyword, or filter by parent course within seconds.
+
+<details>
 
 ```mermaid
 flowchart TB
@@ -746,6 +792,8 @@ flowchart TB
     ResCard1 -->|Update / Delete| EditAssess12A(["UI-10b: Update Assessment (UC9 / UC10)"])
 ```
 
+</details>
+
 #### Component & Interaction Specifications
 
 | Element | Widget Type | Behavior & Validation Rules |
@@ -760,6 +808,8 @@ flowchart TB
 ### 6.2 Search & Filter Notes
 
 This screen lets the student filter local Hive study entries in under 100ms by typing text or choosing a linked SQLite class.
+
+<details>
 
 ```mermaid
 flowchart TB
@@ -776,6 +826,8 @@ flowchart TB
     ResultArea -->|Inspect or Share| DetailScreen(["Read-Only Note Screen"])
 ```
 
+</details>
+
 - **Search Bar:** Reveals a text input that matches keywords against local note headlines and bodies offline.
 - **Class Filter:** Populates a dropdown from SQLite classes so the student can narrow notes to one subject.
 - **Clear Filters:** Resets active text and class selections to restore the full note list.
@@ -787,6 +839,8 @@ flowchart TB
 ### 6.3 Notification Scheduler
 
 This screen allows the student to queue offline device reminders for a class or graded deliverable's start and due dates without cloud push servers.
+
+<details>
 
 ```mermaid
 flowchart TB
@@ -805,6 +859,8 @@ flowchart TB
     StartRow & EndRow -->|Valid Future Date| LocalAlarm(["Device Notification Queue"])
 ```
 
+</details>
+
 - **Target Item Banner:** Displays the linked class or deliverable title so the student confirms what the reminder covers.
 - **Independent Start & End Controls:** Lets the student schedule a start alert, a due alert, or both using native OS date pickers.
 - **Past Date Guardrail:** Blocks dates that have already passed and prompts the student to select a future reminder date.
@@ -815,6 +871,8 @@ flowchart TB
 ### 6.4 Backup & Data Management
 
 This screen lets the student export all local SQLite records and Hive study entries into a single portable archive or restore an existing backup offline.
+
+<details>
 
 ```mermaid
 flowchart TB
@@ -834,6 +892,8 @@ flowchart TB
     FilePick -->|Validates Checksum| ConfirmModal(["Overwrite Confirmation Dialog"])
 ```
 
+</details>
+
 - **Vault Summary Card:** Displays local persistence status across SQLite and Hive with zero cloud dependencies.
 - **Export Local Backup:** Packages all profile, term, class, deliverable, and note records into a timestamped archive with a SHA-256 checksum and opens the native save dialog.
 - **Restore from Backup:** Opens the native file picker, verifies schema compatibility and archive integrity, and prompts for confirmation before replacing local data inside a rollback-safe transaction.
@@ -841,9 +901,9 @@ flowchart TB
 
 ---
 
-[← Back to Wiki Home](https://github.com)
+[← Back to Wiki Home](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki)
 
-[← Back to Code Repository](https://github.com)
+[← Back to Code Repository]()
 
 
 
