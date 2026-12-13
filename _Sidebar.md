@@ -34,7 +34,7 @@
 > **[Relational Schema & Security](Relational-Schema)** <br>
 > **[Architecture Diagram](Architecture-Diagram)** <br>
 > **[UI Wireframes & Prototypes](UI-Wireframes)** <br>
-> **[Relational Schema & Security](Relational-Schema)** <br>
+
 
 </details>
 
