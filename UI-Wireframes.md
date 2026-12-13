@@ -287,6 +287,417 @@ flowchart TB
 | **Restricted Delete Guardrail** | `SnackBar` (`FR-07`) | Blocks deletion if `courses.term_id` has child rows (`ON DELETE RESTRICT`) and displays an explanatory error message (`UC4` Flow 3a). |
 
 
+---
+
+### 4.2 UI-05: Add / Edit Term (`UC2`, `UC3` | `FR-04`–`FR-06`)
+
+Provides a unified create/edit form for `AcademicTerm` records, integrating the native OS date picker (`showDatePicker()`) and enforcing chronology validation (`end_date >= start_date`).
+
+```mermaid
+flowchart TB
+    subgraph Screen_UI05 ["UI-05: Add / Edit Term Screen"]
+        direction TB
+        subgraph AppBar_05 ["Top AppBar"]
+            direction LR
+            BtnBack05["IconButton: Back ← (Discard)"]
+            Title05["Title: Add / Edit Term"]
+            BtnSave05["IconButton: Save ✓"]
+            BtnHelp05["IconButton: Help ?"]
+        end
+
+        InputTitle["TextFormField: Term Title * (e.g., Fall 2026)"]
+        InputStart["Read-Only Date Field: Start Date * (YYYY-MM-DD)"]
+        InputEnd["Read-Only Date Field: End Date * (YYYY-MM-DD)"]
+
+        subgraph ValidationRules ["Validation Guardrails (FR-04, FR-05, BR-03)"]
+            direction TB
+            ErrBlank["Error 1: All fields required (FR-04)"]
+            ErrChron["Error 2: End Date cannot precede Start Date (FR-05)"]
+            ErrChild["Error 3: Updated dates must enclose existing Courses (UC3 5c)"]
+            ErrBlank --- ErrChron --- ErrChild
+        end
+
+        AppBar_05 --- InputTitle --- InputStart --- InputEnd
+        BtnSave05 -.->|Validation Fails| ValidationRules
+    end
+
+    InputStart & InputEnd -->|Tap Field| OSDatePicker(["Native OS Date Picker: showDatePicker()"])
+    BtnSave05 -->|Valid Record| ReturnTerms(["Persist in SQLite & Return to UI-04"])
+```
+
+#### Component & Interaction Specifications
+
+| Element | Widget Type | Behavior & Validation Rules |
+| :--- | :--- | :--- |
+| **Back Arrow (`←`)** | `IconButton` | Pops the route immediately and discards unsaved edits (`UC2` Flow 2a, `UC3` Flow 3a). |
+| **Term Title Field** | `TextFormField` | Required non-empty string (`CHECK(length(trim(title)) > 0)` in `academic_terms`). |
+| **Start & End Date Fields** | `TextFormField` (`readOnly: true`) | Tapping opens native Material `showDatePicker()`, storing ISO-8601 `YYYY-MM-DD` dates. |
+| **Save Icon (`✓`)** | `IconButton` | Runs `ValidationService` (`endDate >= startDate` and existing child course containment), writes to SQLite, and returns to **UI-04**. |
+
+---
+
+### 4.3 UI-06: Term Details (`UC3`, `UC5` | `FR-06`, `FR-08`)
+
+Displays a read-only summary header for the selected `AcademicTerm` alongside a filtered list of all assigned child `Course` cards (`courses.term_id = term.id`), providing the primary entry point (`+`) to add new courses within that term's date boundaries.
+
+```mermaid
+flowchart TB
+    subgraph Screen_UI06 ["UI-06: Term Details Screen"]
+        direction TB
+        subgraph AppBar_06 ["Top AppBar"]
+            direction LR
+            BtnBack06["IconButton: Back ←"]
+            Title06["Title: Term Details"]
+            BtnAddCourse["IconButton: Add Course + (UC5)"]
+            BtnHelp06["IconButton: Help ?"]
+        end
+
+        TermHeader["Read-Only Term Header Card<br/>Fall 2026 • 2026-08-24 to 2026-12-18"]
+
+        subgraph AssignedCourses ["Assigned Courses List (courses.term_id)"]
+            direction TB
+            CourseCard1["Course Card: Systems Architecture<br/>In Progress • 2026-08-25 to 2026-12-15 | Menu ⋮"]
+            CourseCard2["Course Card: Database Systems<br/>In Progress • 2026-08-25 to 2026-12-15 | Menu ⋮"]
+            EmptyCourses["Empty State: No courses in this term. Tap + to add one."]
+            CourseCard1 --- CourseCard2
+            CourseCard2 -.->|If 0 Courses| EmptyCourses
+        end
+
+        AppBar_06 --- TermHeader --- AssignedCourses
+    end
+
+    BtnAddCourse -->|Passes Parent Term Bounds| AddCourse(["UI-08: Add / Edit Course (UC5)"])
+    CourseCard1 -->|Tap Card or View Details| CourseDetails(["UI-09: Course Details (UC6)"])
+```
+
+#### Component & Interaction Specifications
+
+| Element | Widget Type | Behavior & Validation Rules |
+| :--- | :--- | :--- |
+| **Read-Only Term Header** | `Card` (Material 3) | Displays parent term `title`, `start_date`, and `end_date` so the user sees valid date boundaries at a glance (`FR-06`, `FR-09`). |
+| **Add Course Icon (`+`)** | `IconButton` / FAB | Opens **UI-08 (Add / Edit Course)** pre-linked to `term.id` so courses cannot exist without a parent term (`FR-08`, `UC5`). |
+| **Assigned Course Cards** | `Card` + `ListTile` | Lists child `courses` queried via `idx_courses_term_id` with status chip, date range, and overflow menu (`⋮`). |
+| **Card Overflow Menu (`⋮`)** | `PopupMenuButton` | Exposes **View Course Details** (`UI-09`), **Update Course** (`UI-08`), **Delete** (`UC7`), and **Add Notification** (`UI-12d`). |
+
+---
+
+### 4.4 UI-07: Courses List (`UC6`, `UC7`, `UC18` | `FR-10`, `FR-11`)
+
+Provides a consolidated, cross-term catalog of all `Course` records stored in SQLite (accessed via the global Navigation Drawer `≡`), allowing students to inspect, edit, schedule reminders for, or execute cascading cross-store deletions (`UC7`) on any class without drilling down through individual terms.
+
+```mermaid
+flowchart TB
+    subgraph Screen_UI07 ["UI-07: Global Courses List Screen"]
+        direction TB
+        subgraph AppBar_07 ["Top AppBar"]
+            direction LR
+            BtnDrawer07["IconButton: Menu ≡"]
+            Title07["Title: All Courses"]
+            BtnHelp07["IconButton: Help ?"]
+        end
+
+        subgraph CourseList ["Cross-Term Course Cards (idx_courses_start_date)"]
+            direction TB
+            CCard1["Course Card: Systems Architecture<br/>Status: In Progress • 2026-08-25 to 2026-12-15<br/>Instructor: Dr. Elena Vance"]
+            CMenu1["Overflow Menu ⋮<br/>• View Course Details<br/>• Update Course<br/>• Delete Course (Cascading)<br/>• Add Course Notification"]
+            CCard2["Course Card: Discrete Mathematics<br/>Status: Completed • 2026-01-20 to 2026-05-10"]
+            Empty07["Empty State: No courses found. Add a course from Term Details."]
+
+            CCard1 --- CMenu1
+            CMenu1 --- CCard2
+            CCard2 -.->|If 0 Courses| Empty07
+        end
+
+        AppBar_07 --- CourseList
+    end
+
+    CCard1 -->|Tap Card or View Details| UI09(["UI-09: Course Details (UC6)"])
+    CMenu1 -->|Update Course| UI08(["UI-08: Add / Edit Course (UC6)"])
+    CMenu1 -->|Delete Course| Cascade["CrossStoreCoordinator: Purge SQLite Assessments + Hive Notes (UC7)"]
+    CMenu1 -->|Add Notification| UI12D(["UI-12d: Schedule Alerts (UC14)"])
+```
+
+#### Component & Interaction Specifications
+
+| Element | Widget Type | Behavior & Validation Rules |
+| :--- | :--- | :--- |
+| **Course Summary Card** | `Card` + `ListTile` | Displays `title`, `CourseStatus` badge (`inProgress`, `completed`, `dropped`, `planToTake`), date range, and `instructor_name` (`UC18`). |
+| **Card Overflow Menu (`⋮`)** | `PopupMenuButton` | Exposes **View Course Details** (`UI-09`), **Update Course** (`UI-08`), **Delete** (`UC7`), and **Add Notification** (`UI-12d`). |
+| **Cascading Delete Action** | `CrossStoreCoordinator` | Deletes the `courses` row in SQLite (`ON DELETE CASCADE` to `assessments`), cancels pending OS alerts, and purges matching `courseId` entries from Hive (`FR-11`, `NFR-03`). |
+| **Empty-State Prompt** | Centered `Column` | Guides users to open **Terms (`UI-04`)** → **Term Details (`UI-06`)** to create a course under a valid parent term (`UC18` Flow 2a). |
+
+
+---
+
+### 4.5 UI-08: Add / Edit Course (`UC5`, `UC6` | `FR-08`–`FR-10`)
+
+Provides a unified create/edit form for `Course` records assigned to a parent `AcademicTerm`, capturing required syllabus and instructor contact fields while enforcing inclusive parent-term date containment (`term.start_date <= course.start_date <= course.end_date <= term.end_date`).
+
+```mermaid
+flowchart TB
+    subgraph Screen_UI08 ["UI-08: Add / Edit Course Screen"]
+        direction TB
+        subgraph AppBar_08 ["Top AppBar"]
+            direction LR
+            BtnBack08["IconButton: Back ← (Discard)"]
+            Title08["Title: Add / Edit Course"]
+            BtnNotif08["IconButton: Alerts 🔔 (UC14)"]
+            BtnSave08["IconButton: Save ✓"]
+            BtnHelp08["IconButton: Help ?"]
+        end
+
+        TermBanner["Parent Term Context Banner: Fall 2026 (2026-08-24 to 2026-12-18)"]
+        InputCourseTitle["TextFormField: Course Title *"]
+        InputCourseStart["Read-Only Date Field: Start Date * (YYYY-MM-DD)"]
+        InputCourseEnd["Read-Only Date Field: End Date * (YYYY-MM-DD)"]
+        DropdownStatus["DropdownButtonFormField: Status *<br/>(inProgress | completed | dropped | planToTake)"]
+        InputInstName["TextFormField: Instructor Name *"]
+        InputInstPhone["TextFormField: Instructor Phone *"]
+        InputInstEmail["TextFormField: Instructor Email *"]
+
+        subgraph CourseValidation ["Validation Guardrails (FR-08, FR-09)"]
+            direction TB
+            CErr1["Error 1: All required fields must be non-empty (FR-08)"]
+            CErr2["Error 2: Dates must fall within parent Term bounds & end >= start (FR-09)"]
+            CErr1 --- CErr2
+        end
+
+        AppBar_08 --- TermBanner --- InputCourseTitle --- InputCourseStart --- InputCourseEnd --- DropdownStatus --- InputInstName --- InputInstPhone --- InputInstEmail
+        BtnSave08 -.->|Validation Fails| CourseValidation
+    end
+
+    InputCourseStart & InputCourseEnd -->|Tap Field| OSPicker08(["Native OS Date Picker: showDatePicker()"])
+    BtnNotif08 -->|Schedules Alerts| UI12D(["UI-12d: Schedule Alerts (UC14)"])
+    BtnSave08 -->|Valid Record| ReturnPrev08(["Persist in SQLite & Return to Previous Screen"])
+```
+
+#### Component & Interaction Specifications
+
+| Element | Widget Type | Behavior & Validation Rules |
+| :--- | :--- | :--- |
+| **Parent Term Context Banner** | `Container` / Chip | Displays the owning `AcademicTerm` title and date window so the student knows the valid start/end bounds (`FR-09`). |
+| **Course Title & Instructor Fields** | `TextFormField` (x4) | Requires non-empty `title`, `instructor_name`, `instructor_phone`, and `instructor_email` matching SQLite `CHECK(length(trim(...)) > 0)` (`FR-08`). |
+| **Start & End Date Fields** | `TextFormField` (`readOnly: true`) | Invokes Material `showDatePicker()` bounded to parent term dates (`FR-09`, `UC5`). |
+| **Course Status Selector** | `DropdownButtonFormField` | Maps directly to the `CourseStatus` enum (`inProgress`, `completed`, `dropped`, `planToTake`). |
+| **Notification Icon (`🔔`)** | `IconButton` | Opens **UI-12d (Schedule Alerts)** to configure local OS push notifications for course start/end dates (`UC14`). |
+
+---
+
+### 4.6 UI-09: Course Details (`UC6`, `UC8`, `UC11` | `FR-10`)
+
+Serves as the central academic workspace for an individual `Course`, uniting relational syllabus details and child `Assessment` cards from **SQLite** with unstructured `StudyNote` cards from **Hive** on a single scrollable screen.
+
+```mermaid
+flowchart TB
+    subgraph Screen_UI09 ["UI-09: Course Details Hub"]
+        direction TB
+        subgraph AppBar_09 ["Top AppBar"]
+            direction LR
+            BtnBack09["IconButton: Back ←"]
+            Title09["Title: Course Details"]
+            MenuCourse09["Options Menu ⋮<br/>• Add an Assessment (UC8)<br/>• Add a Note (UC11)<br/>• Update Course (UC6)<br/>• Add Notification (UC14)"]
+            BtnHelp09["IconButton: Help ?"]
+        end
+
+        subgraph SyllabusCard ["Course Syllabus Summary Card (SQLite)"]
+            direction TB
+            SInfo["Systems Architecture • In Progress<br/>Dates: 2026-08-25 to 2026-12-15<br/>Instructor: Dr. Elena Vance • 555-0199 • evance@pachaug.edu"]
+        end
+
+        subgraph AssessSection ["Child Assessments List (SQLite • course_id)"]
+            direction TB
+            ACard1["Assessment Card: Midterm Exam<br/>Type: Objective • Due: 2026-10-15 | Menu ⋮"]
+            ACard2["Assessment Card: Architecture Project<br/>Type: Performance • Due: 2026-12-10 | Menu ⋮"]
+            ACard1 --- ACard2
+        end
+
+        subgraph NotesSection ["Linked Study Notes List (Hive • courseId)"]
+            direction TB
+            NCard1["Note Card: Lecture 04 Layered Architecture<br/>Updated: 2026-09-12 | Menu ⋮"]
+            NCard2["Note Card: Midterm Review Checklist<br/>Updated: 2026-10-10 | Menu ⋮"]
+            NCard1 --- NCard2
+        end
+
+        AppBar_09 --- SyllabusCard --- AssessSection --- NotesSection
+    end
+
+    MenuCourse09 -->|Add Assessment| UI10B(["UI-10b: Add / Edit Assessment (UC8)"])
+    MenuCourse09 -->|Add Note| UI11A(["UI-11a: Add / Edit Note (UC11)"])
+    ACard1 -->|Overflow Menu ⋮| UI10B
+    NCard1 -->|Overflow Menu ⋮| UI11B(["UI-11b: Read-Only Note View / Share (UC13, UC15)"])
+```
+
+#### Component & Interaction Specifications
+
+| Element | Widget Type | Behavior & Validation Rules |
+| :--- | :--- | :--- |
+| **Course Options Menu (`⋮`)** | `PopupMenuButton` | Primary hub trigger to **Add an Assessment (`UI-10b`)**, **Add a Note (`UI-11a`)**, **Update Course (`UI-08`)**, or **Add Notification (`UI-12d`)** (`UC6`, `UC8`, `UC11`, `UC14`). |
+| **Syllabus Summary Card** | `Card` (Material 3) | Displays read-only `title`, `status` chip, `start_date`–`end_date`, and instructor contact metadata (`instructor_name`, `instructor_phone`, `instructor_email`) (`FR-10`). |
+| **Child Assessments Section** | `ListView` (SQLite) | Queries `assessments` by `course_id` (`idx_assessments_course_id`); each card's `⋮` menu supports **Update (`UC9`)**, **Delete (`UC10`)**, and **Add Notification (`UC14`)**. |
+| **Linked Study Notes Section** | `ListView` (Hive) | Queries `study_notes` box by `courseId`; each card's `⋮` menu supports **View Note Details (`UC13`)**, **Update Note (`UC12`)**, **Share Note (`UC15`)**, and **Delete Note (`UC13`)**. |
+
+
+---
+
+## 5. Assessments, Study Notes & Native OS Integrations
+
+### 5.1 UI-10a: Global Assessments List (`UC9`, `UC10`, `UC18` | `FR-12`, `FR-14`)
+
+Displays a cross-course list of all graded `Assessment` records stored in SQLite (accessed via the global Navigation Drawer `≡`), allowing students to inspect, edit, schedule reminders for, or delete individual assessments without drilling into specific courses (`UC18` Flow 1a).
+
+```mermaid
+flowchart TB
+    subgraph Screen_UI10A ["UI-10a: Global Assessments List Screen"]
+        direction TB
+        subgraph AppBar_10A ["Top AppBar"]
+            direction LR
+            BtnDrawer10A["IconButton: Menu ≡"]
+            Title10A["Title: All Assessments"]
+            BtnHelp10A["IconButton: Help ?"]
+        end
+
+        subgraph AssessList ["Cross-Course Assessment Cards (SQLite)"]
+            direction TB
+            ACard1["Assessment Card: Midterm Exam<br/>Type: Objective • Window: 2026-10-15 to 2026-10-15<br/>Parent Course: Systems Architecture"]
+            AMenu1["Overflow Menu ⋮<br/>• Update Assessment (UC9)<br/>• Delete Assessment (UC10)<br/>• Add Assessment Notification (UC14)"]
+            ACard2["Assessment Card: Final Capstone Project<br/>Type: Performance • Window: 2026-11-01 to 2026-12-10"]
+            Empty10A["Empty State: No assessments saved. Add one from Course Details."]
+
+            ACard1 --- AMenu1
+            AMenu1 --- ACard2
+            ACard2 -.->|If 0 Assessments| Empty10A
+        end
+
+        AppBar_10A --- AssessList
+    end
+
+    ACard1 & AMenu1 -->|Update| UI10B(["UI-10b: Add / Edit Assessment (UC9)"])
+    AMenu1 -->|Delete| DelAssess["SQLite Delete + Cancel Pending OS Alerts (UC10)"]
+    AMenu1 -->|Add Notification| UI12D(["UI-12d: Schedule Alerts (UC14)"])
+```
+
+#### Component & Interaction Specifications
+
+| Element | Widget Type | Behavior & Validation Rules |
+| :--- | :--- | :--- |
+| **Assessment Summary Card** | `Card` + `ListTile` | Displays `title`, `AssessmentType` badge (`objective` or `performance`), `start_date`–`end_date`, and parent course context (`UC18`). |
+| **Card Overflow Menu (`⋮`)** | `PopupMenuButton` | Exposes **Update (`UI-10b`)**, **Delete (`UC10`)**, and **Add Notification (`UI-12d`)**. |
+| **Delete Assessment Action** | `IAcademicRepository` + `NotificationService` | Removes the `assessments` row from SQLite, cancels any pending local OS alerts linked to `assessment.id`, and shows confirmation feedback (`FR-14`, `UC10`). |
+| **Empty-State Prompt** | Centered `Column` | Instructs the user to open **Courses (`UI-07`)** → **Course Details (`UI-09`)** to add an assessment under a parent course (`UC18` Flow 2a). |
+
+---
+
+### 5.2 UI-10b: Add / Edit Assessment Form (`UC8`, `UC9`, `UC14` | `FR-12`, `FR-13`, `FR-18`)
+
+Provides a unified create/edit form for graded `Assessment` records linked to a parent `Course`, capturing required title, start/end dates via native OS date pickers, and evaluation category (`objective` or `performance`) while enforcing date chronology (`end_date >= start_date`).
+
+```mermaid
+flowchart TB
+    subgraph Screen_UI10B ["UI-10b: Add / Edit Assessment Screen"]
+        direction TB
+        subgraph AppBar_10B ["Top AppBar"]
+            direction LR
+            BtnBack10B["IconButton: Back ← (Discard)"]
+            Title10B["Title: Add / Edit Assessment"]
+            BtnNotif10B["IconButton: Alerts 🔔 (UC14)"]
+            BtnSave10B["IconButton: Save ✓"]
+            BtnHelp10B["IconButton: Help ?"]
+        end
+
+        CourseBanner["Parent Course Context Banner: Systems Architecture"]
+        InputAssessTitle["TextFormField: Assessment Title * (e.g., Midterm Exam)"]
+        InputAssessStart["Read-Only Date Field: Start Date * (YYYY-MM-DD)"]
+        InputAssessEnd["Read-Only Date Field: End Date * (YYYY-MM-DD)"]
+        DropdownType["DropdownButtonFormField: Assessment Type *<br/>(objective | performance)"]
+
+        subgraph AssessValidation ["Validation Guardrails (FR-12, FR-13)"]
+            direction TB
+            AErr1["Error 1: Title, Start Date, End Date & Type required (FR-12)"]
+            AErr2["Error 2: End Date cannot precede Start Date (FR-13)"]
+            AErr1 --- AErr2
+        end
+
+        AppBar_10B --- CourseBanner --- InputAssessTitle --- InputAssessStart --- InputAssessEnd --- DropdownType
+        BtnSave10B -.->|Validation Fails| AssessValidation
+    end
+
+    InputAssessStart & InputAssessEnd -->|Tap Field| OSPicker10B(["Native OS Date Picker: showDatePicker()"])
+    BtnNotif10B -->|Schedules Alerts| UI12D(["UI-12d: Schedule Alerts (UC14)"])
+    BtnSave10B -->|Valid Record| ReturnCourse09(["Persist in SQLite & Return to Previous Screen"])
+```
+
+#### Component & Interaction Specifications
+
+| Element | Widget Type | Behavior & Validation Rules |
+| :--- | :--- | :--- |
+| **Parent Course Context Banner** | `Container` / Chip | Displays the owning `Course` title (`course_id` foreign key) so the user confirms which class the deliverable belongs to (`UC8`). |
+| **Assessment Title Field** | `TextFormField` | Required non-empty string matching SQLite `CHECK(length(trim(title)) > 0)` (`FR-12`). |
+| **Start & End Date Fields** | `TextFormField` (`readOnly: true`) | Tapping opens Material `showDatePicker()`, storing ISO-8601 `YYYY-MM-DD` strings (`UC8`, `UC9`). |
+| **Assessment Type Selector** | `DropdownButtonFormField` | Maps directly to the `AssessmentType` enum (`objective`, `performance`) enforced by SQLite `CHECK` constraint (`FR-12`). |
+| **Notification Icon (`🔔`)** | `IconButton` | Launches **UI-12d (Schedule Alerts)** to queue local OS push notifications for assessment start/end dates (`FR-18`, `UC14`). |
+
+---
+
+### 5.3 UI-11: Study Note Editor, Read-Only View & Native Email Share (`UC11`–`UC13`, `UC15` | `FR-15`–`FR-17`)
+
+Manages unstructured lecture notes and study checklists persisted in the local **Hive** key-value box (`study_notes.hive`), separating active text editing (**UI-11a**) from safe read-only review and one-tap native email sharing (**UI-11b**).
+
+```mermaid
+flowchart LR
+    subgraph UI11A ["UI-11a: Add / Edit Study Note (UC11, UC12)"]
+        direction TB
+        subgraph AppBar_11A ["Top AppBar"]
+            direction LR
+            Back11A["Back ← (Discard)"]
+            Title11A["Add / Edit Note"]
+            Save11A["Save ✓"]
+            Help11A["Help ?"]
+        end
+        CourseTagA["Course Tag: Systems Architecture (courseId)"]
+        NoteTitleInput["TextFormField: Note Title * (Required)"]
+        NoteBodyInput["TextFormField (Multiline): Note Body (Optional)"]
+        NoteErr["SnackBar Error (FR-15): Note Title cannot be blank"]
+
+        AppBar_11A --- CourseTagA --- NoteTitleInput --- NoteBodyInput
+        Save11A -.->|Blank Title| NoteErr
+    end
+
+    subgraph UI11B ["UI-11b: Read-Only Note Details & Share (UC13, UC15)"]
+        direction TB
+        subgraph AppBar_11B ["Top AppBar"]
+            direction LR
+            Back11B["Back ←"]
+            Title11B["Note Details"]
+            ShareBtn["Share Icon ✉️ (UC15)"]
+            DelBtn["Delete Icon 🗑️ (UC13)"]
+            Help11B["Help ?"]
+        end
+        MetaBanner["Course: Systems Architecture • Updated: 2026-10-10"]
+        ReadOnlyTitle["Locked Text: Note Title (Read-Only)"]
+        ReadOnlyBody["Locked Scrollable Text: Note Body (Read-Only)"]
+        ShareErr["SnackBar Fallback (UC15 4a): No email client configured"]
+
+        AppBar_11B --- MetaBanner --- ReadOnlyTitle --- ReadOnlyBody
+        ShareBtn -.->|No Mail App| ShareErr
+    end
+
+    Save11A -->|Writes to Hive Box| UI11B
+    ShareBtn -->|url_launcher / share_plus| NativeMail(["Native OS Email Client<br/>Subject: Note Title • Body: Note Body"])
+```
+
+#### Component & Interaction Specifications
+
+| Element | Widget Type | Behavior & Validation Rules |
+| :--- | :--- | :--- |
+| **Note Title Input (`UI-11a`)** | `TextFormField` | Required non-empty headline (`FR-15`); used as the email subject line during native sharing (`UC15`). |
+| **Note Body Input (`UI-11a`)** | `TextFormField` (`maxLines: null`) | Optional multi-line text field (`FR-15`); empty bodies are permitted (`UC11` Flow 3a, `UC12` Flow 3a). |
+| **Read-Only Display (`UI-11b`)** | `SelectableText` / Locked Fields | Renders `title`, `body`, and `updatedAt` from `study_notes.hive` without risk of accidental edits (`FR-16`, `UC13`). |
+| **Native Share Trigger (`✉️`)** | `IconButton` + `ShareService` | Invokes `url_launcher` (`mailto:`) / `share_plus` offline with `note.title` and `note.body`, catching missing-client exceptions cleanly (`FR-17`, `UC15`). |
+| **Delete Note Action (`🗑️`)** | `IconButton` + `INoteRepository` | Removes the entry by UUID key from `study_notes.hive` while leaving the parent SQLite `Course` untouched (`FR-16`, `UC13` Flow 2a). |
+
+
+
+
 
 
 
