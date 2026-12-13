@@ -89,3 +89,7 @@ PaCIS v1.0 is a standalone, single-user mobile application built with Flutter an
 | **NFR-04** | Maintainability | UI widgets shall contain zero direct SQLite or Hive calls, communicating strictly through abstract repository interfaces. | 100% repository decoupling verified by static code review. |
 | **NFR-05** | Testability | Core repositories, validation rules, and state providers shall be covered by automated tests. | ≥ 80% line coverage via `flutter_test`. |
 
+---
+
+[← Back to Wiki Home](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki) <br>
+[← Back to Code Repository](https://github.com)
