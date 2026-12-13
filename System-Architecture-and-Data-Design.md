@@ -213,8 +213,8 @@ Although MVP v1.0 operates strictly as a single-user offline application (`PACIS
 
 ---
 
-[← Back to Architecture Diagram]() <br> 
+[← Back to Architecture Diagram](Architecture-Diagram) <br> 
 [← Back to Wiki Home](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki) <br>
-[← Back to Code Repository]()
+[← Back to Code Repository](https://github.com/HeinoPortfolio/PaCIS-code)
 
 
