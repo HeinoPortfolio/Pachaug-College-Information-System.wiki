@@ -36,3 +36,9 @@
 🔵 **SQLite Relational Core:** Organizes Leo's semester hierarchy (Terms → Courses → Assessments) locally with zero network latency. <br>
 🔵 **Hive Key-Value Engine:** Gives Leo instant read/write access for rapid lecture notes. <br>
 🔵 **Native OS Integrations:** Local notifications and one-tap native email sharing keep him on schedule and connected with classmates without external accounts.<br>
+
+
+---
+
+[← Back to Wiki Home](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki) <br>
+[← Back to Code Repository](https://github.com)
