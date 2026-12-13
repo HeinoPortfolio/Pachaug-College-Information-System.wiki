@@ -70,9 +70,74 @@ lib/
 
 </details>
 
+---
+
+## 3. Component & Interface Specifications
+
+All persistence and native OS interactions sit behind abstract Dart interfaces so unit and widget tests (`flutter_test`) can inject in-memory fakes or mocks with zero device dependencies (`NFR-04`, `NFR-05`).
+
+### 3.1 Repository Contracts (`lib/domain/repositories/`)
+
+<details>
+
+| Interface | Implementation | Core Methods | Traces To |
+| :--- | :--- | :--- | :--- |
+| **`IAuthRepository`** | `SqliteAuthRepository` | `createProfile()`, `getProfileByUsername()`, `verifyCredentials()` | `FR-01`–`FR-03`, `UC1` |
+| **`IAcademicRepository`** | `SqliteAcademicRepository` | `getTerms()`, `saveTerm()`, `deleteTerm()`, `getCoursesByTerm()`, `saveCourse()`, `getAssessmentsByCourse()`, `getAssessmentsDueBetween(start, end)` | `FR-04`–`FR-14`, `FR-19`, `UC2`–`UC10`, `UC16`, `UC18` |
+| **`INoteRepository`** | `HiveNoteRepository` | `getNotesByCourse()`, `searchNotes(query, courseId)`, `saveNote()`, `deleteNote()`, `deleteNotesByCourseId()` | `FR-15`–`FR-16`, `FR-20`, `UC11`–`UC13`, `UC17` |
+
+</details>
+
+### 3.2 Application & Platform Services (`lib/application/services/`)
+
+<details>
+
+| Service Component | Underlying Plugin / API | Core Responsibility | Traces To |
+| :--- | :--- | :--- | :--- |
+| **`ValidationService`** | Pure Dart Domain Rules | Enforces `endDate >= startDate` across all entities and inclusive `Course` containment within parent `AcademicTerm` dates. | `BR-03`, `FR-05`, `FR-09`, `FR-13` |
+| **`NotificationService`** | `flutter_local_notifications` | Schedules local OS push alerts for course/assessment start and end dates; cancels pending alerts upon record deletion. | `BR-04`, `FR-18`, `UC10`, `UC14` |
+| **`ShareService`** | `url_launcher` / `share_plus` | Formats a `StudyNote` title as email subject and body as message text, invoking the native OS share/email sheet. | `BR-05`, `FR-17`, `UC15` |
+| **`CrossStoreCoordinator`** | `sqflite` + `hive_flutter` + `crypto` | Executes cascading course deletions (`UC7`), startup orphan note purges, and SHA-256 checksummed backup/restore archives (`UC20`–`UC21`). | `BR-07`, `FR-11`, `FR-21`, `NFR-03` |
+
+</details>
+
+---
+
+## 4. Local Data Storage Schemas
+
+PaCIS splits local storage between **SQLite** (for normalized relational hierarchies and indexed range queries) and **Hive** (for rapid unstructured key-value notes) inside the OS-protected application documents directory (`getApplicationDocumentsDirectory()`). Full DDL definitions and security pragmas are maintained in [Relational Schema & Security (`PACIS-DB-001`)](https://github.com).
+
+### 4.1 SQLite Relational Tables (`pacis_academic.db`)
+
+SQLite connections execute `PRAGMA foreign_keys = ON;` during `onConfigure` to enforce parent-child referential integrity at the storage engine level.
+
+<details>
+
+| Table Name | Primary Key | Foreign Keys & Referential Actions | Key Indexes & Constraints |
+| :--- | :--- | :--- | :--- |
+| **`user_profiles`** | `id` (`INTEGER`) | None (Single-actor device profile) | `UNIQUE` index on `username`; `CHECK(length(trim(...)) > 0)`; salted `password_hash`. |
+| **`academic_terms`** | `id` (`INTEGER`) | None (Root academic container) | `idx_academic_terms_start_date`; `CHECK(date(end_date) >= date(start_date))`. |
+| **`courses`** | `id` (`INTEGER`) | `term_id` → `academic_terms(id)` **`ON DELETE RESTRICT`** | `idx_courses_term_id`, `idx_courses_start_date`; `CHECK` on `CourseStatus` enum. |
+| **`assessments`** | `id` (`INTEGER`) | `course_id` → `courses(id)` **`ON DELETE CASCADE`** | `idx_assessments_course_id`, `idx_assessments_end_date` (sub-100ms 7d/30d filters); `CHECK` on `AssessmentType`. |
+
+</details>
+
+### 4.2 Hive NoSQL Box Schema (`study_notes.hive`)
+
+Unstructured lecture notes are stored in a typed Hive box using a custom `TypeAdapter` (`StudyNoteAdapter`) to guarantee zero-latency reads and writes (`NFR-02`).
+
+<details>
+
+| Field / Key | Dart / Hive Type | Index / Constraint | Description |
+| :--- | :--- | :--- | :--- |
+| **Box Key (`id`)** | `String` (UUID v4) | Primary Box Key | Unique identifier used for O(1) lookup, update, and deletion (`UC11`–`UC13`). |
+| **`courseId`** | `int` (`@HiveField(1)`) | Logical Foreign Key | Links the note to `courses.id` in SQLite; purged by `CrossStoreCoordinator` on course delete (`UC7`). |
+| **`title`** | `String` (`@HiveField(2)`) | Required, non-empty | Note headline used in keyword search (`UC17`) and email export subject (`UC15`). |
+| **`body`** | `String?` (`@HiveField(3)`) | Optional / Nullable | Free-form lecture text or study checklist exported as email body (`UC15`). |
+| **`updatedAt`** | `DateTime` (`@HiveField(4)`) | ISO-8601 UTC | Tracks creation or last modification timestamp for chronological display. |
 
 
-
+</details>
 
 
 
