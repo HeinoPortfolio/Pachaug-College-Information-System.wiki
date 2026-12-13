@@ -94,4 +94,22 @@ flowchart TB
     StateMgmt --> OS_Share
     Repo_Coord <--> OS_Files
 ```
+
+</details>
+
+---
+
+## 3. Layer Responsibilities
+
+<details>
+
+| Layer | Core Responsibility | Architectural Rules & Constraints |
+| :--- | :--- | :--- |
+| **1. Presentation Layer** | Renders Flutter UI screens, navigation drawer (`≡`), and contextual help dialogs (`?`). | Contains zero direct `sqflite` or `hive` calls (`NFR-04`); delegates all actions to state providers. |
+| **2. Reactive State Layer** | Manages screen state, triggers OS notifications/email intents, and handles async updates. | Decoupled from persistence details so UI updates reactively without blocking the main thread. |
+| **3. Domain & Validation Layer** | Defines core models (`UserProfile`, `AcademicTerm`, `Course`, `Assessment`, `StudyNote`) and enforces invariants. | Validates date boundaries (`Term` → `Course` → `Assessment`), salted password hashes, and snapshot filters. |
+| **4. Repository & Coordination Layer** | Abstracts storage behind interfaces (`IAuthRepository`, `IAcademicRepository`, `INoteRepository`) and coordinates cross-store operations. | Enables mock/in-memory unit testing (`NFR-05`), cascading course purges (`UC7`), startup reconciliation, and SHA-256 checksums. |
+| **5. Dual-Engine Local Storage** | Persists structured relational tables in SQLite (`PRAGMA foreign_keys = ON`) and unstructured notes in a Hive box. | Resides strictly inside `getApplicationDocumentsDirectory()` within the private OS app sandbox. |
+| **6. Native OS Integrations** | Bridges local device capabilities (`flutter_local_notifications`, native date pickers, `url_launcher`/`share_plus`, file picker). | Operates 100% offline with zero network permissions (`NFR-01`) or external cloud dependencies. |
+
 </details>
