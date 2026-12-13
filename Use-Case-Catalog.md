@@ -6,8 +6,8 @@
 **Document ID:** PACIS-UC-001 <br>
 **Version:** 1.0  <br>
 **Author:** Matthew Heino  <br>
-**Upstream Inputs:** PACIS-BRD-001, PACIS-OPS-001 <br>
-**Downstream Documents:** PACIS-SRS-001, PACIS-QA-001  <br> 
+**Upstream Inputs:** [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements), [Operational Scenario (`PACIS-OPS-00100`)](Operational-Scenario) <br>
+**Downstream Documents:** [Software Requirements Specification (`PACIS-SRS-001`)](Software-Requirements-Specification) <br> 
 
 ## 1. Document Purpose & Reviewer Guide
 
