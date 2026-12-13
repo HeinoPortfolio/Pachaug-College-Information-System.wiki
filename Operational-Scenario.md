@@ -33,3 +33,7 @@
 ### Evening
 > Back at his apartment, Leo is feeling completely overwhelmed. He has three different classes, multiple overlapping assessments, and loose sticky notes scattered across his desk. He opens his laptop to try and organize his week, but looking at the chaotic mess of files makes him slam the screen shut in frustration. He collapses onto his couch, picks up his phone, and realizes he needs something completely self-contained, simple, and private—something that will just let him filter his week's chaotic deadlines into a clear, stress-free snapshot with a single tap.
 
+---
+
+[← Back to Wiki Home](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki) <br>
+[← Back to Code Repository](https://github.com)
