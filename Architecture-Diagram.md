@@ -21,3 +21,77 @@ PaCIS runs as an offline-first mobile app inside a private device sandbox with z
 * **Polyglot Local Storage:** Structured academic hierarchies live in SQLite, while free-form notes reside in a Hive key-value box.
 * **Cross-Store Integrity:** A repository coordinator syncs deletes and backups across both storage engines to eliminate orphaned records.
 * **Native OS Bridges:** Alerts, date pickers, email sharing, and file exports run through local device APIs without cloud backends.
+
+
+---
+
+## 2. Layered System Diagram
+
+<details>
+
+```mermaid
+flowchart TB
+    Student(["Student Actor<br/>Offline Mobile User"])
+
+    subgraph Sandbox ["Device OS Sandbox (100% Offline • Zero Network)"]
+        direction TB
+
+        subgraph Presentation ["1. Presentation Layer (Flutter Widgets)"]
+            direction LR
+            UI_Auth["Local Login"]
+            UI_Dash["Dashboard & Drawer"]
+            UI_Academics["Terms, Courses & Assessments"]
+            UI_Notes["Notes & Search"]
+            UI_Backup["Backup & Restore"]
+        end
+
+        subgraph StateMgmt ["2. Reactive State Layer"]
+            State_Providers["State Providers & Controllers"]
+        end
+
+        subgraph DomainLayer ["3. Domain & Validation Layer"]
+            direction LR
+            Dom_Models["Entities & Enums<br/>Profile • Term • Course • Assessment • Note"]
+            Dom_Rules["Invariants & Validators<br/>Date Bounds • Salted Hash • Filters"]
+        end
+
+        subgraph DataAccess ["4. Repository & Coordination Layer"]
+            direction LR
+            Repo_Auth["Auth Repository"]
+            Repo_Academic["Academic Repository"]
+            Repo_Notes["Note Repository"]
+            Repo_Coord["Cross-Store Coordinator<br/>Cascade Purge • Startup Sync • Checksum"]
+        end
+
+        subgraph Persistence ["5. Dual-Engine Local Storage"]
+            direction LR
+            SQLite[("SQLite Engine<br/>Foreign Keys ON<br/>Profiles • Terms • Courses • Assessments")]
+            Hive[("Hive Key-Value Box<br/>Typed Adapters<br/>Course-Linked Study Notes")]
+        end
+
+        subgraph NativeOS ["6. Native OS Integrations"]
+            direction LR
+            OS_Notif["Local Notifications"]
+            OS_Picker["Native Date Pickers"]
+            OS_Share["Native Email Share"]
+            OS_Files["Local File Picker & FS"]
+        end
+    end
+
+    Student <--> Presentation
+    Presentation <--> StateMgmt
+    StateMgmt <--> DomainLayer
+    DomainLayer <--> DataAccess
+
+    Repo_Auth --> SQLite
+    Repo_Academic --> SQLite
+    Repo_Notes --> Hive
+    Repo_Coord <--> SQLite
+    Repo_Coord <--> Hive
+
+    Presentation --> OS_Picker
+    StateMgmt --> OS_Notif
+    StateMgmt --> OS_Share
+    Repo_Coord <--> OS_Files
+```
+</details>
