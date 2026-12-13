@@ -8,7 +8,7 @@
 **Status:** Phase 06 – Architecture & Design
 **Author / UX & Systems Designer:** Matthew Heino <br>
 **Upstream Inputs:** [User Persona](Leo-Persona) | [Business Requirements Document(`PACIS-BRD-001`)](Business-Requirements) | [Use Case Catalog (`PACIS-UC-001`)](Use-Case-Catalog) | [System Architecture & Data Design Document(`PACIS-SDD-001`)](System-Architecture-and-Data-Design) <br>
-**Downstream Documents:** [Test Plan and Traceability Matrix (`PACIS-QA-001 `))](Test-Plan-and-Traceability-Matrix) <br>
+**Downstream Documents:** [Test Plan and Traceability Matrix (`PACIS-QA-001 `)](Test-Plan-and-Traceability-Matrix) <br>
 **Document Purpose:** This artifact translates user workflows, functional specifications, and storage constraints into concrete mobile layouts, navigation hierarchies, and interactive screen blueprints for the Flutter client.
 
 ---
