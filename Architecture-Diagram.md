@@ -233,3 +233,64 @@ sequenceDiagram
 
 </details>
 
+---
+
+## 6. Local Authentication & Sub-100ms Deadline Filtering (`UC1` & `UC16`)
+
+Both offline profile authentication and indexed weekly/monthly deadline snapshots execute entirely inside the local device sandbox with zero network handshakes (`NFR-01`, `NFR-02`).
+
+<details>
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Student as Student (Leo)
+    participant UI as App UI (Login / Search)
+    participant State as State Provider
+    participant Domain as Domain & Crypto Rules
+    participant Repo as Auth / Academic Repo
+    participant SQLite as SQLite Engine
+
+    rect rgb(30, 41, 59)
+        Note over Student,SQLite: Flow A: Offline Salted-Hash Login (UC1 / FR-01)
+        Student->>UI: Enter username & password → Tap Login
+        UI->>State: authenticate(username, password)
+        State->>Repo: getUserByUsername(username)
+        Repo->>SQLite: SELECT * FROM user_profiles WHERE username = ?
+        SQLite-->>Repo: UserProfile record (salt + password_hash)
+        Repo-->>State: UserProfile
+        State->>Domain: verifyPassword(inputPassword, storedHash)
+        
+        alt Hash Matches
+            Domain-->>State: Valid (true)
+            State-->>UI: Navigate to Main Dashboard
+        else Blank or Invalid Credentials (FR-02)
+            Domain-->>State: Invalid (false)
+            State-->>UI: Block navigation & show transient error
+        end
+    end
+
+    rect rgb(23, 37, 84)
+        Note over Student,SQLite: Flow B: Weekly / Monthly Deadline Snapshot (UC16 / FR-19)
+        Student->>UI: Select "Weekly (7d)" or "Monthly (30d)" Filter
+        UI->>State: filterAssessments(windowDays)
+        State->>Domain: computeDateWindow(now, windowDays)
+        Domain-->>State: [startDate, endDate] (ISO-8601)
+        State->>Repo: getAssessmentsDueBetween(startDate, endDate)
+        Repo->>SQLite: SELECT * FROM assessments<br/>WHERE end_date BETWEEN ? AND ?<br/>ORDER BY end_date ASC
+        Note over SQLite: Uses idx_assessments_end_date<br/>Executes in ≤ 100ms (NFR-02)
+        SQLite-->>Repo: Sorted Assessment list
+        Repo-->>State: List<Assessment>
+        State-->>UI: Render chronological deadline cards
+    end
+```
+
+</details>
+
+---
+
+[← Back to Wiki Home](https://github.com) | [← Back to Code Repository](https://github.com)
+
+
+
+
