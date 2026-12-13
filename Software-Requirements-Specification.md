@@ -92,4 +92,4 @@ PaCIS v1.0 is a standalone, single-user mobile application built with Flutter an
 ---
 
 [← Back to Wiki Home](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki) <br>
-[← Back to Code Repository]()
+[← Back to Code Repository](https://github.com/HeinoPortfolio/PaCIS-code)
