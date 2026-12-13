@@ -3,7 +3,7 @@
 # Project Charter: Vision & Scope
 # Pachaug College Information System (PaCIS)
 
-**Project Charter:**  Project Charter: Pachaug College Information System (PaCIS)
+**Project Charter:**  Project Charter: Pachaug College Information System (PaCIS) <br>
 **Document ID:** PACIS-CHARTER-001  
 **Version:** 1.0 (Baseline)  
 **Effective Date:** November 26, 2026  
