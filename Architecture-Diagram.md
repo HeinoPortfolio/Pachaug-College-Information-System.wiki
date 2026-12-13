@@ -7,8 +7,8 @@
 **Effective Date:** December 12, 2026  
 **Status:** Phase 06 – Architecture & Design  
 **Author:** Matthew Heino  
-**Upstream Inputs:** Project Charter | SRS | Domain Model | Relational Schema  
-**Downstream Documents:** System Architecture & Data Design | Test Plan  
+**Upstream Inputs:** [Project Charter](Project-Charter) | [SRS](Software-Requirements-Specification) | [Domain Model](Domain-Model) | [Relational Schema](Relational-Schema)  
+**Downstream Documents:** [System Architecture & Data Design](System-Architecture-and-Data-Design) | [Test Plan](Test-Plan-and-Traceability-Matrix)  
 
 ---
 
