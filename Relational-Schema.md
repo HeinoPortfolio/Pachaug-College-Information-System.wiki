@@ -8,8 +8,8 @@
 **Effective Date:** December 9, 2026  
 **Status:** Phase 06 – Architecture & Design  
 **Author / Data Architect:** Matthew Heino  
-**Upstream Inputs:** Domain Model (`PACIS-DOM-001`) | Software Requirements Specification (`PACIS-SRS-001`) | Use Case Catalog (`PACIS-UC-001`)  
-**Downstream Documents:** System Architecture & Data Design (`PACIS-SDD-001`) | Test Plan & Traceability Matrix (`PACIS-QA-001`)
+**Upstream Inputs:** [Domain Model (`PACIS-DOM-001`)](Domain-Model) | [Software Requirements Specification (`PACIS-SRS-001`)](Software-Requirements-Specification) | [Use Case Catalog (`PACIS-UC-001`)](Use-Case-Catalog)  
+**Downstream Documents:** [System Architecture & Data Design (`PACIS-SDD-001`)](System-Architecture-and-Data-Design) |[Test Plan & Traceability Matrix (`PACIS-QA-001`)](Test-Plan-and-Traceability-Matrix)
 
 ---
 
