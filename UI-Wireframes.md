@@ -8,7 +8,7 @@
 **Status:** Phase 06 – Architecture & Design
 **Author / UX & Systems Designer:** Matthew Heino <br>
 **Upstream Inputs:** [Persona](Leo-Persona) | [Requirements](Business-Requirements) | [Use Cases](Use-Case-Catalog) | [System Design](System-Architecture-and-Data-Design) <br>
-**Downstream Documents:** [Test Plan]() <br>
+**Downstream Documents:** [Test Plan](Test-Plan-and-Traceability-Matrix) <br>
 **Document Purpose:** This artifact translates user workflows, functional specifications, and storage constraints into concrete mobile layouts, navigation hierarchies, and interactive screen blueprints for the Flutter client.
 
 ---
