@@ -25,7 +25,7 @@ This repository follows a structured, sequential documentation pipeline before w
 | **04** | **[Business Requirements (BRD)](Business-Requirements)** | Business objectives, capabilities (`BR-01`–`BR-07`), and ROI | 🟢 Complete |
 | **05** | **[Software Requirements (SRS)](Software-Requirements-Specification)** | Technical functional (`FR`) and non-functional (`NFR`) specs | 🟢 Complete|
 | **06** | **[System Architecture & Design (SDD)](System-Architecture-and-Data-Design)** | Layered Flutter architecture, SQLite ERD, and Hive schemas | 🟢 Complete |
-| **07** | **[Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** | Unit/widget/integration strategy mapped to requirements | 🟡 Skeleton Ready |
+| **07** | **[Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** | Unit/widget/integration strategy mapped to requirements | 🟢 Complete |
 
 ### Supporting Reference Artifacts
 > **[Leo Persona](Leo-Persona)** – Use case persona for Leo the university  student. <br>
