@@ -1,7 +1,5 @@
 <img src="https://github.com/HeinoPortfolio/Pachaug-College-Information-System/blob/main/Resources/Images/Banner.png" alt="Pachaug College Information System Banner" width="100%">
 
-![Pachaug College Information System Banner](https://github.com)
-
 # System Architecture & Data Design Document (SDD): PaCIS
 
 **Document ID:** PACIS-SDD-001  
@@ -139,5 +137,64 @@ Unstructured lecture notes are stored in a typed Hive box using a custom `TypeAd
 
 </details>
 
+---
+
+## 5. Cross-Store Transactions, Backup Format & Native OS Bridges
+
+Because SQLite and Hive operate as independent local storage engines, `CrossStoreCoordinator` governs all multi-store operations to enforce zero-orphan integrity (`NFR-03`) and atomic data portability (`BR-07`, `FR-21`).
+
+### 5.1 Multi-Store Synchronization & Recovery Protocols
+
+* **Cascading Course Deletion (`UC7` / `FR-11`):**
+  1. Executes `DELETE FROM courses WHERE id = ?` in SQLite, automatically cascading to child `assessments` via `ON DELETE CASCADE`.
+  2. Cancels pending local OS notifications associated with the deleted course and its assessments.
+  3. Queries the Hive `study_notes` box for all keys where `courseId == deletedId` and deletes them in a batch (`deleteAll`).
+* **Startup Orphan Reconciliation (`RSK-01`):**
+  * During `main.dart` initialization, the coordinator loads the active set of `courses.id` values from SQLite and removes any dangling Hive `StudyNote` records whose `courseId` no longer exists (guarding against mid-delete app termination).
+
+### 5.2 Portable Backup Archive Specification (`UC20`–`UC21`)
+
+Exported backup files (`pacis_backup_YYYYMMDD_HHMMSS.json`) serialize both storage engines into a self-contained, human-readable JSON envelope protected by an integrity digest:
+
+<details>
+
+```json
+{
+  "metadata": {
+    "app": "PaCIS",
+    "schemaVersion": 1,
+    "exportedAt": "2026-12-12T20:30:00Z",
+    "sha256Checksum": "<hex-digest-of-payload-object>"
+  },
+  "payload": {
+    "sqlite": {
+      "user_profiles": [],
+      "academic_terms": [],
+      "courses": [],
+      "assessments": []
+    },
+    "hive": {
+      "study_notes": []
+    }
+  }
+}
+```
+
+</details>
+
+* **Restore Validation & Rollback (`UC20`):** Before modifying local storage, `CrossStoreCoordinator` verifies `schemaVersion` compatibility and recomputes the SHA-256 digest of `payload`. If valid, SQLite tables are replaced inside an atomic `db.transaction(...)` block before clearing and repopulating the Hive `study_notes` box.
+
+### 5.3 Native OS Platform Integration Contracts
+
+<details>
+
+| OS Capability | Flutter Package / Mechanism | Offline Behavior & Fallback Handling |
+| :--- | :--- | :--- |
+| **Deadline Reminders (`UC14`)** | `flutter_local_notifications` | Schedules exact local timezone alarms on device OS; prompts user with deep-link to system settings if notification permissions are denied. |
+| **Date Selection (`UC2`–`UC9`)** | Material `showDatePicker()` | Uses native Android/iOS calendar modals constrained to valid parent term date bounds where applicable. |
+| **Peer Note Sharing (`UC15`)** | `url_launcher` (`mailto:`) / `share_plus` | Pre-populates subject (`note.title`) and body (`note.body`) in the native email client; catches missing-client exceptions gracefully. |
+| **Backup File I/O (`UC20`–`UC21`)** | `file_picker` / `path_provider` | Reads and writes backup archives directly to local device storage (`Downloads` / app documents) with zero network access. |
+
+</details>
 
 
