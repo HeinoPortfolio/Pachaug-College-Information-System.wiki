@@ -33,6 +33,8 @@
 
 ### 1.2 Quality & Verification Objectives
 
+<details>
+
 | Objective ID | Verification Goal | Measurable Acceptance Target | Traces To |
 | :--- | :--- | :--- | :--- |
 | **QA-OBJ-01** | **100% Offline Autonomy** | Verify that all authentication, CRUD, search, alert, and backup workflows execute with zero network permissions and a 100% pass rate in Airplane Mode. | `NFR-01`, `BR-01`–`BR-07` |
@@ -41,6 +43,7 @@
 | **QA-OBJ-04** | **Strict Layer Decoupling** | Confirm via static analysis and code review that `lib/presentation/` contains zero direct imports or calls to `sqflite` or `hive`. | `NFR-04` |
 | **QA-OBJ-05** | **Automated Test Coverage & Traceability** | Achieve $\ge 80\%$ automated line coverage across repositories, domain validators, and state providers via `flutter_test`, with 100% bidirectional traceability across `FR-01`–`FR-21`, `NFR-01`–`NFR-05`, and `UC1`–`UC21`. | `NFR-05`, `PACIS-BCASE-001` |
 
+</details>
 
 ## 2. Testing Strategy & Environments
 
@@ -48,11 +51,15 @@
 
 PaCIS employs a three-tier automated testing pyramid executed via `flutter_test` and `integration_test`, supplemented by static code analysis and device-level offline verification:
 
+<details>
+
 | Test Tier | Target Layer (`lib/`) | Tooling & Mocks | Verification Focus | Target Coverage / Role |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Unit Tests** | `domain/` & `data/` (`ValidationService`, entities, `SqliteAuthRepository`, `SqliteAcademicRepository`, `HiveNoteRepository`, `CrossStoreCoordinator`) | `flutter_test`, `sqflite_common_ffi` (in-memory SQLite with `PRAGMA foreign_keys = ON`), temporary directory Hive boxes | Salted password hashing, chronology & term-boundary validation (`BR-03`), SQLite `RESTRICT`/`CASCADE` constraints, Hive cross-store purges (`UC7`), startup orphan reconciliation, and SHA-256 backup serialization/rollback (`UC20`–`UC21`). | **Primary Foundation** ($\ge 80\%$ line coverage per `NFR-05`) |
 | **2. Widget Tests** | `presentation/` & `application/` (`UI-01` through `UI-12d`, reactive state providers) | `flutter_test` (`WidgetTester`) with injected mock/in-memory repositories (`IAuthRepository`, `IAcademicRepository`, `INoteRepository`) | Form validation error `SnackBar`s, button states (`Login`, `Clear`, `Save`, `Reset Search`), navigation drawer routing (`UI-03`), empty-state prompts, read-only note locking (`UI-11b`), and contextual help sheets (`UC19`) preserving unsaved form inputs. | **UI & State Verification** (All 12 wireframe screens) |
 | **3. Integration & System Tests** | Full application stack (`main.dart` + real local SQLite/Hive + OS platform bridges) | `integration_test` on Android Emulator / iOS Simulator in **Airplane Mode** | End-to-end user journeys (`UC1`–`UC21`), native `showDatePicker()` flows, `flutter_local_notifications` scheduling/cancellation (`UC14`), `url_launcher`/`share_plus` intent invocation (`UC15`), cold-start timing ($\le 1.5\text{s}$), and 500+ record query benchmarks ($\le 100\text{ms}$). | **End-to-End & NFR Sign-Off** (`NFR-01`–`NFR-03`) |
+
+</details>
 
 #### Static Architecture Verification (`NFR-04`)
 * Automated `dart analyze` and import-boundary checks verify that no file under `lib/presentation/` imports `package:sqflite` or `package:hive`, enforcing strict repository decoupling.
@@ -62,11 +69,15 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 
 #### Target Execution Environments
 
+<details>
+
 | Environment | Platform / Runtime | Persistence & OS Configuration | Primary Purpose |
 | :--- | :--- | :--- | :--- |
 | **CI / Host Runner** | Dart SDK & Flutter Test Runner (Linux/macOS/Windows) | `sqflite_common_ffi` in-memory SQLite (`PRAGMA foreign_keys = ON`) + isolated temp-dir Hive boxes | Rapid unit and widget test execution, code coverage (`lcov`), and `dart analyze` checks. |
 | **Android Device / Emulator** | Android 13+ (API 33+, mid-range hardware profile) | Local app sandbox (`pacis_academic.db` + `study_notes.hive`), **Airplane Mode ON**, system notification permissions toggled (Granted/Denied), native mail client installed/uninstalled | Integration workflows (`UC1`–`UC21`), OS notifications, file picker backup/restore, and cold-start latency benchmarks (`NFR-02`). |
 | **iOS Simulator / Device** | iOS 16+ | Local app sandbox (`getApplicationDocumentsDirectory()`), **Airplane Mode ON**, Apple Mail / share sheet configured | Cross-platform UI parity (`UI-01`–`UI-12d`), native `showDatePicker()`, and share sheet behavior (`UC15`). |
+
+</details>
 
 #### Standardized Test Data Fixtures
 * **Baseline Student Profile (`TD-AUTH-01`):** Seeded `user_profiles` record (`username: "leo.vance"`, salted SHA-256/PBKDF2 `password_hash`) representing the primary student persona.
@@ -84,6 +95,8 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 
 ### 3.1 Risk-Based Test Priorities
 
+<details>
+
 | Risk / Focus ID | Risk / Defect Area | Severity | Mitigation & Verification Strategy | Related Tests |
 | :--- | :--- | :--- | :--- | :--- |
 | **RSK-01** | **Cross-Store Orphaned Study Notes** (SQLite Course deleted while Hive notes remain) | **Critical** | Verify `CrossStoreCoordinator` batch-deletes matching Hive keys during `UC7`, and test simulated mid-delete crash recovery via startup orphan reconciliation in `main.dart`. | `TC-11`, `TC-25` |
@@ -92,6 +105,7 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 | **RSK-04** | **Date Boundary & Chronology Drift** (Courses outside Term window or `endDate < startDate`) | **High** | Test boundary dates (`startDate == endDate`, `course.start == term.start`, `course.end == term.end`) plus off-by-one invalid dates across create and edit flows (`BR-03`). | `TC-04`, `TC-05`, `TC-08`, `TC-13` |
 | **RSK-05** | **OS Permission / Missing Client Exceptions** (Notifications denied or no email app configured) | **Medium** | Verify graceful fallback banners and zero unhandled crashes when OS notification permission is denied (`UC14` 4a) or no email client exists (`UC15` 4a). | `TC-17`, `TC-18` |
 
+</details>
 
 ### 3.2 Entry, Suspension & Exit Criteria
 
@@ -118,15 +132,19 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 
 ### 4.1 Local Profile & Authentication (`BR-01`, `FR-01`–`FR-03`, `UC1`)
 
+<details>
+
 | Test Case ID | Test Type | Test Scenario & Verification Steps | Maps to FR/NFR | Traces To (BR / UC / UI) | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **TC-01** | Unit / Integration | **Valid Offline Salted-Hash Login:** Seed `TD-AUTH-01` (`leo.vance`) in SQLite `user_profiles` with salted SHA-256/PBKDF2 hash. With Airplane Mode ON, enter valid username and password on `UI-01` and tap **Login**. Verify `IAuthRepository.verifyCredentials()` authenticates offline and navigates to `UI-02` (Main Dashboard). | `FR-01`, `NFR-01` | `BR-01`, `UC1`, `UI-01`, `UI-02` | Pending |
 | **TC-02** | Widget / Unit | **Blank, Whitespace & Invalid Credential Blocking:** Attempt login on `UI-01` with (a) empty username, (b) empty password, (c) whitespace-only input, and (d) wrong password. Verify navigation to `UI-02` is blocked, a transient error `SnackBar` displays, and DB `CHECK(length(trim(...)) > 0)` rejects whitespace persistence. | `FR-02` | `BR-01`, `UC1` (Flow 4a), `UI-01` | Pending |
 | **TC-03** | Widget | **Single-Action Login Form Reset:** Enter non-empty text into both `Username` and `Password` fields on `UI-01` and tap **Clear**. Verify both text controllers wipe immediately and focus returns to the `Username` input field. | `FR-03` | `BR-01`, `UC1` (Flow 2a), `UI-01` | Pending |
 
-
+</details>
 
 ### 4.2 Academic Term Management (`BR-02`, `BR-03`, `FR-04`–`FR-07`, `UC2`–`UC4`)
+
+<details>
 
 | Test Case ID | Test Type | Test Scenario & Verification Steps | Maps to FR/NFR | Traces To (BR / UC / UI) | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -135,8 +153,11 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 | **TC-06** | Widget / Integration | **View & Update Term with Existing Child Course Containment:** Open `UI-06` (Term Details) to verify read-only summary and assigned courses. Then open `UI-05` in edit mode (`UC3`) and attempt to shrink `Term` dates so an assigned `Course` falls outside the new range. Verify update is blocked (`UC3` Flow 5c), while a valid expansion/title update persists cleanly. | `FR-06`, `FR-05` | `BR-02`, `BR-03`, `UC3` (Flows 2a, 5c), `UI-05`, `UI-06` | Pending |
 | **TC-07** | Unit / Integration | **Restricted Term Deletion (`ON DELETE RESTRICT`):** Attempt to delete `Term 1 (Fall 2026)` containing assigned courses (`TD-ACAD-01`) via `UI-04` menu. Verify SQLite `ON DELETE RESTRICT` blocks deletion and displays an explanatory `SnackBar`. Next, delete empty `Term 2 (Spring 2027)` and confirm permanent removal from SQLite and `UI-04`. | `FR-07`, `NFR-03` | `BR-02`, `UC4` (Flow 3a), `UI-04` | Pending |
 
+</details>
 
 ### 4.3 Course Management & Cascading Cleanup (`BR-02`, `BR-03`, `FR-08`–`FR-11`, `UC5`–`UC7`, `UC18`)
+
+<details>
 
 | Test Case ID | Test Type | Test Scenario & Verification Steps | Maps to FR/NFR | Traces To (BR / UC / UI) | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -145,9 +166,11 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 | **TC-10** | Widget / Integration | **View & Update Course & Global Courses List:** Open `UI-07` (All Courses via Drawer `UI-03`) to verify cross-term listing (`UC18`), then open `UI-09` (Course Details) to verify combined display of SQLite syllabus/assessments and Hive study notes. Modify instructor details and status via `UI-08` (`UC6`) and confirm updated persistence. | `FR-10` | `BR-02`, `UC6`, `UC18`, `UI-03`, `UI-07`, `UI-08`, `UI-09` | Pending |
 | **TC-11** | Unit / Integration | **Cascading Cross-Store Course Deletion (`RSK-01`):** Delete `Systems Architecture` (containing 2 SQLite `Assessments`, 2 Hive `StudyNotes`, and scheduled OS notifications) via `UI-07` or `UI-06`. Verify SQLite cascades deletion to child `assessments`, `NotificationService` cancels pending alerts, and `CrossStoreCoordinator` purges all matching `courseId` keys from Hive `study_notes` leaving 0 orphans. | `FR-11`, `NFR-03` | `BR-02`, `UC7`, `RSK-01`, `UI-06`, `UI-07` | Pending |
 
-
+</etails>
 
 ### 4.4 Assessment Management (`BR-02`, `BR-03`, `FR-12`–`FR-14`, `UC8`–`UC10`, `UC18`)
+
+<details>
 
 | Test Case ID | Test Type | Test Scenario & Verification Steps | Maps to FR/NFR | Traces To (BR / UC / UI) | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -155,10 +178,12 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 | **TC-13** | Unit / Widget | **Assessment Date Chronology Enforcement:** Attempt to create (`UC8`) or update (`UC9`) an `Assessment` where `endDate < startDate` (e.g., `2026-10-14` < `2026-10-15`). Verify `ValidationService` and SQLite `CHECK(date(end_date) >= date(start_date))` reject the save and display an error message, while single-day exams (`startDate == endDate`) succeed. | `FR-13` | `BR-03`, `UC8` (Flow 7b), `UC9` (Flow 5b), `UI-10b` | Pending |
 | **TC-14** | Unit / Integration | **Delete Individual Assessment & Cancel Alerts:** Delete an individual `Assessment` from `UI-09` or `UI-10a` (`UC10`). Verify the row is deleted from SQLite `assessments`, pending local OS notifications for that `assessment.id` are cancelled, confirmation feedback appears, and the parent `Course` and sibling assessments remain intact. | `FR-14`, `NFR-03` | `BR-02`, `UC10`, `UI-09`, `UI-10a` | Pending |
 
-
+</details>
 
 
 ### 4.5 Study Notes, Native Sharing & Contextual Help (`BR-02`, `BR-05`, `FR-15`–`FR-17`, `UC11`–`UC13`, `UC15`, `UC19`)
+
+<details>
 
 | Test Case ID | Test Type | Test Scenario & Verification Steps | Maps to FR/NFR | Traces To (BR / UC / UI) | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -167,7 +192,11 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 | **TC-17** | Integration / Widget | **Native OS Email Note Sharing & Missing Client Fallback:** Tap **Share (✉)** on `UI-11b` (`UC15`) in Airplane Mode. Verify `ShareService` invokes `url_launcher` (`mailto:`) / `share_plus` passing `note.title` as subject and `note.body` as body while leaving the Hive record unchanged. On a device/mock with no email client configured (`UC15` Flow 4a), verify a graceful fallback message is shown without crashing. | `FR-17`, `NFR-01` | `BR-05`, `UC15` (Flow 4a), `RSK-05`, `UI-11b` | Pending |
 | **TC-18** | Widget | **Offline In-App Contextual Screen Help (`?`):** Enter partial unsaved text into a form (`UI-05`, `UI-08`, or `UI-11a`), then tap the top-bar **Help (`?`)** icon (`UC19`). Verify the offline modal bottom sheet renders screen-specific guidance with zero network calls and closing it preserves all active form inputs. | `NFR-01` | `BR-02`, `UC19`, `UI-02`–`UI-12` | Pending |
 
+</details>
+
 ### 4.6 Notifications, Search Snapshots & Backup/Restore (`BR-04`, `BR-06`, `BR-07`, `FR-18`–`FR-21`, `UC14`, `UC16`, `UC17`, `UC20`, `UC21`)
+
+<details>
 
 | Test Case ID | Test Type | Test Scenario & Verification Steps | Maps to FR/NFR | Traces To (BR / UC / UI) | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -177,8 +206,11 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 | **TC-22** | Unit / Integration | **Export Local SHA-256 Backup Archive:** On `UI-12c` (`UC21`), trigger **Export Local Backup** in Airplane Mode for both populated (`TD-ACAD-01`) and empty databases (`UC21` Flow 2a). Verify `CrossStoreCoordinator` generates `pacis_backup_YYYYMMDD_HHMMSS.json` containing `schemaVersion: 1`, valid `sha256Checksum`, SQLite tables, and Hive notes, and handles storage/permission errors cleanly (`UC21` Flow 3a). | `FR-21`, `NFR-01`, `NFR-03` | `BR-07`, `UC21` (Flows 2a, 3a), `RSK-02`, `UI-12c` | Pending |
 | **TC-23** | Unit / Integration | **Atomic Backup Restore, Checksum Rejection & Rollback (`RSK-02`):** On `UI-12c` (`UC20`), import valid archive `TD-BAK-01`, confirm overwrite prompt, and verify SQLite and Hive restore atomically with referential integrity intact. Next, attempt to restore tampered archive `TD-BAK-02` (bad SHA-256), incompatible `TD-BAK-03` (`schemaVersion: 99`), and a simulated mid-write failure (`UC20` Flow 6a); confirm restore aborts and live data remains untouched. | `FR-21`, `NFR-01`, `NFR-03` | `BR-07`, `UC20` (Flows 4a, 5a, 6a), `RSK-02`, `UI-12c` | Pending |
 
+</details>
 
 ### 4.7 Non-Functional & Architectural Verification (`NFR-01`–`NFR-05`)
+
+<details>
 
 | Test Case ID | Test Type | Test Scenario & Verification Steps | Maps to FR/NFR | Traces To (BR / UC / UI) | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -187,7 +219,11 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 | **TC-26** | Unit / Integration | **Startup Orphan Reconciliation & Cross-Store Integrity (`RSK-01`):** Seed dangling `StudyNote` records in Hive referencing a non-existent `courseId` (simulating an interrupted course delete in `UC7` Flow 5a). Run application initialization (`main.dart`) and verify `CrossStoreCoordinator` purges all dangling Hive notes, leaving 0 orphaned records across SQLite and Hive. | `NFR-03`, `FR-11` | `BR-02`, `UC7` (Flow 5a), `RSK-01` | Pending |
 | **TC-27** | Static Analysis / Unit | **Repository Decoupling & Automated Line Coverage Gate:** Run static import inspection across `lib/presentation/` to verify zero direct imports of `sqflite` or `hive` (`NFR-04`). Execute `flutter test --coverage` and inspect `lcov.info` to verify $\ge 80\%$ line coverage across `lib/data/`, `lib/domain/`, and `lib/application/` (`NFR-05`). | `NFR-04`, `NFR-05` | `PACIS-SDD-001` §2–3 | Pending |
 
+</details>
+
 ## 5. Bidirectional Traceability Summary
+
+<details>
 
 | Business Rule (`PACIS-BRD-001`) | Software Requirements (`PACIS-SRS-001`) | Use Cases (`PACIS-UC-001`) | UI Screens (`PACIS-UI-001`) | Test Cases (`PACIS-QA-001`) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -199,6 +235,8 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 | **BR-06:** Snapshot Filtering & Search | `FR-19`, `FR-20`, `NFR-02` | `UC16`, `UC17` | `UI-12a`, `UI-12b` | `TC-20`, `TC-21`, `TC-25` |
 | **BR-07:** Data Portability & Backup | `FR-21`, `NFR-01`, `NFR-03` | `UC20`, `UC21` | `UI-12c` | `TC-22`, `TC-23`, `TC-24` |
 | **Cross-Cutting Architecture & Quality** | `NFR-01`, `NFR-02`, `NFR-03`, `NFR-04`, `NFR-05` | `UC1`–`UC21` | `UI-01`–`UI-12d` | `TC-24`, `TC-25`, `TC-26`, `TC-27` |
+
+</details>
 
 ---
 
