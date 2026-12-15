@@ -19,7 +19,7 @@ This document defines the normalized **SQLite** relational database schema, inte
 
 In accordance with the dual-engine persistence boundary established in `PACIS-CHARTER-001` and `PACIS-DOM-001`: <br>
 🔵 **SQLite (`sqflite`):** Stores structured, hierarchical academic records (`user_profiles`, `academic_terms`, `courses`, and `assessments`) requiring strict relational foreign keys and indexed date/keyword queries. <br>
-🔵 **Hive (`hive_flutter`):** Stores unstructured `StudyNote` objects separately as key-value entries logically linked via `courseId` (detailed in Section 6).
+🔵 **Hive (`hive_flutter`):** Stores unstructured `StudyNote` objects separately as key-value entries logically linked via `courseId` (detailed in Section 5).
 
 ---
 
@@ -119,7 +119,7 @@ CREATE INDEX idx_academic_terms_start_date ON academic_terms (start_date);
 </details>
 
 #### Design & Integrity Notes
-🔵  **Protected Deletion (`FR-07` / `UC4`):** Deletion protection when child courses exist is enforced via `ON DELETE RESTRICT` on the `courses.term_id` foreign key (defined in Step 4), preventing accidental deletion of an entire semester's coursework. <br>
+🔵  **Protected Deletion (`FR-07` / `UC4`):** Deletion protection when child courses exist is enforced via `ON DELETE RESTRICT` on the `courses.term_id` foreign key (defined in Step 3.3), preventing accidental deletion of an entire semester's coursework. <br>
 🔵  **Single-User Simplicity:** Per your `Domain Model` (`PACIS-DOM-001`) and `BRD` (`Section 4`), PaCIS is a single-actor device workspace, so `academic_terms` does not require a `user_id` foreign key. <br>
 
 
@@ -167,7 +167,7 @@ CREATE TABLE courses (
     instructor_phone TEXT NOT NULL CHECK(length(trim(instructor_phone)) > 0),
     instructor_email TEXT NOT NULL CHECK(length(trim(instructor_email)) > 0),
     FOREIGN KEY (term_id) REFERENCES academic_terms(id) ON DELETE RESTRICT,
-    CHECK (date(end_date) >= date(start_date))
+    CHECK(date(end_date) >= date(start_date))
 );
 
 CREATE INDEX idx_courses_term_id ON courses (term_id);
@@ -217,7 +217,7 @@ CREATE TABLE assessments (
     end_date TEXT NOT NULL,
     type TEXT NOT NULL CHECK(type IN ('objective', 'performance')),
     FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE,
-    CHECK (date(end_date) >= date(start_date))
+    CHECK(date(end_date) >= date(start_date))
 );
 
 CREATE INDEX idx_assessments_course_id ON assessments (course_id);
