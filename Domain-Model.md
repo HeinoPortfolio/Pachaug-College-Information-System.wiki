@@ -133,7 +133,7 @@ Represents an unstructured lecture note or study checklist linked to a parent `C
 
 --------
 
-## Domain Class Diagram
+## 5. Domain Class Diagram
 
 <details>
 
