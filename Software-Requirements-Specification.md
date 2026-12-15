@@ -5,7 +5,7 @@
 **Document ID:** PACIS-SRS-001  
 **Version:** 1.0  
 **Effective Date:** November 28, 2026  
-**Status:** Phase 04  
+**Status:** Phase 05 – Completed & Baselined
 **Author / Systems Engineer:** Matthew Heino  
 **Upstream Inputs:** [Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario) | [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)  
 **Downstream Documents:** [System Architecture & Data Design (`PACIS-SDD-001`)](System-Architecture-and-Data-Design) | [Test Plan & Traceability Matrix (`PACIS-QA-001`)](Test-Plan-and-Traceability-Matrix)  
@@ -30,7 +30,7 @@ PaCIS v1.0 is a standalone, single-user mobile application built with Flutter an
 
 | Req ID | Requirement Name | Specification | Maps To |
 | :--- | :--- | :--- | :--- |
-| **FR-01** | Local Profile Setup & Login | The system shall authenticate the user locally against credentials stored in SQlite without network calls. | `BR-01`, `UC1` |
+| **FR-01** | Local Profile Setup & Login | The system shall authenticate the user locally against credentials stored in SQLite without network calls. | `BR-01`, `UC1` |
 | **FR-02** | Input Validation & Error Feedback | If the username or password is blank or invalid, the system shall prevent navigation and display a transient error notification. | `BR-01`, `UC1` |
 | **FR-03** | Form Reset | The login interface shall allow the user to clear entered credentials with a single action. | `BR-01`, `UC1` |
 
@@ -41,7 +41,7 @@ PaCIS v1.0 is a standalone, single-user mobile application built with Flutter an
 | **FR-04** | Create Term | The system shall allow the user to create an Academic Term with a required title, start date, and end date stored in SQLite. | `BR-02`, `UC2` |
 | **FR-05** | Term Date Chronology Rule | The system shall reject Term creation or updates if the end date precedes the start date. | `BR-03`, `UC2`, `UC3` |
 | **FR-06** | View & Update Term | The system shall display all saved Terms and allow editing of Term title, start date, and end date. | `BR-02`, `UC3` |
-| **FR-07** | Restricted Term Deletion | The system shall prevent deleting a Term if one or more Courses are currently assigned to it, displaying an explanatory message. | `BR-02`, `BR-04` |
+| **FR-07** | Restricted Term Deletion | The system shall prevent deleting a Term if one or more Courses are currently assigned to it, displaying an explanatory message. | 'BR-02' , 'UC4' |
 
 ### 2.3 Course Management (`BR-02`, `BR-03`)
 
