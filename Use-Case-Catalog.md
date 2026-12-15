@@ -6,10 +6,10 @@
 **Document ID:** PACIS-UC-001 <br>
 **Version:** 1.0  <br>
 **Author:** Matthew Heino  <br>
-**Upstream Inputs:** [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) | [Operational Scenario (`PACIS-OPS-00100`)](Operational-Scenario) <br>
+**Upstream Inputs:** [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) | [Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario) <br>
 **Downstream Documents:** [Software Requirements Specification (`PACIS-SRS-001`)](Software-Requirements-Specification) | [Test Plan & Traceability Matrix (`PACIS-QA-001`)](Test-Plan-and-Traceability-Matrix) <br> 
 
-## 1. Document Purpose & Reviewer Guide
+## Document Purpose & Reviewer Guide
 
 > This Use Case Catalog serves as the behavioral bridge between high-level business rules (**PACIS-BRD-001**) and technical software specifications (**PACIS-SRS-001**), defining all 21 end-to-end user workflows (**UC1–UC21**) for the **Pachaug College Information System (PaCIS v1.0)**.
 
@@ -19,8 +19,6 @@
 * **Defensive Edge-Case Design:** Every use case explicitly documents preconditions, happy paths, exception flows, and postconditions, establishing a direct 1-to-1 baseline for automated unit and widget testing in **PACIS-QA-001**.
 
 > **How to Navigate This Page:** Use the **Master Index Table** below for a 10-second overview of system scope and requirement traceability, or expand any individual use case accordion to inspect step-by-step interactions and validation rules.
-
-
 
 
 ## 1. Use Case Summary
