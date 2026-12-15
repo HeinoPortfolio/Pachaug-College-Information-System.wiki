@@ -43,8 +43,8 @@ Based on everyday academic workflows (detailed in `PACIS-OPS-001`), students fac
 ## 4. Strategic & Portfolio Justification
 Because PaCIS is built as a dedicated software engineering showcase rather than a commercial product, project value is measured across four core competencies:
 * **End-to-End SDLC Governance:** Enforcing strict pre-code traceability from Business Case (`PACIS-BC-001`) through Operational Scenario, BRD, Charter, SRS, SDD, and Test Plan (`PACIS-QA-001`).
-* **Hybrid Local Persistence Architecture:** Demonstrating deliberate architectural separation between normalized relational entities (`Semesters`, `Courses`, `Assessments` in SQLite) and unstructured document storage (`StudyNotes` and local profiles in Hive).
-* **Legacy Modernization:** Modernizing an earlier native Android Java implementation of an academic scheduling workflows into a clean, repository-decoupled, testable Flutter/Dart codebase.
+* **Hybrid Local Persistence Architecture:** Demonstrating deliberate architectural separation between normalized relational entities (`Terms`, `Courses`, `Assessments` in SQLite) and unstructured document storage (`StudyNotes`).
+* **Legacy Modernization:** Modernizing an earlier native Android Java implementation of an academic scheduling workflow into a clean, repository-decoupled, testable Flutter/Dart codebase.
 * **Native Platform Fluency:** Integrating OS-level notifications, native date/time pickers, and native email sharing without third-party paid APIs.
 
 ---
