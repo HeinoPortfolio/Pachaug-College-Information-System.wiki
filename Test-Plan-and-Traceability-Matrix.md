@@ -99,11 +99,11 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 
 | Risk / Focus ID | Risk / Defect Area | Severity | Mitigation & Verification Strategy | Related Tests |
 | :--- | :--- | :--- | :--- | :--- |
-| **RSK-01** | **Cross-Store Orphaned Study Notes** (SQLite Course deleted while Hive notes remain) | **Critical** | Verify `CrossStoreCoordinator` batch-deletes matching Hive keys during `UC7`, and test simulated mid-delete crash recovery via startup orphan reconciliation in `main.dart`. | `TC-11`, `TC-25` |
-| **RSK-02** | **Local Backup Corruption or Data Loss** (Invalid restore overwrites live SQLite/Hive stores) | **Critical** | Validate SHA-256 checksum & `schemaVersion` verification prior to write, and confirm atomic SQLite transaction rollback leaves live records untouched on failure (`UC20`–`UC21`). | `TC-21`, `TC-22` |
+| **RSK-01** | **Cross-Store Orphaned Study Notes** (SQLite Course deleted while Hive notes remain) | **Critical** | Verify `CrossStoreCoordinator` batch-deletes matching Hive keys during `UC7`, and test simulated mid-delete crash recovery via startup orphan reconciliation in `main.dart`. | `TC-11`, `TC-26` |
+| **RSK-02** | **Local Backup Corruption or Data Loss** (Invalid restore overwrites live SQLite/Hive stores) | **Critical** | Validate SHA-256 checksum & `schemaVersion` verification prior to write, and confirm atomic SQLite transaction rollback leaves live records untouched on failure (`UC20`–`UC21`). | `TC-22`, `TC-23` |
 | **RSK-03** | **Foreign-Key Enforcement Disabled** (`PRAGMA foreign_keys` defaults to `OFF` in SQLite) | **High** | Explicitly assert `PRAGMA foreign_keys = ON` on connection open (`PACIS-DB-001` §2.1) and verify `ON DELETE RESTRICT` on `academic_terms` and `ON DELETE CASCADE` on `assessments`. | `TC-06`, `TC-11` |
 | **RSK-04** | **Date Boundary & Chronology Drift** (Courses outside Term window or `endDate < startDate`) | **High** | Test boundary dates (`startDate == endDate`, `course.start == term.start`, `course.end == term.end`) plus off-by-one invalid dates across create and edit flows (`BR-03`). | `TC-04`, `TC-05`, `TC-08`, `TC-13` |
-| **RSK-05** | **OS Permission / Missing Client Exceptions** (Notifications denied or no email app configured) | **Medium** | Verify graceful fallback banners and zero unhandled crashes when OS notification permission is denied (`UC14` 4a) or no email client exists (`UC15` 4a). | `TC-17`, `TC-18` |
+| **RSK-05** | **OS Permission / Missing Client Exceptions** (Notifications denied or no email app configured) | **Medium** | Verify graceful fallback banners and zero unhandled crashes when OS notification permission is denied (`UC14` 4a) or no email client exists (`UC15` 4a). | `TC-17`, `TC-19` |
 
 </details>
 
