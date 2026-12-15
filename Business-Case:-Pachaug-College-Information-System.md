@@ -5,10 +5,10 @@
 **Document ID:** PACIS-BCASE-001  
 **Version:** 1.0 (Baseline)  
 **Effective Date:** November 26, 2026  
-**Status:** Phase 01 – Completed & Baselined  
+**Status:** Phase 01 –  Baselined Approved  
 **Author / Business Analyst:** Matthew Heino  
 **Upstream Input:** None (Initial Project Justification)  
-**Downstream Documents:** [Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario) | [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)
+**Downstream Documents:** [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)| [Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario) | [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) 
 
 **Document Purpose:** This Business Case establishes the strategic justification, problem analysis, cost-benefit evaluation, and scope boundaries for the Pachaug College Information System (`PCS-1.0` / `PaCIS`), authorizing the transition into formal operational analysis and charter definition.
 
@@ -36,7 +36,7 @@ Based on everyday academic workflows (detailed in `PACIS-OPS-001`), students fac
 | :--- | :--- | :--- | :--- |
 | **Option 1: Status Quo** | Rely on institutional LMS portals + generic phone/desktop calendars + loose notes. | Zero development effort. | Fails offline; no academic hierarchy; high friction during daily schedule lookups (**Rejected**). |
 | **Option 2: Cloud-Backed App** | Build a Flutter app synced to a remote backend (e.g., Firebase or REST API). | Multi-device sync out of the box. | Introduces hosting costs, network latency, authentication complexity, and offline sync conflicts (**Rejected**). |
-| **Option 3: Offline-First Dual-Engine App (Recommended)** | Build a 100% local Flutter application pairing **SQLite** (relational hierarchy) with **Hive** (fast key-value notes). | Zero operational cost; instant cold start (`≤ 1.5s`); works in Airplane Mode; showcases polyglot persistence (**Selected**). | Requires manual local backup export (`BR-07` / `FR-21`) and coordinated cross-store deletion (`FR-11`). |
+| **Option 3: Offline-First Dual-Engine App (Recommended)** | Build a 100% local Flutter application pairing **SQLite** (relational hierarchy) with **Hive** (fast key-value notes). | Zero operational cost; instant cold start (`≤ 1.5s`); works in Airplane Mode; showcases polyglot persistence (**Recommended**). | Requires manual local backup export (`BR-07` / `FR-21`) and coordinated cross-store deletion (`FR-11`). |
 
 ---
 
