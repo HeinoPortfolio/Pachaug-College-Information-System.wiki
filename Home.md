@@ -27,9 +27,17 @@ This repository follows a structured, sequential documentation pipeline before w
 | **06** | **[System Architecture & Data Design (SDD)](System-Architecture-and-Data-Design)** | Layered Flutter architecture, SQLite ERD, and Hive schemas | 🟢 Complete |
 | **07** | **[Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** | Unit/widget/integration strategy mapped to requirements | 🟢 Complete |
 
+----
+
 ### Supporting Reference Artifacts
+
 > **[User Persona (Leo)](Leo-Persona)** – Detailed profile of Leo Vance, the primary student actor. <br>
-> **[Use Case Catalog (UC1–UC21)](Use-Case-Catalog)** – Detailed actor-system interactions supporting the SRS.
+> **[Use Case Catalog (UC1–UC21)](Use-Case-Catalog)** – Detailed actor-system interactions supporting the SRS. <br>
+> **[Domain Model](Domain-Model)** – Core domain entities, business invariants, and conceptual class diagram. <br>
+> **[Relational Schema & Security](Relational-Schema)** – Normalized SQLite DDL, Hive persistence boundary, and local security controls. <br>
+> **[Architecture Diagram](Architecture-Diagram)** – Visual overview of the layered Flutter and dual-engine architecture. <br>
+> **[UI Wireframes & Prototypes](UI-Wireframes)** – Low- and high-fidelity screen layouts and user navigation flows.
+
 
 ---
 
