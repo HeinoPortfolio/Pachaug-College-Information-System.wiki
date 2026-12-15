@@ -26,7 +26,7 @@
 > During a heavy, fast-paced lecture, the professor covers three critical topics that will definitely be on the midterm. Leo scrambles to open a note-taking app on his phone to jot down a quick study checklist. Right after class, his desk partner looks panicked. "Hey Leo, did you catch those three topics the prof just mentioned? My laptop died." Leo opens his phone, views his fresh note, and taps a button to instantly throw the text into a native email to his classmate. As he walks out of the hall, he realizes he still needs to set a reminder for the actual exam date so it doesn't sneak up on him.
 
 ### Evening
-> Back at his apartment, Leo is feeling completely overwhelmed. He has three different classes, multiple overlapping assessments, and loose sticky notes scattered across his desk. He opens his laptop to try and organize his week, but looking at the chaotic mess of files makes him slam the screen shut in frustration. He collapses onto his couch, picks up his phone, and realizes he needs something completely self-contained, simple, and private—something that will just let him filter his week's chaotic deadlines into a clear, stress-free snapshot with a single tap.
+> Back at his apartment, Leo is feeling completely overwhelmed. He has five different classes, multiple overlapping assessments, and loose sticky notes scattered across his desk. He opens his laptop to try and organize his week, but looking at the chaotic mess of files makes him slam the screen shut in frustration. He collapses onto his couch, picks up his phone, and realizes he needs something completely self-contained, simple, and private—something that will just let him filter his week's chaotic deadlines into a clear, stress-free snapshot with a single tap.
 
 ---
 
