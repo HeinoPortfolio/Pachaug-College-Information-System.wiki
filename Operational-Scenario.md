@@ -5,7 +5,7 @@
 **Document ID:** PACIS-OPS-001 <br>
 **Version:** 1.0 (Baselined) <br>
 **Effective Date:** November 26, 2026 <br>
-**Status:** Phase 03 – Completed & Baseline <br>
+**Status:** Phase 03 – Completed & Baselined <br>
 **Author / Systems Analyst:** Matthew Heino <br>
 **Related Documents:** [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)  
 
