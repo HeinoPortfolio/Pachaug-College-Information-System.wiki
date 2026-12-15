@@ -25,7 +25,7 @@ As a non-commercial portfolio initiative, PaCIS is justified not by direct finan
 Based on everyday academic workflows (detailed in `PACIS-OPS-001`), students face four recurring operational pain points:
 * **Connectivity & Portal Bottlenecks:** Institutional portals buffer or fail in campus dead zones (e.g., basement classrooms and lecture halls) and require repeated authentication timeouts just to check basic syllabus details or exam formats.
 * **Fragmented Academic Tracking:** Terms, courses, assessments, and study notes are scattered across PDF syllabi, generic calendars, and loose files, increasing cognitive load and the risk of missed deadlines.
-* **Lack of Hierarchy & Date Guardrails:** General-purpose calendar apps do not enforce academic hierarchy (Terms → Courses → Assessments), allowing users to accidentally schedule coursework outside valid semester boundaries.
+* **Lack of Hierarchy & Date Guardrails:** General-purpose calendar apps do not enforce academic hierarchy (Terms → Courses → Assessments), allowing users to accidentally schedule coursework outside valid term boundaries.
 * **Cloud Dependency & Subscription Overhead:** Existing student planners increasingly require cloud accounts, data telemetry, or recurring subscription fees for core organizational utilities.
 
 ---
@@ -42,7 +42,7 @@ Based on everyday academic workflows (detailed in `PACIS-OPS-001`), students fac
 
 ## 4. Strategic & Portfolio Justification
 Because PaCIS is built as a dedicated software engineering showcase rather than a commercial product, project value is measured across four core competencies:
-* **End-to-End SDLC Governance:** Enforcing strict pre-code traceability from Business Case (`PACIS-BC-001`) through Operational Scenario, BRD, Charter, SRS, SDD, and Test Plan (`PACIS-QA-001`).
+* **End-to-End SDLC Governance:** Enforcing strict pre-code traceability from Business Case (`PACIS-BCASE-001`) through Operational Scenario, BRD, Charter, SRS, SDD, and Test Plan (`PACIS-QA-001`).
 * **Hybrid Local Persistence Architecture:** Demonstrating deliberate architectural separation between normalized relational entities (`Terms`, `Courses`, `Assessments` in SQLite) and unstructured document storage (`StudyNotes`).
 * **Legacy Modernization:** Modernizing an earlier native Android Java implementation of an academic scheduling workflow into a clean, repository-decoupled, testable Flutter/Dart codebase.
 * **Native Platform Fluency:** Integrating OS-level notifications, native date/time pickers, and native email sharing without third-party paid APIs.
