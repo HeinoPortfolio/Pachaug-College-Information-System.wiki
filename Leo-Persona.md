@@ -23,7 +23,7 @@
 | **Tech Comfort** | High — values speed, clean UI, and local privacy over bloated cloud suites |
 
 ## Core Goals
-🔵 Track all semester courses, syllabus breakdowns, and upcoming exam/project deadlines in one place. <br>
+🔵 Track all term courses, syllabus breakdowns, and upcoming exam/project deadlines in one place. <br>
 🔵 Filter what is due this week in under 5 seconds between classes without logging into slow university portals. <br>
 🔵 Capture fast, unstructured lecture notes and share them with study partners via email. <br>
 
