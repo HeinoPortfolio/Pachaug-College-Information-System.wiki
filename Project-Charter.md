@@ -5,7 +5,7 @@
 
 **Project Charter:**  Pachaug College Information System (PaCIS) <br>
 **Document ID:** PACIS-CHARTER-001  
-**Version:** 1.0 (Baseline)  
+**Version:** 1.0 Baseline Approved  
 **Effective Date:** November 26, 2026  
 **Project Status:** Phase 1 – Initiation & Pre-Code Specification  
 **Repository:** [Pachaug-College-Information-System](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki) <br>
@@ -36,7 +36,7 @@ Although PaCIS is built as a non-commercial portfolio system rather than an inst
 | Objective ID | Category | Objective Statement | Measurable Success Criteria (Definition of Done) |
 | :--- | :--- | :--- | :--- |
 | **OBJ-01** | Offline Autonomy | Eliminate all runtime dependencies on external APIs, authentication servers, or internet connectivity. | 100% of core user workflows execute with zero errors in Airplane Mode / offline test environments; cold-start load time ≤ 1.5s. |
-| **OBJ-02** | Dual-Engine Persistence | Implement clean separation between structured relational academic data and unstructured note data. | Relational schema (`Semesters`, `Courses`, `Assessments`, `ClassSchedules`) implemented in SQLite with foreign-key integrity; study notes and user preferences persisted in Hive boxes with automated cross-store cleanup. |
+| **OBJ-02** | Dual-Engine Persistence | Implement clean separation between structured relational academic data and unstructured note data. | Relational schema (`Terms`, `Courses`, `Assessments`, `ClassSchedules`) implemented in SQLite with foreign-key integrity; study notes and user preferences persisted in Hive boxes with automated cross-store cleanup. |
 | **OBJ-03** | Academic Workflow Utility | Provide actionable deadline visibility, reminders, and peer note sharing. | Weekly deadline filter accurately queries and sorts upcoming assessments; local OS notifications fire on scheduled lead times; native email share intent populates subject and note body cleanly. |
 | **OBJ-04** | SDLC Documentation Rigor | Complete and baseline all pre-code engineering artifacts prior to writing application code. | Business Case, Project Charter, Operational Scenario, BRD, SRS, SDD, and Test Plan & Traceability Matrix published in the GitHub Wiki with 100% bidirectional requirement ID traceability.|
 | **OBJ-05** | Code Quality & Testability | Enforce modular architecture and automated verification. | Business logic, state management, and repository layers decoupled from UI widgets; ≥ 80% automated unit and widget test coverage via `flutter_test` with zero critical lint warnings. |
@@ -50,8 +50,8 @@ Although PaCIS is built as a non-commercial portfolio system rather than an inst
 | Deliverable | Scope Details |
 | :--- | :--- |
 | **Documentation & Governance Suite (GitHub Wiki)** | Business Case (`PACIS-BCASE-001`), Project Charter (`PACIS-CHARTER-001`), Operational Scenario (`PACIS-OPS-001`), Business Requirements Document (`PACIS-BRD-001`), Software Requirements Specification (`PACIS-SRS-001`), System Architecture & Data Design (`PACIS-SDD-001`), and Test Plan & Requirements Traceability Matrix (`PACIS-QA-001`).|
-| **Local Profile & Access Control** | Device-local student profile initialization (name, major/program, active semester selection) and optional local PIN/privacy lock without remote authentication. |
-| **Academic Hierarchy & Syllabus Management (SQLite)** | Full CRUD operations for Semesters, Courses (course code, title, instructor, credit hours, meeting days/times, room), and Assessments/Deliverables (exams, quizzes, assignments, projects, due dates, weight percentages, completion status). |
+| **Local Profile & Access Control** | Device-local student profile initialization (name, major/program, active term selection) and optional local PIN/privacy lock without remote authentication. |
+| **Academic Hierarchy & Syllabus Management (SQLite)** | Full CRUD operations for Terms, Courses (course code, title, instructor, credit hours, meeting days/times, room), and Assessments/Deliverables (exams, quizzes, assignments, projects, due dates, weight percentages, completion status). |
 | **Timeline & Weekly Deadline Filtering** | Chronological dashboard filtering upcoming assessments by current week, next 7 days, course, and completion status. |
 | **Study Notes & Native Sharing (Hive + OS Intent)** | Fast creation, tagging, editing, and deletion of course-linked lecture notes stored in Hive, with one-tap export to the device's native email client. |
 | **Native Platform Integrations** | Local OS push notifications for upcoming assessment deadlines and native calendar date/time pickers. |
@@ -63,7 +63,7 @@ Although PaCIS is built as a non-commercial portfolio system rather than an inst
 ### 3.2 Out-of-Scope Exclusions (Deferred / Non-Goals)
 To prevent scope creep and preserve the 100% offline-first architectural guarantee, the following items are explicitly excluded from MVP v1.0:
 
-> 🟢 Cloud synchronization, multi-device backup, or remote database hosting (e.g., Firebase, AWS, REST APIs). <br>
+> 🟢 Cloud synchronization, automated cloud backup, or remote database hosting (e.g., Firebase, AWS, REST APIs). <br>
 > 🟢 External LMS integrations (Canvas, Blackboard, Moodle) or institutional SIS scraping. <br>
 > 🟢 Multi-user role-based access control (faculty, registrar, or administrator portals). <br>
 > 🟢 Real-time collaborative note editing or in-app peer messaging. <br>
@@ -98,7 +98,7 @@ Because PaCIS is an individual engineering project modeled on enterprise governa
 
 ### 5.2 Architectural & Design Constraints
 ⚪  **Zero Network Calls:** The application manifest/permissions shall require no internet permission for core functionality. <br>
-⚪  **Referential Integrity Across Dual Engines:** Because SQLite enforces relational foreign keys while Hive operates as an independent key-value store, deleting a Course or Semester in SQLite must trigger a coordinated cleanup of associated Note entries in Hive through a unified repository/service boundary. <br>
+⚪  **Referential Integrity Across Dual Engines:** Because SQLite enforces relational foreign keys while Hive operates as an independent key-value store, deleting a Course or Term in SQLite must trigger a coordinated cleanup of associated Note entries in Hive through a unified repository/service boundary. <br>
 ⚪  **Testability Mandate:** No direct `sqflite` or Hive calls are permitted inside UI widget files; all data access must flow through abstract repository interfaces to support mock/in-memory testing. <br>
 
 ---
