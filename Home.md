@@ -22,7 +22,7 @@ This repository follows a structured, sequential documentation pipeline before w
 | **01** | **[Business Case](Business-Case%3A-Pachaug-College-Information-System)** | Problem statement, strategic justification, feasibility, and value proposition | 🟢 Complete  |
 | **02** | **[Project Charter](Project-Charter)** | Vision, target users, constraints, and V1 scope boundaries | 🟢 Complete  |
 | **03** | **[Operational Scenario](Operational-Scenario)** | Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
-| **04** | **[Business Requirements Documents (BRD)](Business-Requirements)** | Business objectives, capabilities (`BR-01`–`BR-07`), and ROI | 🟢 Complete |
+| **04** | **[Business Requirements Document (BRD)](Business-Requirements)** | Business objectives, capabilities (`BR-01`–`BR-07`), and ROI | 🟢 Complete |
 | **05** | **[Software Requirements Specification (SRS)](Software-Requirements-Specification)** | Technical functional (`FR`) and non-functional (`NFR`) specs | 🟢 Complete|
 | **06** | **[System Architecture & Data Design (SDD)](System-Architecture-and-Data-Design)** | Layered Flutter architecture, SQLite ERD, and Hive schemas | 🟢 Complete |
 | **07** | **[Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** | Unit/widget/integration strategy mapped to requirements | 🟢 Complete |
@@ -48,7 +48,7 @@ This repository follows a structured, sequential documentation pipeline before w
 ---
 
 ## Quick Links
-> **[Main Code Repository](https://github.com/HeinoPortfolio/PaCIS-code)** – View source code and diagrams. (Not Available - will be available once the coding has begun.) <br>
+> **[Main Code Repository](https://github.com/HeinoPortfolio/PaCIS-code)** – View source code and diagrams (not available yet—will be published once coding begins). <br>
 > **[README.md](https://github.com/HeinoPortfolio/Pachaug-College-Information-System)** – High-level project summary and documentation. 
 
 
