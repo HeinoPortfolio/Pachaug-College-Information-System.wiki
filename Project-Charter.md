@@ -8,6 +8,7 @@
 **Version:** 1.0 Baseline Approved  
 **Effective Date:** November 26, 2026  
 **Project Status:** Phase 1 – Initiation & Pre-Code Specification  
+**Status:** Phase 02 – Baseline Approved
 **Repository:** [Pachaug-College-Information-System](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki) <br>
 **Project Sponsor, Architect & Lead Developer:** Matthew Heino  
 
