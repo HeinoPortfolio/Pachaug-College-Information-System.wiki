@@ -3,7 +3,7 @@
 # Project Charter: Vision & Scope
 # Pachaug College Information System (PaCIS)
 
-**Project Charter:**  Project Charter: Pachaug College Information System (PaCIS) <br>
+**Project Charter:**  Pachaug College Information System (PaCIS) <br>
 **Document ID:** PACIS-CHARTER-001  
 **Version:** 1.0 (Baseline)  
 **Effective Date:** November 26, 2026  
@@ -107,7 +107,7 @@ Because PaCIS is an individual engineering project modeled on enterprise governa
 
 | Phase | WBS Code | Key Deliverables | Exit Criteria |
 | :--- | :--- | :--- | :--- |
-| **Phase 1: Initiation & Business Analysis** | 1.0 | GitHub Repo Skeleton, README, Business Case (`PACIS-BCASE-001`), Project Charter (`PACIS-CHARTER-001`), Operational Scenario (`PACIS-OPS-001`), BRD (`PACIS-BRD-001`)|
+| **Phase 1: Initiation & Business Analysis** | 1.0 | GitHub Repo Skeleton, README, Business Case (`PACIS-BCASE-001`), Project Charter (`PACIS-CHARTER-001`), Operational Scenario (`PACIS-OPS-001`), BRD (`PACIS-BRD-001`)| Charter and scope baselined; operational workflows and business requirements (BR-01–BR-07) approved prior to system specification.
 | **Phase 2: System & Data Specification** | 2.0 | Software Requirements Specification (`PACIS-SRS-001`), System Architecture & Data Design (`PACIS-SDD-001` with ERD, Hive schema, and component diagrams) | Every BRD requirement mapped to numbered SRS functional/non-functional IDs; schemas finalized. |
 | **Phase 3: Verification Planning** | 3.0 | Test Plan & Requirements Traceability Matrix (`PACIS-QA-001`) | 100% of SRS IDs mapped to concrete test cases prior to feature coding. |
 
