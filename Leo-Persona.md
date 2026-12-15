@@ -33,7 +33,7 @@
 🔵 **Connectivity Dead Zones:** Underground labs, brick lecture halls, and transit commutes break cloud-only planner apps. <br>
 
 ## How PaCIS Solves Leo's Workflow
-🔵 **SQLite Relational Core:** Organizes Leo's semester hierarchy (Terms → Courses → Assessments) locally with zero network latency. <br>
+🔵 **SQLite Relational Core:** Organizes Leo's term hierarchy (Terms → Courses → Assessments) locally with zero network latency. <br>
 🔵 **Hive Key-Value Engine:** Gives Leo instant read/write access for rapid lecture notes. <br>
 🔵 **Native OS Integrations:** Local notifications and one-tap native email sharing keep him on schedule and connected with classmates without external accounts.<br>
 
