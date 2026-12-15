@@ -119,7 +119,7 @@ CREATE INDEX idx_academic_terms_start_date ON academic_terms (start_date);
 </details>
 
 #### Design & Integrity Notes
-🔵  **Protected Deletion (`FR-07` / `UC4`):** Deletion protection when child courses exist is enforced via `ON DELETE RESTRICT` on the `courses.term_id` foreign key (defined in Step 3.3), preventing accidental deletion of an entire semester's coursework. <br>
+🔵  **Protected Deletion (`FR-07` / `UC4`):** Deletion protection when child courses exist is enforced via `ON DELETE RESTRICT` on the `courses.term_id` foreign key (defined in Section 3.3), preventing accidental deletion of an entire semester's coursework. <br>
 🔵  **Single-User Simplicity:** Per your `Domain Model` (`PACIS-DOM-001`) and `BRD` (`Section 4`), PaCIS is a single-actor device workspace, so `academic_terms` does not require a `user_id` foreign key. <br>
 
 
@@ -179,7 +179,7 @@ CREATE INDEX idx_courses_start_date ON courses (start_date);
 
 #### Design & Integrity Notes
 🔵  **Enum Alignment:** The `status` `CHECK` values (`inProgress`, `completed`, `dropped`, `planToTake`) match the exact Dart `CourseStatus` enumeration defined in `PACIS-DOM-001` and `UC5`. <br>
-🔵  **Cross-Store Deletion Hook (`FR-11` / `UC7`):** Deleting a row from `courses` automatically cascades to child `assessments` in SQLite (Step 5) and triggers a coordinated repository cleanup of matching `courseId` entries in Hive (Step 6).
+🔵  **Cross-Store Deletion Hook (`FR-11` / `UC7`):** Deleting a row from `courses` automatically cascades to child `assessments` in SQLite (Section 3.4) and triggers a coordinated repository cleanup of matching `courseId` entries in Hive (Section 5).
 
 ### 3.4 `assessments` (Graded Course Deliverables)
 Represents graded academic milestones—such as objective exams, quizzes, or performance-based projects—assigned to a parent `courses` record (`BR-02`, `BR-03`, `FR-12`–`FR-14`, `FR-19`, `UC8`–`UC10`, `UC16`, `UC18`).
