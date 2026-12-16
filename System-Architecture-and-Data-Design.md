@@ -95,7 +95,7 @@ All persistence and native OS interactions sit behind abstract Dart interfaces s
 | **`ValidationService`** | Pure Dart Domain Rules | Enforces `endDate >= startDate` across all entities and inclusive `Course` containment within parent `AcademicTerm` dates. | `BR-03`, `FR-05`, `FR-09`, `FR-13` |
 | **`NotificationService`** | `flutter_local_notifications` | Schedules local OS push alerts for course/assessment start and end dates; cancels pending alerts upon record deletion. | `BR-04`, `FR-18`, `UC10`, `UC14` |
 | **`ShareService`** | `url_launcher` / `share_plus` | Formats a `StudyNote` title as email subject and body as message text, invoking the native OS share/email sheet. | `BR-05`, `FR-17`, `UC15` |
-| **`CrossStoreCoordinator`** | `sqflite` + `hive_flutter` + `crypto` | Executes cascading course deletions (`UC7`), startup orphan note purges, and SHA-256 checksummed backup/restore archives (`UC20`–`UC21`). | `BR-07`, `FR-11`, `FR-21`, `NFR-03` |
+| **`CrossStoreCoordinator`** | `sqflite` + `hive_flutter` + `crypto` | Executes cascading course deletions (`UC7`), startup orphan note purges, and SHA-256 checksummed backup/restore archives (`UC20`–`UC21`). | `BR-07`, `FR-11`, `FR-22, `NFR-03` |
 
 </details>
 
@@ -141,7 +141,7 @@ Unstructured lecture notes are stored in a typed Hive box using a custom `TypeAd
 
 ## 5. Cross-Store Transactions, Backup Format & Native OS Bridges
 
-Because SQLite and Hive operate as independent local storage engines, `CrossStoreCoordinator` governs all multi-store operations to enforce zero-orphan integrity (`NFR-03`) and atomic data portability (`BR-07`, `FR-21`).
+Because SQLite and Hive operate as independent local storage engines, `CrossStoreCoordinator` governs all multi-store operations to enforce zero-orphan integrity (`NFR-03`) and atomic data portability (`BR-07`, `FR-21 - FR-22`).
 
 ### 5.1 Multi-Store Synchronization & Recovery Protocols
 
