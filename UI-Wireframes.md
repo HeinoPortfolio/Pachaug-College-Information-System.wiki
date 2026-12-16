@@ -40,7 +40,8 @@
 | **UI-09** | **Course Details** | Central course hub displaying instructor info, child assessments (SQLite), and linked study notes (Hive). | `UC6`, `UC8`, `UC11`, `FR-10` |
 | **UI-10** | **Assessments List & Forms** | Global assessment list (`UI-10a`) and add/edit form (`UI-10b`) with `AssessmentType` selector. | `UC8`–`UC10`, `UC18`, `FR-12`–`FR-14` |
 | **UI-11** | **Study Note Views** | Add/edit note editor (`UI-11a`), read-only detail view (`UI-11b`), and native OS email share trigger. | `UC11`–`UC13`, `UC15`, `FR-15`–`FR-17` |
-| **UI-12** | **Alerts, Search & Backup** | Local notification scheduler (`UI-12d`), 7d/30d assessment search (`UI-12a`), note search (`UI-12b`), and JSON backup/restore (`UI-12c`). | `UC14`, `UC16`–`UC17`, `UC20`–`UC21`, `FR-18`–`FR-21` |
+| **UI-12** | **Alerts, Search & Backup** | Local notification scheduler (`UI-12d`), 7d/30d assessment search (`UI-12a`), note search (`UI-12b`), and JSON backup/restore (`UI-12c`). | `UC14`, `UC16`–`UC17`, `UC20`–`UC21`, `FR-18`–`FR-22` |
+
 
 </details>
 
@@ -625,7 +626,7 @@ flowchart TB
 
 ### 5.2 UI-10b: Add / Edit Assessment Form (`UC8`, `UC9`, `UC14` | `FR-12`, `FR-13`, `FR-18`)
 
-Provides a unified create/edit form for graded `Assessment` records linked to a parent `Course`, capturing required title, start/end dates via native OS date pickers, and evaluation category (`objective` or `performance`) while enforcing date chronology (`end_date >= start_date`).
+Offers a single form for adding or editing graded items under a parent class, collecting the title, start/end dates via native OS pickers, and category (`objective` or `performance`) while ensuring dates fall inside the parent class window and the end date is not before the start date (`FR-13`).
 
 <details>
 
@@ -651,7 +652,7 @@ flowchart TB
         subgraph AssessValidation ["Validation Guardrails (FR-12, FR-13)"]
             direction TB
             AErr1["Error 1: Title, Start Date, End Date & Type required (FR-12)"]
-            AErr2["Error 2: End Date cannot precede Start Date (FR-13)"]
+            AErr2["Error 2: Dates must fall within parent Course bounds & end >= start (FR-13)"]
             AErr1 --- AErr2
         end
 
@@ -805,7 +806,7 @@ flowchart TB
 
 ---
 
-### 6.2 Search & Filter Notes
+### 6.2 UI-12b: Search & Filter Study Notes (UC17 | FR-20, NFR-02)
 
 This screen lets the student filter local Hive study entries in under 100ms by typing text or choosing a linked SQLite class.
 
@@ -836,7 +837,7 @@ flowchart TB
 
 ---
 
-### 6.3 Notification Scheduler
+### 6.3 UI-12d: Local Notification Scheduler (UC14 | FR-18)
 
 This screen allows the student to queue offline device reminders for a class or graded deliverable's start and due dates without cloud push servers.
 
@@ -868,7 +869,7 @@ flowchart TB
 
 ---
 
-### 6.4 Backup & Data Management
+### 6.4 UI-12c: Backup & Data Management (UC20, UC21 | FR-21, FR-22)
 
 This screen lets the student export all local SQLite records and Hive study entries into a single portable archive or restore an existing backup offline.
 
