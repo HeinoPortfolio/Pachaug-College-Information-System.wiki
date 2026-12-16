@@ -201,6 +201,7 @@ Represents graded academic milestones—such as objective exams, quizzes, or per
 
 #### Table-Level Constraints & Indexes
 🔵  **Chronology Guardrail (`FR-13` / `BR-03`):** `CHECK(date(end_date) >= date(start_date))` enforces at the database layer that an assessment's due/end date never precedes its start date. <br>
+🔵 **Cross-Table Date Boundary Enforcement (`FR-13`):** Because standard SQLite `CHECK` constraints cannot reference columns in another table, inclusive containment within the parent course's dates (`assessment.start_date >= course.start_date` and `assessment.end_date <= course.end_date`) is enforced in the **Repository / Domain validation layer** prior to `INSERT` or `UPDATE`.
 🔵  **Foreign-Key Index (`idx_assessments_course_id`):** Accelerates loading all assessments for a specific course (`UC6`, `UC16` course filter) and speeds up `ON DELETE CASCADE` lookups when a course is removed (`UC7`). <br>
 🔵  **Deadline Snapshot Index (`idx_assessments_end_date`):** Optimizes chronological range queries for the **Weekly (7-day)** and **Monthly (30-day)** deadline filters (`FR-19`, `UC16`), ensuring query execution remains well below the `≤ 100ms` latency requirement (`NFR-02`).
 
@@ -304,7 +305,8 @@ Because Hive is an independent NoSQL key-value engine (`PACIS-CHARTER-001` §5.2
 | **Create Note (`UC11`)** | Verify `courses.id` exists prior to write. | Insert `StudyNote` with matching integer `courseId`. | `FR-15`, `NFR-03` |
 | **Delete Course (`UC7`)** | `DELETE FROM courses WHERE id = ?` (cascades to `assessments`). | Query `study_notes` box where `courseId == deletedId` and delete all matching keys. | `FR-11`, `NFR-03`, `RSK-01` |
 | **Startup Reconciliation** | Load active `courses.id` set. | Purge any dangling notes whose `courseId` is absent from SQLite (guards against mid-delete crashes). | `NFR-03`, `UC7` (5a) |
-| **Backup & Restore (`UC20`–`UC21`)** | Export/import tables inside a single SQLite transaction. | Serialize/restore `study_notes` box alongside SQLite payload with schema version & SHA-256 checksum validation. | `BR-07`, `FR-21`, `RSK-02` |
+| **Backup & Restore (`UC20 – UC21`)** | Export/import tables inside a single SQLite transaction. | Serialize/restore `study_notes` box alongside SQLite payload with schema version & SHA-256 checksum validation. | `BR-07`, `FR-21`, `FR-22`, `RSK-02` |
+
 
 </details>
 
