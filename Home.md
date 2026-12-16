@@ -1,10 +1,5 @@
 <img src="https://github.com/HeinoPortfolio/Pachaug-College-Information-System/blob/main/Resources/Images/Banner.png" alt="Pachaug College Information System Banner" width="100%">
 
-
-
-
-Welcome to the Pachaug-College-Information-System wiki!
-
 # Pachaug College Information System (PaCIS)
 
 Welcome to the official project documentation for **PaCIS**—a self-contained, 100% offline-first Flutter mobile application designed to help college students organize academic terms, courses, assessments, and study notes without relying on slow portals or constant internet access. 
