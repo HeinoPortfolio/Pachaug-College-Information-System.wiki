@@ -199,7 +199,7 @@ sequenceDiagram
         Coord->>Hive: Read all study_notes entries
         Hive-->>Coord: NoSQL payload
         Coord->>Coord: Bundle JSON + schemaVersion + SHA-256 checksum
-        Coord->>FileSys: Save timestamped .pacis archive
+        Coord->>FileSys: Save timestamped .json backup (pacis_backup_*.json)
         FileSys-->>Coord: File saved path
         Coord-->>State: ExportSuccess(filePath)
         deactivate Coord
