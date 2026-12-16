@@ -22,7 +22,7 @@
 * **Date & Chronology Validation (`BR-03`, `FR-05`, `FR-09`, `FR-13`):** Enforcement of `endDate >= startDate` across all dated entities and inclusive `Course` containment within parent `AcademicTerm` boundaries.
 * **Local Notifications & Native OS Integrations (`BR-04`, `BR-05`, `FR-17`, `FR-18`, `UC14`, `UC15`):** Offline OS push notification scheduling/cancellation (`flutter_local_notifications`), native calendar date pickers (`showDatePicker`), and native email/share sheet export (`url_launcher` / `share_plus`).
 * **Offline Search & Snapshot Filtering (`BR-06`, `FR-19`, `FR-20`, `UC16`, `UC17`):** Sub-100ms keyword filtering, parent-course filtering, and 7-day (Weekly) / 30-day (Monthly) chronological deadline queries.
-* **Atomic Local Backup & Restore (`BR-07`, `FR-21`, `UC20`, `UC21`):** SHA-256 checksummed JSON snapshot export (`pacis_backup_YYYYMMDD_HHMMSS.json`) and rollback-safe restoration across SQLite and Hive (`RSK-02`).
+* **Atomic Local Backup & Restore (`BR-07`, `FR-21`, `FR-22`, `UC20`, `UC21`):** SHA-256 checksummed JSON snapshot export (`pacis_backup_YYYYMMDD_HHMMSS.json`) and rollback-safe restoration across SQLite and Hive (`RSK-02`).
 * **Contextual In-App Help & Architecture Guardrails (`UC19`, `NFR-01`–`NFR-05`):** Offline screen help dialogs, zero network permissions, cold start $\le 1.5\text{s}$, strict repository decoupling, and $\ge 80\%$ automated test line coverage.
 
 #### Out-of-Scope (Excluded from v1.0)
@@ -41,7 +41,7 @@
 | **QA-OBJ-02** | **Sub-100ms Query & Cold-Start Latency** | Confirm cold application startup completes in $\le 1.5\text{s}$ and indexed deadline/search queries execute in $\le 100\text{ms}$ across 500+ seeded records. | `NFR-02`, `UC16`, `UC17` |
 | **QA-OBJ-03** | **Zero-Orphan Cross-Store Integrity** | Validate that SQLite foreign-key constraints (`RESTRICT` / `CASCADE`) and `CrossStoreCoordinator` Hive purges leave 0 orphaned records after deletions or mid-write interruptions. | `NFR-03`, `FR-07`, `FR-11`, `RSK-01` |
 | **QA-OBJ-04** | **Strict Layer Decoupling** | Confirm via static analysis and code review that `lib/presentation/` contains zero direct imports or calls to `sqflite` or `hive`. | `NFR-04` |
-| **QA-OBJ-05** | **Automated Test Coverage & Traceability** | Achieve $\ge 80\%$ automated line coverage across repositories, domain validators, and state providers via `flutter_test`, with 100% bidirectional traceability across `FR-01`–`FR-21`, `NFR-01`–`NFR-05`, and `UC1`–`UC21`. | `NFR-05`, `PACIS-BCASE-001` |
+| **QA-OBJ-05** | **Automated Test Coverage & Traceability** | Achieve $\ge 80\%$ automated line coverage across repositories, domain validators, and state providers via `flutter_test`, with 100% bidirectional traceability across `FR-01`–`FR-22`, `NFR-01`–`NFR-05`, and `UC1`–`UC21`. | `NFR-05`, `PACIS-BCASE-001` |
 
 </details>
 
@@ -122,7 +122,7 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 * **100% Execution & Pass Rate:** All critical and high-priority test cases (`TC-01`–`TC-27`) execute with **0 open Critical or High defects**.
 * **Offline Autonomy Verified:** 100% pass rate on all end-to-end workflows (`UC1`–`UC21`) executed in Airplane Mode with zero network permissions declared (`NFR-01`).
 * **Performance Benchmarks Met:** Cold start measured at $\le 1.5\text{s}$ and 7-day/30-day/keyword search queries execute in $\le 100\text{ms}$ on the 500+ record dataset (`NFR-02`).
-* **Code Coverage & Traceability:** Automated test suite achieves $\ge 80\%$ line coverage across repositories, validators, and state providers (`NFR-05`), with 100% bidirectional traceability across `BR-01`–`BR-07`, `FR-01`–`FR-21`, `NFR-01`–`NFR-05`, and `UC1`–`UC21`.
+* **Code Coverage & Traceability:** Automated test suite achieves $\ge 80\%$ line coverage across repositories, validators, and state providers (`NFR-05`), with 100% bidirectional traceability across `BR-01`–`BR-07`, `FR-01`–`FR-22`, `NFR-01`–`NFR-05`, and `UC1`–`UC21`.
 
 
 ---
@@ -175,7 +175,7 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 | Test Case ID | Test Type | Test Scenario & Verification Steps | Maps to FR/NFR | Traces To (BR / UC / UI) | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **TC-12** | Unit / Widget | **Create & Update Assessment & Global Assessments List:** From `UI-09` (Course Details), open `UI-10b` and create an `Assessment` (`Midterm Exam`, `objective`, valid start/end dates). Confirm persistence in SQLite `assessments` (`course_id` FK), visibility in `UI-09` and `UI-10a` (Global Assessments via Drawer `UC18`), and successful updates via `UC9`. Also verify blank required fields are blocked. | `FR-12`, `NFR-01` | `BR-02`, `UC8` (Flow 7a), `UC9`, `UC18`, `UI-09`, `UI-10a`, `UI-10b` | Pending |
-| **TC-13** | Unit / Widget | **Assessment Date Chronology Enforcement:** Attempt to create (`UC8`) or update (`UC9`) an `Assessment` where `endDate < startDate` (e.g., `2026-10-14` < `2026-10-15`). Verify `ValidationService` and SQLite `CHECK(date(end_date) >= date(start_date))` reject the save and display an error message, while single-day exams (`startDate == endDate`) succeed. | `FR-13` | `BR-03`, `UC8` (Flow 7b), `UC9` (Flow 5b), `UI-10b` | Pending |
+| **TC-13** | Unit / Widget | **Assessment Date & Course Boundary Enforcement:** Attempt to create (`UC8`) or update (`UC9`) an Assessment under a parent Course (`2026-08-24` to `2026-12-18`) where (a) `endDate < startDate`, (b) `assessment.startDate` precedes `course.startDate` (`2026-08-23`), or (c) `assessment.endDate` exceeds `course.endDate` (`2026-12-19`). Verify `ValidationService` rejects all three and displays an error message, while single-day exams (`startDate == endDate`) within Course bounds succeed. | `FR-13` | `BR-03`, `UC8` (Flow 7b), `UC9` (Flow 5b), `UI-10b` | Pending |
 | **TC-14** | Unit / Integration | **Delete Individual Assessment & Cancel Alerts:** Delete an individual `Assessment` from `UI-09` or `UI-10a` (`UC10`). Verify the row is deleted from SQLite `assessments`, pending local OS notifications for that `assessment.id` are cancelled, confirmation feedback appears, and the parent `Course` and sibling assessments remain intact. | `FR-14`, `NFR-03` | `BR-02`, `UC10`, `UI-09`, `UI-10a` | Pending |
 
 </details>
@@ -194,7 +194,8 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 
 </details>
 
-### 4.6 Notifications, Search Snapshots & Backup/Restore (`BR-04`, `BR-06`, `BR-07`, `FR-18`–`FR-21`, `UC14`, `UC16`, `UC17`, `UC20`, `UC21`)
+### 4.6 Notifications, Search Snapshots & Backup/Restore (BR-04, BR-06, BR-07, FR-18 – FR-22, UC14, UC16, UC17, UC20, UC21)
+
 
 <details>
 
@@ -204,7 +205,7 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 | **TC-20** | Unit / Widget | **Offline Assessment Search & 7-Day / 30-Day Snapshots:** On `UI-12a` (`UC16`), filter seeded assessments by (a) **Weekly (Next 7 Days)** radio option, (b) **Monthly (Next 30 Days)** radio option, (c) parameterized keyword text (`LIKE`), and (d) parent `Course` dropdown. Verify exact boundary inclusion (day 0 and day 7/30), chronological ordering, empty-state display on 0 matches, and full list restoration on **Reset Search**. | `FR-19`, `NFR-01`, `NFR-02` | `BR-06`, `UC16` (Flows 2a–2c, 4a), `UI-12a` | Pending |
 | **TC-21** | Unit / Widget | **Offline Study Note Keyword & Course Search:** On `UI-12b` (`UC17`), search Hive `study_notes` by (a) keyword matching `title` or `body` and (b) parent `Course` dropdown populated from SQLite. Verify accurate filtering, empty-state messaging on 0 matches, and full list restoration upon resetting filters. | `FR-20`, `NFR-01`, `NFR-02` | `BR-06`, `UC17` (Flows 2a–2b, 3a), `UI-12b` | Pending |
 | **TC-22** | Unit / Integration | **Export Local SHA-256 Backup Archive:** On `UI-12c` (`UC21`), trigger **Export Local Backup** in Airplane Mode for both populated (`TD-ACAD-01`) and empty databases (`UC21` Flow 2a). Verify `CrossStoreCoordinator` generates `pacis_backup_YYYYMMDD_HHMMSS.json` containing `schemaVersion: 1`, valid `sha256Checksum`, SQLite tables, and Hive notes, and handles storage/permission errors cleanly (`UC21` Flow 3a). | `FR-21`, `NFR-01`, `NFR-03` | `BR-07`, `UC21` (Flows 2a, 3a), `RSK-02`, `UI-12c` | Pending |
-| **TC-23** | Unit / Integration | **Atomic Backup Restore, Checksum Rejection & Rollback (`RSK-02`):** On `UI-12c` (`UC20`), import valid archive `TD-BAK-01`, confirm overwrite prompt, and verify SQLite and Hive restore atomically with referential integrity intact. Next, attempt to restore tampered archive `TD-BAK-02` (bad SHA-256), incompatible `TD-BAK-03` (`schemaVersion: 99`), and a simulated mid-write failure (`UC20` Flow 6a); confirm restore aborts and live data remains untouched. | `FR-21`, `NFR-01`, `NFR-03` | `BR-07`, `UC20` (Flows 4a, 5a, 6a), `RSK-02`, `UI-12c` | Pending |
+| **TC-23** | Unit / Integration | **Atomic Backup Restore, Checksum Rejection & Rollback (`RSK-02`):** On `UI-12c` (`UC20`), import valid archive `TD-BAK-01`, confirm overwrite prompt, and verify SQLite and Hive restore atomically with referential integrity intact. Next, attempt to restore tampered archive `TD-BAK-02` (bad SHA-256), incompatible `TD-BAK-03` (`schemaVersion: 99`), and a simulated mid-write failure (`UC20` Flow 6a); confirm restore aborts and live data remains untouched. | `FR-22`, `NFR-01`, `NFR-03` | `BR-07`, `UC20` (Flows 4a, 5a, 6a), `RSK-02`, `UI-12c` | Pending |
 
 </details>
 
@@ -233,7 +234,7 @@ PaCIS employs a three-tier automated testing pyramid executed via `flutter_test`
 | **BR-04:** Proactive Deadline Alerts | `FR-18`, `NFR-01` | `UC14` | `UI-08`, `UI-10b`, `UI-12d` | `TC-19`, `TC-24` |
 | **BR-05:** Peer Collaboration via Native Sharing | `FR-17`, `NFR-01` | `UC15` | `UI-11b` | `TC-17`, `TC-24` |
 | **BR-06:** Snapshot Filtering & Search | `FR-19`, `FR-20`, `NFR-02` | `UC16`, `UC17` | `UI-12a`, `UI-12b` | `TC-20`, `TC-21`, `TC-25` |
-| **BR-07:** Data Portability & Backup | `FR-21`, `NFR-01`, `NFR-03` | `UC20`, `UC21` | `UI-12c` | `TC-22`, `TC-23`, `TC-24` |
+| **BR-07:** Data Portability & Backup | FR-21, **FR-22**, NFR-01, NFR-03 | UC20, UC21 | UI-12c | TC-22, TC-23, TC-24 |
 | **Cross-Cutting Architecture & Quality** | `NFR-01`, `NFR-02`, `NFR-03`, `NFR-04`, `NFR-05` | `UC1`–`UC21` | `UI-01`–`UI-12d` | `TC-24`, `TC-25`, `TC-26`, `TC-27` |
 
 </details>
