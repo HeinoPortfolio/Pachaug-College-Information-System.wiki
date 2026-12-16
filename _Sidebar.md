@@ -10,7 +10,7 @@
 > **[3. Operational Scenario](Operational-Scenario)** <br>
 > **[4. Business Requirements (BRD)](Business-Requirements)** <br>
 > **[5. Software Requirements (SRS)](Software-Requirements-Specification)** <br> 
-> **[6. System Architecture & Design (SDD)](System-Architecture-and-Data-Design)** <br>
+> **[6. System Architecture & Data Design (SDD)](System-Architecture-and-Data-Design)** <br>
 > **[7. Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** <br>
 
 </details>
