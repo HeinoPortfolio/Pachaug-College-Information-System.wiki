@@ -37,7 +37,7 @@ The academic domain is governed by four primary structural tiers and two cross-c
 
 To preserve academic schedule integrity and prevent orphaned or contradictory records across the domain, the following business invariants are enforced at the domain boundary:
 
-* **Strict Chronological Containment:** An academic timeframe's end date must never precede its start date. Furthermore, any course assigned to a timeframe must fall inclusively within that parent timeframe's start and end boundaries, and any deliverable's end date must not precede its start date.
+* **Strict Chronological Containment:** An academic timeframe's end date must never precede its start date. Furthermore, any course assigned to a timeframe must fall inclusively within that parent timeframe's start and end boundaries, and any deliverable must fall inclusively within its parent course's start and end boundaries with an end date on or after its start date.
 * **Protected Parent Deletion:** An academic timeframe cannot be removed while active courses are still assigned to it, preventing accidental loss of an entire term's coursework.
 * **Cascading Course Cleanup:** Removing a course automatically invalidates and purges all downstream deliverables and study notes associated with that course so zero orphaned artifacts remain in the workspace.
 * **Atomic Workspace Portability:** Exporting or restoring a backup snapshot treats the student's profile, timeframes, courses, deliverables, and study notes as a single cohesive unit, ensuring cross-referenced records remain intact after restoration.
@@ -108,8 +108,8 @@ Represents a graded milestone (exam, quiz, or project) belonging to a parent `Co
 | `id` | `int` | Primary identifier (`PK`) |
 | `courseId` | `int` | Foreign key (`FK`) referencing `Course.id` (cascades on course delete) |
 | `title` | `String` | Required, non-empty assessment title |
-| `startDate` | `DateTime` | Required; must be `<= endDate` |
-| `endDate` | `DateTime` | Required; must be `>= startDate` |
+| `startDate` | `DateTime` | Required; must be `>= parentCourse.startDate` and `<= endDate` |
+| `endDate` | `DateTime` | Required; must be `<= parentCourse.endDate` and `>= startDate` |
 | `type` | `AssessmentType` | Enum (`objective`, `performance`) |
 
 </details>
