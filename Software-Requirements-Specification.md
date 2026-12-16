@@ -41,7 +41,8 @@ PaCIS v1.0 is a standalone, single-user mobile application built with Flutter an
 | **FR-04** | Create Term | The system shall allow the user to create an Academic Term with a required title, start date, and end date stored in SQLite. | `BR-02`, `UC2` |
 | **FR-05** | Term Date Chronology Rule | The system shall reject Term creation or updates if the end date precedes the start date. | `BR-03`, `UC2`, `UC3` |
 | **FR-06** | View & Update Term | The system shall display all saved Terms and allow editing of Term title, start date, and end date. | `BR-02`, `UC3` |
-| **FR-07** | Restricted Term Deletion | The system shall prevent deleting a Term if one or more Courses are currently assigned to it, displaying an explanatory message. | 'BR-02' , 'UC4' |
+| **FR-07** | Restricted Term Deletion | The system shall prevent deleting a Term if one or more Courses are currently assigned to it, displaying an explanatory message. | `BR-02` , `UC4` |
+
 
 ### 2.3 Course Management (`BR-02`, `BR-03`)
 
@@ -57,7 +58,7 @@ PaCIS v1.0 is a standalone, single-user mobile application built with Flutter an
 | Req ID | Requirement Name | Specification | Maps To |
 | :--- | :--- | :--- | :--- |
 | **FR-12** | Create & Update Assessment | The system shall allow adding and editing Assessments under a parent Course with required title, start date, end date, and assessment type (e.g., Objective, Performance). | `BR-02`, `UC8`, `UC9` |
-| **FR-13** | Assessment Date Validation | The system shall enforce that an Assessment's end date does not precede its start date. | `BR-03`, `UC8`, `UC9` |
+| **FR-13** | Assessment Date & Boundary Validation | The system shall enforce that an Assessment's start and end dates fall inclusively within its parent Course's start and end dates, and that the end date does not precede the start date. | `BR-03` , `UC8` , `UC9` |
 | **FR-14** | Delete Assessment | The system shall allow deleting individual Assessments from a Course with confirmation feedback. | `BR-02`, `UC10` |
 
 ### 2.5 Study Notes & Native Sharing (`BR-02`, `BR-05`)
@@ -75,7 +76,9 @@ PaCIS v1.0 is a standalone, single-user mobile application built with Flutter an
 | **FR-18** | Course & Assessment Alerts | The system shall schedule local OS push notifications for user-selected start dates and/or end dates on Courses and Assessments. | `BR-04`, `UC14` |
 | **FR-19** | Assessment Filtering & Search | The system shall allow filtering Assessments by keyword text, parent Course, upcoming 7 days (Weekly), and upcoming 30 days (Monthly). | `BR-06`, `UC16` |
 | **FR-20** | Study Note Search | The system shall allow searching and filtering Hive Study Notes by keyword text and parent Course. | `BR-06`, `UC17` |
-| **FR-21** | Local Database Backup Export | The system shall allow exporting local SQLite and Hive academic records to a portable local backup file. | `BR-07`, `UC21` |
+| **FR-21** | Local Database Backup Export | The system shall allow exporting local SQLite and Hive academic records to a portable local backup file. | `BR-07` , `UC21` |
+| **FR-22** | Local Database Backup Restore | The system shall allow importing and restoring local SQLite and Hive academic records from a valid backup archive with confirmation before overwriting existing data. | `BR-07` , `UC20` |
+
 
 ---
 
