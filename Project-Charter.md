@@ -7,7 +7,6 @@
 **Document ID:** PACIS-CHARTER-001  
 **Version:** 1.0 Baseline Approved  
 **Effective Date:** November 26, 2026  
-**Project Status:** Phase 1 – Initiation & Pre-Code Specification  
 **Status:** Phase 02 – Baseline Approved
 **Repository:** [Pachaug-College-Information-System](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki) <br>
 **Project Sponsor, Architect & Lead Developer:** Matthew Heino  
@@ -111,6 +110,12 @@ Because PaCIS is an individual engineering project modeled on enterprise governa
 | **Phase 1: Initiation & Business Analysis** | 1.0 | GitHub Repo Skeleton, README, Business Case (`PACIS-BCASE-001`), Project Charter (`PACIS-CHARTER-001`), Operational Scenario (`PACIS-OPS-001`), BRD (`PACIS-BRD-001`)| Charter and scope baselined; operational workflows and business requirements (BR-01–BR-07) approved prior to system specification.
 | **Phase 2: System & Data Specification** | 2.0 | Software Requirements Specification (`PACIS-SRS-001`), System Architecture & Data Design (`PACIS-SDD-001` with ERD, Hive schema, and component diagrams) | Every BRD requirement mapped to numbered SRS functional/non-functional IDs; schemas finalized. |
 | **Phase 3: Verification Planning** | 3.0 | Test Plan & Requirements Traceability Matrix (`PACIS-QA-001`) | 100% of SRS IDs mapped to concrete test cases prior to feature coding. |
+| **Phase 4: Core Implementation** | 4.0 | Flutter/Dart mobile app, dual SQLite + Hive data layer, repository abstractions, weekly timeline filter, local OS alerts, and native email sharing | All core workflows run 100% offline with clean repository boundaries and zero critical lint warnings. |
+| **Phase 5: Verification & Release** | 5.0 | Automated unit and widget test suites (`flutter_test`), offline/Airplane Mode test verification, and v1.0 release tag | ≥ 80% automated test coverage achieved, 100% of traceability checks verified, and v1.0 release signed off. |
+
+
+
+
 
 ---
 
