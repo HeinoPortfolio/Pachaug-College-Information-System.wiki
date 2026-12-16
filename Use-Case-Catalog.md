@@ -44,7 +44,7 @@
 | **UC17** | Search & Filter Study Notes | Student (Leo) | Hive & SQLite | BR-06, FR-20, NFR-02 |
 | **UC18** | View Global Courses & Assessments Lists | Student (Leo) | SQLite | BR-02, FR-10, FR-12 |
 | **UC19** | Access In-App Contextual Screen Help | Student (Leo) | Local UI / Static Assets | BR-02, NFR-01 |
-| **UC20** | Restore Local Database from Backup | Student (Leo) | SQLite & Hive | BR-07, FR-21, NFR-01, NFR-03 |
+| **UC20** | Restore Local Database from Backup | Student (Leo) | SQLite & Hive | BR-07, FR-22, NFR-01, NFR-03 |
 | **UC21** | Export Local Database Backup | Student (Leo) | SQLite & Hive | BR-07, FR-21, NFR-01, NFR-03 |
 
 
@@ -60,7 +60,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local SQLite Persistence Engine |
 | **Traces To** | `BR-01`, `FR-01`, `FR-02`, `FR-03`, `NFR-01` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figure 1 – Login Screen)* |
+| **UI Wireframe** | `UI-01` (Login Screen) |
 
 **Goal:** Authenticate locally against a stored SQLite user profile without network connectivity to access personal academic records.
 
@@ -97,7 +97,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local SQLite Persistence Engine, Native OS Date Picker |
 | **Traces To** | `BR-02`, `BR-03`, `FR-04`, `FR-05`, `NFR-01` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figures 4–6 – Terms & Add a New Term)* |
+| **UI Wireframe** | `UI-04` (Terms List), `UI-05` (Add/Edit Term) |
 
 **Goal:** Create and save a new academic term with valid start and end dates in SQLite to establish the top-level container for courses.
 
@@ -134,7 +134,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local SQLite Persistence Engine, Native OS Date Picker |
 | **Traces To** | `BR-02`, `BR-03`, `FR-05`, `FR-06`, `NFR-01` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figures 6–8 – Term Card, Edit Term & Term Details)* |
+| **UI Wireframe** | `UI-05` (Add/Edit Term), `UI-06` (Term Details) |
 
 **Goal:** View the details of an existing academic term or modify its title, start date, or end date in SQLite while preserving chronological validity.
 
@@ -172,7 +172,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local SQLite Persistence Engine |
 | **Traces To** | `BR-02`, `FR-07`, `NFR-01`, `NFR-03` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figure 6 – Term Card Options Menu)* |
+| **UI Wireframe** | `UI-04` (Terms List) |
 
 **Goal:** Remove an unused academic term from SQLite while preventing deletion if courses are still assigned to it.
 
@@ -207,7 +207,8 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local SQLite Persistence Engine, Native OS Date Picker |
 | **Traces To** | `BR-02`, `BR-03`, `FR-08`, `FR-09`, `NFR-01` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figures 8–10 – Term Details & Add a Course)* |
+| **UI Wireframe** | `UI-06` (Term Details), `UI-08` (Add/Edit Course) |
+
 
 **Goal:** Create and assign a new course under a parent academic term in SQLite while enforcing term date boundaries.
 
@@ -246,7 +247,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local SQLite Engine, Local Hive Engine, Native OS Date Picker |
 | **Traces To** | `BR-02`, `BR-03`, `FR-09`, `FR-10`, `NFR-01` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figures 11–12 – Update Course & Course Details)* |
+| **UI Wireframe** | `UI-07` (All Courses), `UI-08` (Add/Edit Course), `UI-09` (Course Details) |
 
 **Goal:** View a course's full syllabus details (including associated assessments and study notes) or update its attributes in SQLite while maintaining parent term date boundaries.
 
@@ -284,7 +285,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local SQLite Engine, Local Hive Engine |
 | **Traces To** | `BR-02`, `FR-11`, `NFR-01`, `NFR-03` |
-| **UI Wireframe** | *TBD (Legacy Reference: Page 12 – Course Card Options Menu)* |
+| **UI Wireframe** | `UI-06` (Term Details), `UI-07` (All Courses) |
 
 **Goal:** Remove a course from the schedule while automatically deleting its child assessments in SQLite and cleaning up all associated study notes in Hive to prevent orphaned records.
 
@@ -321,7 +322,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local SQLite Persistence Engine, Native OS Date Picker |
 | **Traces To** | `BR-02`, `BR-03`, `FR-12`, `FR-13`, `NFR-01` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figures 12–14 – Course Details & Add an Assessment)* |
+| **UI Wireframe** | `UI-09` (Course Details), `UI-10b` (Add/Edit Assessment) |
 
 **Goal:** Create and assign a new graded assessment (such as an exam, quiz, or project) under a parent course in SQLite while enforcing date validity.
 
@@ -336,13 +337,13 @@
 4. The Student taps **End Date**, selects a date from the native OS date picker, and confirms.
 5. The Student selects the **Assessment Type** (e.g., *Objective* or *Performance*).
 6. The Student taps the **Save** icon.
-7. The system validates that all required fields are populated and that the Assessment End Date does not precede its Start Date.
+7. The app checks that every required field is filled, the end date is on or after the start date, and both dates sit within the parent course window.
 8. The system inserts the Assessment record into SQLite linked to the parent Course ID and displays a confirmation message.
 9. The Student taps the **Back** arrow (or returns automatically) to view the new Assessment card listed on the Course Details Screen.
 
 #### Alternative & Exception Flows
 * **7a. Missing Required Fields (`FR-12`):** The Assessment Title, Start Date, End Date, or Assessment Type is left blank. The system blocks saving, displays an error message prompting completion of all fields, and stays on the Add an Assessment Screen.
-* **7b. Invalid Date Chronology (`FR-13`):** The selected End Date is earlier than the Start Date. The system rejects the entry, displays a validation error message, and stays on the Add an Assessment Screen.
+* **7b. Date Boundary Error (`FR-13`):** The chosen end date comes before the start date, or either date falls outside the parent course dates. The app blocks saving, shows a validation alert, and keeps the form open.
 * **6a. Set Assessment Notification (`UC14`):** Before or after saving, the Student taps the **Notification** icon to launch **UC14 (Schedule Course or Assessment Notification)** for the assessment's start and/or end dates.
 * **2a. Cancel Creation:** The Student taps the **Back** arrow before saving. The system discards unsaved inputs and returns to the Course Details Screen.
 
@@ -361,7 +362,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local SQLite Persistence Engine, Native OS Date Picker |
 | **Traces To** | `BR-02`, `BR-03`, `FR-12`, `FR-13`, `NFR-01` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figures 16–17 – Assessment Card & Update Assessment)* |
+| **UI Wireframe** | `UI-09` (Course Details), `UI-10a` (All Assessments), `UI-10b` (Add/Edit Assessment) |
 
 **Goal:** View an existing assessment's details or modify its title, dates, or assessment type in SQLite while maintaining valid date chronology.
 
@@ -374,12 +375,12 @@
 2. The Student selects **Update** to open the Update Assessment Screen, pre-populated with the Assessment's current title, start date, end date, and type.
 3. The Student modifies the **Assessment Title**, **Start Date**, **End Date**, or **Assessment Type** as needed.
 4. The Student taps the **Save** icon.
-5. The system validates that all required fields are populated and that the updated End Date does not precede the Start Date.
+5. The app checks that every required field remains filled, the new end date is on or after the start date, and both dates stay within the parent course window.
 6. The system updates the Assessment record in SQLite and returns to the previous screen, displaying the updated Assessment card.
 
 #### Alternative & Exception Flows
 * **5a. Missing Required Fields (`FR-12`):** The Student clears a required field before saving. The system blocks the update, displays a validation error message, and stays on the Update Assessment Screen.
-* **5b. Invalid Date Chronology (`FR-13`):** The updated End Date is earlier than the Start Date. The system rejects the update, displays a validation error message, and stays on the Update Assessment Screen.
+* - **5b. Date Boundary Error (`FR-13`):** The new end date comes before the start date, or either date falls outside the parent course dates. The app blocks the update, shows a validation alert, and keeps the edit screen open.
 * **4a. Set Assessment Notification (`UC14`):** From the Update Assessment Screen or Assessment card options menu, the Student taps the **Notification** icon to launch **UC14 (Schedule Course or Assessment Notification)**.
 * **3a. Cancel Edit:** The Student taps the **Back** arrow before saving. The system discards unsaved changes and returns to the previous screen.
 
@@ -398,7 +399,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local SQLite Persistence Engine, Native OS Notification Service |
 | **Traces To** | `BR-02`, `FR-14`, `NFR-01` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figure 16 – Assessment Card Options Menu)* |
+| **UI Wireframe** | `UI-09` (Course Details), `UI-10a` (All Assessments) |
 
 **Goal:** Remove an individual assessment from a course in SQLite while keeping the parent course and other assessments intact.
 
@@ -432,7 +433,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local Hive Persistence Engine |
 | **Traces To** | `BR-02`, `FR-15`, `NFR-01`, `NFR-02` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figures 12, 15–16 – Course Details & Add Note Screen)* |
+| **UI Wireframe** | `UI-09` (Course Details), `UI-11a` (Add/Edit Note) |
 
 **Goal:** Capture and save a lecture or study note linked to a specific course in Hive, requiring a note title while allowing an optional note body.
 
@@ -468,7 +469,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local Hive Persistence Engine |
 | **Traces To** | `BR-02`, `FR-15`, `NFR-01`, `NFR-02` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figures 16 & 18 – Note Card & Update Note Screen)* |
+| **UI Wireframe** | `UI-09` (Course Details), `UI-11a` (Add/Edit Note) |
 
 **Goal:** Edit the title or body text of an existing course-linked study note in Hive while ensuring a valid note title is preserved.
 
@@ -505,7 +506,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local Hive Persistence Engine |
 | **Traces To** | `BR-02`, `FR-16`, `NFR-01` |
-| **UI Wireframe** | *TBD (Legacy Reference: Page 20 – Note Card Options Menu)* |
+| **UI Wireframe** | `UI-09` (Course Details), `UI-11b` (Read-Only Note Details) 
 
 **Goal:** Inspect a study note in a read-only detail view without risk of accidental edits, or permanently remove an individual note from Hive.
 
@@ -540,7 +541,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Native OS Notification Service, Native OS Date Picker, Local SQLite Engine |
 | **Traces To** | `BR-04`, `FR-18`, `NFR-01` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figure 10 – Add Notifications Screen)* |
+| **UI Wireframe** | `UI-12d` (Schedule Notifications) |
 
 **Goal:** Schedule local device push notifications for a course's or assessment's start date and/or end date without requiring internet connectivity.
 
@@ -575,7 +576,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local Hive Persistence Engine, Native OS Email / Share Client |
 | **Traces To** | `BR-05`, `FR-17`, `NFR-01` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figure 19 – Share a Note Sheet)* |
+| **UI Wireframe** | `UI-11b` (Read-Only Note Details) |
 
 **Goal:** Export a study note's title and body directly into the device's native email client (or OS share sheet) with a single tap so the student can share lecture notes with classmates.
 
@@ -611,7 +612,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local SQLite Persistence Engine |
 | **Traces To** | `BR-06`, `FR-19`, `NFR-01`, `NFR-02` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figure 20 – Search Assessments Screen)* |
+| **UI Wireframe** | `UI-12a` (Search & Filter Assessments) |
 
 **Goal:** Filter and search stored assessments offline by keyword text, parent course, or upcoming weekly (7-day) and monthly (30-day) deadline windows so the student can rapidly review upcoming coursework.
 
@@ -647,7 +648,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local Hive Persistence Engine, Local SQLite Persistence Engine |
 | **Traces To** | `BR-06`, `FR-20`, `NFR-01`, `NFR-02` |
-| **UI Wireframe** | *TBD (Legacy Reference: Page 23 – Search Notes Screen)* |
+| **UI Wireframe** | `UI-12b` (Search & Filter Study Notes) |
 
 **Goal:** Quickly locate stored study notes offline by keyword text or parent course so the student can review lecture topics between classes without portal latency.
 
@@ -681,7 +682,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local SQLite Persistence Engine |
 | **Traces To** | `BR-02`, `FR-10`, `FR-12`, `NFR-01`, `NFR-02` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figures 2–3 & Pages 6, 12, 19 – Main Navigation Drawer)* |
+| **UI Wireframe** | `UI-03` (Navigation Drawer), `UI-07` (All Courses), `UI-10a` (All Assessments) |
 
 **Goal:** Browse a consolidated, cross-term list of all stored courses or all stored assessments directly from the main navigation menu without drilling down through individual term screens.
 
@@ -714,7 +715,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | None (100% Local Offline UI) |
 | **Traces To** | `BR-02`, `NFR-01` |
-| **UI Wireframe** | *TBD (Legacy Reference: Figures 2, 4–9, 11–13, 15, 17–18, 20 – App Bar Help Icon)* |
+| **UI Wireframe** | `UI-02`–`UI-12d` (Contextual App Bar Help Sheet) |
 
 **Goal:** View instant, screen-specific usage instructions and workflow rules offline by tapping the contextual help (`?`) icon on any application screen.
 
@@ -744,8 +745,8 @@
 | :--- | :--- |
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local SQLite Engine, Local Hive Engine, Native OS File Picker |
-| **Traces To** | `BR-07`, `FR-21`, `NFR-01`, `NFR-03` |
-| **UI Wireframe** | *TBD (New Flutter Feature – Backup & Data Management Screen)* |
+| **Traces To** | `BR-07`, `FR-22`, `NFR-01`, `NFR-03` |
+| **UI Wireframe** | `UI-12c` (Backup & Data Management) |
 
 **Goal:** Import a previously exported local PaCIS backup archive to restore academic terms, courses, assessments, and study notes across SQLite and Hive when switching devices or recovering data offline.
 
@@ -782,7 +783,7 @@
 | **Primary Actor** | Student (Leo) |
 | **Secondary Actor** | Local SQLite Engine, Local Hive Engine, Native OS File System / Share Sheet |
 | **Traces To** | `BR-07`, `FR-21`, `NFR-01`, `NFR-03` |
-| **UI Wireframe** | *TBD (New Flutter Feature – Backup & Data Management Screen)* |
+| **UI Wireframe** | `UI-12c` (Backup & Data Management) |
 
 **Goal:** Package and export all local SQLite academic records and Hive study notes into a portable local backup file without internet connectivity so the student can safeguard data or migrate to a new device.
 
