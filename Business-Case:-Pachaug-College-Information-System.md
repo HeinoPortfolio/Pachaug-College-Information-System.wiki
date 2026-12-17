@@ -10,7 +10,10 @@
 **Upstream Input:** None (Initial Project Justification)  
 **Downstream Documents:** [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)| [Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario) | [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) 
 
-**Document Purpose:** This Business Case establishes the strategic justification, problem analysis, cost-benefit evaluation, and scope boundaries for the Pachaug College Information System (`PCS-1.0` / `PaCIS`), authorizing the transition into formal operational analysis and charter definition.
+---
+
+
+> **Document Purpose:** This Business Case establishes the strategic justification, problem analysis, cost-benefit evaluation, and scope boundaries for the Pachaug College Information System (`PCS-1.0` / `PaCIS`), authorizing the transition into formal operational analysis and charter definition.
 
 ---
 
