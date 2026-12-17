@@ -7,7 +7,7 @@
 **Document ID:** PACIS-CHARTER-001  
 **Version:** 1.0 Baseline Approved  
 **Effective Date:** November 26, 2026  
-**Status:** Phase 02 – Baseline Approved
+**Status:** Phase 02 – Baseline Approved <br>
 **Repository:** [Pachaug-College-Information-System](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki) <br>
 **Project Sponsor, Architect & Lead Developer:** Matthew Heino  
 
