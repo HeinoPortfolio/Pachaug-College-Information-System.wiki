@@ -16,13 +16,16 @@
 ## 1. Executive Summary & Problem Statement
 
 ### 1.1 Background & Problem Statement
-College students routinely manage academic schedules, syllabus weightings, assessment deadlines, and lecture notes across fragmented, slow, and connectivity-dependent institutional Learning Management Systems (LMS). When campus Wi-Fi drops, authentication tokens expire, or portals undergo maintenance, students lose immediate access to critical schedule and deadline information.
+
+> College students routinely manage academic schedules, syllabus weightings, assessment deadlines, and lecture notes across fragmented, slow, and connectivity-dependent institutional Learning Management Systems (LMS). When campus Wi-Fi drops, authentication tokens expire, or portals undergo maintenance, students lose immediate access to critical schedule and deadline information.
 
 ### 1.2 Project Purpose
-The Pachaug College Information System (PaCIS) addresses this gap by providing a 100% offline-first, self-contained mobile application built with Flutter and Dart. PaCIS enables students to structure academic terms, model course syllabi, track weekly assessment deadlines, receive local OS notifications, and capture/share study notes with zero reliance on external servers, cloud accounts, or network connectivity.
+
+> The Pachaug College Information System (PaCIS) addresses this gap by providing a 100% offline-first, self-contained mobile application built with Flutter and Dart. PaCIS enables students to structure academic terms, model course syllabi, track weekly assessment deadlines, receive local OS notifications, and capture/share study notes with zero reliance on external servers, cloud accounts, or network connectivity.
 
 ### 1.3 Portfolio & Engineering Rationale
-Although PaCIS is built as a non-commercial portfolio system rather than an institutional deployment, it is governed under full Software Development Life Cycle (SDLC) rigor. Its primary engineering purpose is to demonstrate end-to-end competency across:
+
+> Although PaCIS is built as a non-commercial portfolio system rather than an institutional deployment, it is governed under full Software Development Life Cycle (SDLC) rigor. Its primary engineering purpose is to demonstrate end-to-end competency across:
 
 🟢 **Business & Requirements Analysis:** Translating operational scenarios into traceable business and software requirements. <br>
 🟢 **Hybrid Local Data Engineering:** Designing a dual-engine persistence architecture combining relational modeling (SQLite) with high-speed document/key-value storage (Hive). <br>
@@ -33,6 +36,8 @@ Although PaCIS is built as a non-commercial portfolio system rather than an inst
 
 ## 2. Project Objectives & Measurable Success Criteria
 
+<details>
+
 | Objective ID | Category | Objective Statement | Measurable Success Criteria (Definition of Done) |
 | :--- | :--- | :--- | :--- |
 | **OBJ-01** | Offline Autonomy | Eliminate all runtime dependencies on external APIs, authentication servers, or internet connectivity. | 100% of core user workflows execute with zero errors in Airplane Mode / offline test environments; cold-start load time ≤ 1.5s. |
@@ -41,11 +46,15 @@ Although PaCIS is built as a non-commercial portfolio system rather than an inst
 | **OBJ-04** | SDLC Documentation Rigor | Complete and baseline all pre-code engineering artifacts prior to writing application code. | Business Case, Project Charter, Operational Scenario, BRD, SRS, SDD, and Test Plan & Traceability Matrix published in the GitHub Wiki with 100% bidirectional requirement ID traceability.|
 | **OBJ-05** | Code Quality & Testability | Enforce modular architecture and automated verification. | Business logic, state management, and repository layers decoupled from UI widgets; ≥ 80% automated unit and widget test coverage via `flutter_test` with zero critical lint warnings. |
 
+</details>
+
 ---
 
 ## 3. Scope Definition & Boundaries
 
 ### 3.1 In-Scope Deliverables (MVP v1.0)
+
+<details>
 
 | Deliverable | Scope Details |
 | :--- | :--- |
@@ -57,11 +66,12 @@ Although PaCIS is built as a non-commercial portfolio system rather than an inst
 | **Native Platform Integrations** | Local OS push notifications for upcoming assessment deadlines and native calendar date/time pickers. |
 | **Automated Verification Suite** | Unit tests for repositories, models, and state logic; widget tests for primary user screens and forms. |
 
-
+</details>
 
 
 ### 3.2 Out-of-Scope Exclusions (Deferred / Non-Goals)
-To prevent scope creep and preserve the 100% offline-first architectural guarantee, the following items are explicitly excluded from MVP v1.0:
+
+> To prevent scope creep and preserve the 100% offline-first architectural guarantee, the following items are explicitly excluded from MVP v1.0:
 
 > 🟢 Cloud synchronization, automated cloud backup, or remote database hosting (e.g., Firebase, AWS, REST APIs). <br>
 > 🟢 External LMS integrations (Canvas, Blackboard, Moodle) or institutional SIS scraping. <br>
@@ -73,7 +83,9 @@ To prevent scope creep and preserve the 100% offline-first architectural guarant
 
 ## 4. Stakeholder & Role Matrix
 
-Because PaCIS is an individual engineering project modeled on enterprise governance, functional roles are explicitly defined to separate requirements, architecture, implementation, and quality assurance responsibilities:
+> Because PaCIS is an individual engineering project modeled on enterprise governance, functional roles are explicitly defined to separate requirements, architecture, implementation, and quality assurance responsibilities:
+
+<details>
 
 | Role | Assigned To | Key Responsibilities & Authority |
 | :--- | :--- | :--- |
@@ -83,6 +95,8 @@ Because PaCIS is an individual engineering project modeled on enterprise governa
 | **Lead Software Engineer** | Matthew Heino | Implements Dart/Flutter codebase, repository abstractions, native OS plugins, and automated `flutter_test` suites. |
 | **Quality Assurance Lead** | Matthew Heino | Maintains the Requirements Traceability Matrix (RTM), executes test cases, and verifies code coverage and defect resolution. |
 | **Target End-User Persona** | Undergraduate / Graduate Student | Primary user persona seeking fast, reliable, offline access to syllabi, weekly deadlines, and lecture notes on a mobile device. |
+
+</details>
 
 ---
 
@@ -105,6 +119,8 @@ Because PaCIS is an individual engineering project modeled on enterprise governa
 
 ## 6. High-Level Work Breakdown Structure (WBS) & Milestones
 
+<details>
+
 | Phase | WBS Code | Key Deliverables | Exit Criteria |
 | :--- | :--- | :--- | :--- |
 | **Phase 1: Initiation & Business Analysis** | 1.0 | GitHub Repo Skeleton, README, Business Case (`PACIS-BCASE-001`), Project Charter (`PACIS-CHARTER-001`), Operational Scenario (`PACIS-OPS-001`), BRD (`PACIS-BRD-001`)| Charter and scope baselined; operational workflows and business requirements (BR-01–BR-07) approved prior to system specification.
@@ -114,7 +130,7 @@ Because PaCIS is an individual engineering project modeled on enterprise governa
 | **Phase 5: Verification & Release** | 5.0 | Automated unit and widget test suites (`flutter_test`), offline/Airplane Mode test verification, and v1.0 release tag | ≥ 80% automated test coverage achieved, 100% of traceability checks verified, and v1.0 release signed off. |
 
 
-
+</details>
 
 
 ---
