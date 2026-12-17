@@ -9,6 +9,8 @@
 **Author / Systems Analyst:** Matthew Heino <br>
 **Related Documents:** [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)  
 
+----
+
 > **Document Purpose:** This document captures current student workflows, the end-to-end user environment, connectivity pain points, and desired offline features across a typical academic day to serve as the baseline input for the PaCIS Business Requirements Document (`PACIS-BRD-001`) and downstream design artifacts.
 
 ---
