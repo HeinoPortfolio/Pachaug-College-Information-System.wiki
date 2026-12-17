@@ -176,27 +176,6 @@ Before selecting the final architecture, three implementation approaches were we
 
 Based on technical readiness, zero recurring costs, strong fit with student workflows, and clear risk controls, **PaCIS v1.0** is approved to proceed into full requirements definition and design.
 
----
-
-[← Back to Wiki Home](Home)
-
-[← Back to Code Repository](https://github.com)
-
-
-
-
-
-### 5.2 Legal, Regulatory & Data Privacy Feasibility
-
-Operating as a 100% offline, user-owned local vault eliminates the primary legal and compliance barriers faced by institutional education software:
-
-* **Zero Institutional FERPA / Third-Party Processor Exposure:** Because PaCIS never connects to university servers, scrapes institutional LMS APIs, or transmits student records to external cloud databases (`NFR-01`), the student remains the sole custodian of their personal academic data on their own device.
-* **Defense-in-Depth Local Security (`PACIS-DB-001 §6`):**
-  * **Credential Protection (`FR-01`):** Local passwords are salted and hashed (PBKDF2 / SHA-256) prior to SQLite storage—never saved in plaintext.
-  * **OS Sandbox & SQL Injection Prevention:** Both `pacis_academic.db` and `study_notes.hive` reside inside the OS-protected private application directory (`getApplicationDocumentsDirectory()`), and all SQLite queries use bound parameter placeholders (`whereArgs`).
-  * **Tamper-Evident Backups (`UC20–UC21`):** Exported JSON archives include a `schemaVersion` header and SHA-256 checksum to prevent corrupted or altered files from overwriting live records (`RSK-02`).
-* **Permissive Open-Source Licensing:** Flutter, Dart, `sqflite`, `hive_flutter`, `flutter_local_notifications`, and supporting plugins are distributed under permissive BSD/MIT/Apache-2.0 licenses, allowing unrestricted portfolio and personal distribution with zero royalty obligations.
-
 
 -------
 
