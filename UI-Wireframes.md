@@ -2,10 +2,10 @@
 
 # UI Wireframes & Prototypes: PaCIS
 
-**Document ID:** PACIS-UI-001
-**Version:** 1.0
-**Effective Date:** December 12, 2026
-**Status:** Phase 06 – Architecture & Design
+**Document ID:** PACIS-UI-001 <br>
+**Version:** 1.0 <br>
+**Effective Date:** December 12, 2026 <br>
+**Status:** Phase 06 – Architecture & Design <br>
 **Author / UX & Systems Designer:** Matthew Heino <br>
 **Upstream Inputs:** [User Persona](Leo-Persona) | [Business Requirements Document(`PACIS-BRD-001`)](Business-Requirements) | [Use Case Catalog (`PACIS-UC-001`)](Use-Case-Catalog) | [System Architecture & Data Design Document(`PACIS-SDD-001`)](System-Architecture-and-Data-Design) <br>
 **Downstream Documents:** [Test Plan and Traceability Matrix (`PACIS-QA-001 `)](Test-Plan-and-Traceability-Matrix) <br>
