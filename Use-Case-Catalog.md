@@ -23,6 +23,8 @@
 
 ## 1. Use Case Summary
 
+<details>
+
 | UC ID | Use Case Name | Primary Actor | Storage Engine | Traces To |
 | :---: | :--- | :--- | :---: | :--- |
 | **UC1** | Local Profile Setup & Login | Student (Leo) | SQLite | BR-01, FR-01, FR-02, FR-03 |
@@ -47,7 +49,7 @@
 | **UC20** | Restore Local Database from Backup | Student (Leo) | SQLite & Hive | BR-07, FR-22, NFR-01, NFR-03 |
 | **UC21** | Export Local Database Backup | Student (Leo) | SQLite & Hive | BR-07, FR-21, NFR-01, NFR-03 |
 
-
+</details>
 ## 2. Detailed Use Case Specifications
 ### 2.1 Local Profile & Authentication
 
