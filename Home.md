@@ -25,6 +25,8 @@ This repository follows a structured, sequential documentation pipeline before w
 | **09** | **[Software Requirements Specification (SRS)](Software-Requirements-Specification)** | Technical functional (`FR`) and non-functional (`NFR`) specs | 🟢 Complete|
 | **10** | **[System Architecture & Data Design (SDD)](System-Architecture-and-Data-Design)** | Layered Flutter architecture, SQLite ERD, and Hive schemas | 🟢 Complete |
 | **11** | **[Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** | Unit/widget/integration strategy mapped to requirements | 🟢 Complete |
+| 12 | **[Test Playbooks & End-User Manual](Test-Playbooks-and-End-User-Manual)** | `PACIS-PLAY-001` / `PACIS-MAN-001` Step-by-step manual QA playbooks (`PB-01`–`PB-08`) and end-user guide translated from `UC1`–`UC21` and `UI-01`–`UI-12d`. |🟢 Complete |
+
 
 ----
 
