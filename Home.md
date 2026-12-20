@@ -35,12 +35,12 @@ Welcome to the official project documentation for **PaCIS**—a self-contained, 
 
 | #| Document | Primary Focus | Status |
 | :--- | :--- | :--- | :--- |
-| **07** | **[User Persona (Leo)](Leo-Persona)** | Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
+| **07** | **[User Persona (Leo)](Leo-Persona)** |  Target undergraduate student profile, offline goals, device constraints, and campus pain points. Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
 | **08** | **[Operational Scenario](Operational-Scenario)** | Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
 | **09** | **[Business Requirements Document (BRD)](Business-Requirements)** | Business objectives, capabilities (`BR-01`–`BR-07`), and ROI | 🟢 Complete |
 | **10** | **[Software Requirements Specification (SRS)](Software-Requirements-Specification)** | Technical functional (`FR`) and non-functional (`NFR`) specs | 🟢 Complete|
-| **11** | **[Use Case Catalog (UC1–UC21)](Use-Case-Catalog)** | Unit/widget/integration strategy mapped to requirements | 🟢 Complete |<br>
-| **12** | **[UI Wireframes & Prototypes](UI-Wireframes)** | `PACIS-PLAY-001` / `PACIS-MAN-001` Step-by-step manual QA playbooks (`PB-01`–`PB-08`) and end-user guide translated from `UC1`–`UC21` and `UI-01`–`UI-12d`. |🟢 Complete |
+| **11** | **[Use Case Catalog (UC1–UC21)](Use-Case-Catalog)** | End-to-end user workflows (`UC1`–`UC21`), preconditions, exception flows, and validation rules (`PACIS-UC-001`) | 🟢 Complete |<br>
+| **12** | **[UI Wireframes & Prototypes](UI-Wireframes)** | Low- and high-fidelity screen layouts (`UI-01`–`UI-12d`) and user navigation flows (`PACIS-UI-001`). |🟢 Complete |
 
 
 </details>
@@ -57,7 +57,7 @@ Welcome to the official project documentation for **PaCIS**—a self-contained, 
 | **13** | **[Domain Model](Domain-Model)** | Core domain entities, business invariants, and conceptual class diagram. |🟢 Complete |
 | **14** | **[Relational Schema & Security](Relational-Schema)** | Normalized SQLite DDL, Hive persistence boundary, and local security controls.| 🟢 Complete |
 | **15** | **[System Architecture & Data Design (SDD)](System-Architecture-and-Data-Design)** | Layered Flutter architecture, SQLite ERD, and Hive schemas | 🟢 Complete |
-|**16**| **[Architecture Diagram](Architecture-Diagram)** | Low- and high-fidelity screen layouts and user navigation flows. | | 🟢 Complete |
+|**16**| **[Architecture Diagram](Architecture-Diagram)** | Six-layer Flutter system diagram and cross-store sequence flows (`PACIS-ARCH-001`)  | 🟢 Complete |
 
 </details>
 
@@ -70,7 +70,7 @@ Welcome to the official project documentation for **PaCIS**—a self-contained, 
 | # | Document | Primary Focus | Status |
 | :--- | :--- | :--- | :--- |
 | **17** | **[Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** | Verifying that PaCIS v1.0 meets all functional, architectural, and offline-first requirements across both SQLite and Hive storage layer |  🟢 Complete |
-| **18** | **[Test Playbooks & End-User Manual](Test-Playbooks-and-End-User-Manual)** |  |  🟢 Complete |
+| **18** | **[Test Playbooks & End-User Manual](Test-Playbooks-and-End-User-Manual)** | Step-by-step manual QA playbooks (`PB-01`–`PB-08`) and offline student guide translated from `UC1`–`UC21` and `UI-01`–`UI-12d` (`PACIS-PLAY-001` / `PACIS-MAN-001`) |  🟢 Complete |
 
 </details>
 
