@@ -7,8 +7,8 @@
 **Effective Date:** November 26, 2026  
 **Status:** Phase 01 –  Baselined Approved  
 **Author / Business Analyst:** Matthew Heino  
-**Upstream Input:** None (Initial Project Justification)  
-**Downstream Documents:** [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)| [Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario) | [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) 
+**Upstream Input:**  [Feasibility Study (`PACIS-FEAS-001`)](Feasibility-Study)  
+**Downstream Documents:** [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)| [Statement of Work (`PACIS-SOW-001`)](Statement-of-Work) | [Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario) | [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) 
 
 ---
 
