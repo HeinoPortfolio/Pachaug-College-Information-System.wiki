@@ -49,7 +49,7 @@
 <summary><strong>4. QA, Release & Closure</strong></summary>
 
 > **[17. Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** <br>
-> **[18. Test Playbooks & End-User Manual](Test-Playbooks-and-End-User-Manual)** <br>
+> **[18. Test Playbooks & End-User Manual](Test-Playbooks)** <br>
 
 </details>
 
