@@ -1,7 +1,5 @@
 <img src="https://github.com/HeinoPortfolio/Pachaug-College-Information-System/blob/main/Resources/Images/Banner.png" alt="Pachaug College Information System Banner" width="100%">
 
-# Pachaug College Information System (PaCIS)
-
 # Feasibility Study: Pachaug College Information System (PaCIS)
 
 **Document ID:** PACIS-FEAS-001 <br>
@@ -140,7 +138,7 @@
 
 | Phase | Deliverable / Milestone | Target Window | Key Exit Artifact |
 | :--- | :--- | :--- | :--- |
-| **Phase 01–03** | Feasibility, Business Case, Charter & Operational Scenario | Nov 22 – Nov 25, 2026 | `PACIS-FEAS-001`, `PACIS-BCASE-001`, `PACIS-CHARTER-001`, `PACIS-OPS-001` |
+| **Phase 01–03** | Feasibility, Business Case, Charter, SOW & Operational Scenario | Nov 22 – Dec 19, 2026 | `PACIS-FEAS-001`, `PACIS-BCASE-001`, `PACIS-CHARTER-001`, `PACIS-SOW-001`, `PACIS-OPS-001` |
 | **Phase 04–05** | Business & Software Requirements + Use Case Catalog | Nov 26 – Nov 28, 2026 | `PACIS-BRD-001`, `PACIS-SRS-001`, `PACIS-UC-001` (`UC1–UC21`) |
 | **Phase 06** | Domain Model, Relational Schema, Architecture & Wireframes | Dec 09 – Dec 12, 2026 | `PACIS-DOM-001`, `PACIS-DB-001`, `PACIS-SDD-001`, `PACIS-ARCH-001`, `PACIS-UI-001` |
 | **Phase 07** | QA Test Plan & Bidirectional Traceability Matrix | Dec 13 – Dec 17, 2026 | `PACIS-QA-001` (`TC-01–TC-27`, $\ge 80\%$ coverage gate) |
