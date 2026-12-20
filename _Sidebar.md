@@ -8,11 +8,12 @@
 > **[1. Feasibility Study](Feasibility-Study)** <br>
 > **[2. Business Case](Business-Case%3A-Pachaug-College-Information-System)** <br>
 > **[3. Project Charter](Project-Charter)** <br>
-> **[4. Operational Scenario](Operational-Scenario)** <br>
-> **[5. Business Requirements (BRD)](Business-Requirements)** <br>
-> **[6. Software Requirements (SRS)](Software-Requirements-Specification)** <br> 
-> **[7. System Architecture & Data Design (SDD)](System-Architecture-and-Data-Design)** <br>
-> **[8. Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** <br>
+> **[4. Statement of Work](Statement-of-Work)**<br>
+> **[5. Operational Scenario](Operational-Scenario)** <br>
+> **[6. Business Requirements (BRD)](Business-Requirements)** <br>
+> **[7. Software Requirements (SRS)](Software-Requirements-Specification)** <br> 
+> **[8. System Architecture & Data Design (SDD)](System-Architecture-and-Data-Design)** <br>
+> **[9. Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** <br>
 
 </details>
 
