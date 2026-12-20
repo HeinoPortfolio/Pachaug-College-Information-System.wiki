@@ -30,6 +30,35 @@
 </details>
 
 
+-----
+
+
+## 2. Detailed Stakeholder Profiles & Institutional Touchpoints
+
+### 2.1 Primary End User: Leo Vance (`STK-02`)
+* **Persona Baseline:** Full-time CS & IS Junior managing 15–16 credits alongside a campus IT helpdesk shift ([User Persona: Leo](Leo-Persona)).
+* **Operational Pain Points:** University LMS timeouts in basement labs/transit dead zones, scattered syllabus deadlines, and slow multi-step portal logins ([Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario)).
+* **System Alignment:** Delivers sub-5-second weekly/monthly deadline snapshots (`UC16`), offline CRUD (`UC2`–`UC13`), local alerts (`UC14`), and one-tap email note sharing (`UC15`).
+
+### 2.2 Campus IT Security & Information Assurance (`STK-03`)
+* **Institutional Mandate:** Protects campus network infrastructure, single sign-on (SSO) identity providers, and student academic records under FERPA privacy principles.
+* **Key Risks Mitigated:** Eliminates credential harvesting, unauthorized LMS API scraping, and third-party cloud data leaks (`NFR-01`).
+* **Architectural Controls:** Enforces zero `INTERNET` permissions, OS-isolated sandbox storage (`getApplicationDocumentsDirectory()`), salted cryptographic password hashing (`FR-01`), parameterized SQLite queries, and SHA-256 backup verification ([Relational Schema & Security (`PACIS-DB-001`)](Relational-Schema)).
+
+
+### 2.3 Office of the Registrar (`STK-04`)
+* **Institutional Mandate:** Governs official semester start/end calendars, add/drop deadlines, enrollment statuses, and authoritative academic transcripts.
+* **System Alignment (v1.0):** PaCIS mirrors institutional term boundaries (`AcademicTerm`) and course states (`inProgress`, `completed`, `dropped`, `planToTake`) via local chronology enforcement (`BR-03`), while keeping official grading and SIS feeds out of v1.0 scope ([Project Charter (`PACIS-CHARTER-001`)](Project-Charter)).
+
+### 2.4 Academic Advisors & Course Faculty (`STK-05`)
+* **Institutional Mandate:** Guide student degree progression, syllabus pacing, and course milestone completion.
+* **System Alignment (v1.0 & Roadmap Seam):** Faculty names, phone numbers, and email addresses are stored directly on `Course` records (`UC5`) for instant offline office-hours lookup. Multi-role read-only advisor access (`faculty` / `admin` roles) is prepared via the `AuthorizedAcademicRepository` RBAC seam ([System Architecture & Data Design (`PACIS-SDD-001`)](System-Architecture-and-Data-Design)).
+
+### 2.5 Classmates & Study Peers (`STK-06`)
+* **Collaboration Need:** Frictionless exchange of lecture notes and exam review checklists without onboarding onto proprietary note-sharing platforms.
+* **System Alignment (v1.0):** Supported via `ShareService` (`UC15`), exporting `StudyNote` titles and bodies directly into the student's native device email client (`BR-05`).
+
+
 
 
 
