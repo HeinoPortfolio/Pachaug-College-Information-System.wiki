@@ -380,7 +380,7 @@
 
 #### Alternative & Exception Flows
 * **5a. Missing Required Fields (`FR-12`):** The Student clears a required field before saving. The system blocks the update, displays a validation error message, and stays on the Update Assessment Screen.
-* - **5b. Date Boundary Error (`FR-13`):** The new end date comes before the start date, or either date falls outside the parent course dates. The app blocks the update, shows a validation alert, and keeps the edit screen open.
+* **5b. Date Boundary Error (`FR-13`):** The new end date comes before the start date, or either date falls outside the parent course dates. The app blocks the update, shows a validation alert, and keeps the edit screen open.
 * **4a. Set Assessment Notification (`UC14`):** From the Update Assessment Screen or Assessment card options menu, the Student taps the **Notification** icon to launch **UC14 (Schedule Course or Assessment Notification)**.
 * **3a. Cancel Edit:** The Student taps the **Back** arrow before saving. The system discards unsaved changes and returns to the previous screen.
 
