@@ -73,3 +73,90 @@ All project deliverables and phase gates map directly to the Work Breakdown Stru
 </details>
 
 
+-------------------
+
+
+## 4. Technical Standards, Architecture & Quality Gates
+
+### 4.1 Architectural & Engineering Standards
+* **Four-Tier Layer Isolation (`NFR-04`):** Presentation widgets communicate exclusively with state controllers and contain zero direct SQLite or Hive calls, verified via static `dart analyze` checks ([System Architecture & Data Design](System-Architecture-and-Data-Design)).
+* **Dual-Engine Local Persistence (`NFR-03`):** Structured academic hierarchies reside in SQLite with `PRAGMA foreign_keys = ON`, while unstructured lecture notes reside in Hive and stay synchronized via `CrossStoreCoordinator` ([Relational Schema](Relational-Schema)).
+* **Local Security Controls:** Passwords use salted cryptographic hashes, SQLite queries use bound parameters, and backup archives enforce schema and SHA-256 checksum validation before replacing live records.
+
+### 4.2 Release Quality Gates
+* **Offline Verification (`NFR-01`):** 100% pass rate across all 21 user workflows (`UC1`–`UC21`) in Airplane Mode with zero network permissions declared.
+* **Latency Benchmarks (`NFR-02`):** Cold startup completes in $\le 1.5\text{s}$ and indexed deadline or keyword queries execute in $\le 100\text{ms}$ on 500+ records.
+* **Test Coverage & Defect Threshold (`NFR-05`):** Automated tests achieve $\ge 80\%$ line coverage with zero open Critical or High defects ([Test Plan](Test-Plan-and-Traceability-Matrix)).
+
+
+----
+
+## 5. Project Schedule, Resources & Cost Baseline
+
+### 5.1 Phased Delivery Schedule
+
+<details>
+
+| Phase | WBS Ref | Target Completion | Primary Focus |
+| :--- | :--- | :--- | :--- |
+| **Phase 1: Initiation & Governance** | `1.0` | Completed (Nov–Dec 2026) | Feasibility, Business Case, Project Charter, and SOW baseline. |
+| **Phase 2: Requirements & Design** | `2.0`, `3.0` | Completed (Dec 2026) | Persona, Operational Scenario, BRD, Use Cases, SRS, SDD, DB Schema, and UI Wireframes. |
+| **Phase 3: Core Build & Integration** | `4.0` | Scheduled (v1.0 Build) | Layered Flutter implementation, SQLite/Hive repositories, and native OS bridges. |
+| **Phase 4: QA Verification & Release** | `5.0` | Scheduled (v1.0 Sign-Off) | Automated test execution (`TC-01`–`TC-27`), Airplane Mode audit, and v1.0 release. |
+
+</details>
+
+
+### 5.2 Resource & Cost Baseline ($0.00)
+* **Project Ownership & Execution:** Solo full-lifecycle delivery led by **Matthew Heino** (Project Manager, Business Analyst, Solutions Architect, Flutter Developer, and QA Lead).
+* **Tooling & Infrastructure Stack:** Open-source Flutter SDK, Dart, `sqflite`, `hive_flutter`, and GitHub Wiki/Repository hosting—maintaining a strict **$0.00** capital and recurring operational expenditure baseline.
+
+
+------
+
+
+## 6. Key Risks, Assumptions & Constraints
+
+### 6.1 Key Project & Technical Risks
+* **`RSK-01` Cross-Store Orphaned Study Notes (Critical):** Deleting a course in SQLite while Hive notes remain is mitigated by `CrossStoreCoordinator` batch purges (`UC7`) and startup orphan reconciliation in `main.dart`.
+* **`RSK-02` Local Backup Corruption or Data Loss (Critical):** Corrupted or incompatible backup imports are prevented by SHA-256 checksum and `schemaVersion` validation prior to rollback-safe SQLite/Hive restoration (`UC20`).
+* **`RSK-03` Disabled Foreign-Key Enforcement (High):** SQLite's default `OFF` foreign-key behavior is overridden by executing `PRAGMA foreign_keys = ON` on every database connection open ([Relational Schema](Relational-Schema)).
+* **`RSK-04` Date Chronology & Boundary Drift (High):** Invalid date ranges are blocked via `ValidationService` checks (`endDate >= startDate` and parent-child containment) backed by SQLite `CHECK` constraints (`BR-03`).
+* **`RSK-05` OS Permission or Missing Client Exceptions (Medium):** Denied notification permissions or missing email apps trigger graceful fallback prompts without unhandled crashes (`UC14`, `UC15`).
+
+### 6.2 Core Assumptions & Constraints
+* **Offline-First Sandbox Constraint:** All features execute locally inside `getApplicationDocumentsDirectory()` with zero network permissions or cloud dependencies (`NFR-01`).
+* **Single-Actor Device Scope:** The system serves one authenticated student profile per device installation without multi-user institutional authentication (`BR-01`).
+* **Native OS Capability Reliance:** Date pickers, local alerts, email sharing, and file pickers depend on standard Android/iOS platform APIs rather than third-party paid services.
+
+
+------
+
+
+## 7. Acceptance & Sign-Off Criteria
+
+### 7.1 Final Deliverable Acceptance
+Formal acceptance of **PaCIS v1.0** occurs upon completion of all WBS `1.0`–`5.0` work packages and verification of the following closure gates:
+* **Documentation Baseline Complete:** All 16 project artifacts across the GitHub Wiki pipeline are baselined with 100% bidirectional traceability across `BR-01`–`BR-07`, `FR-01`–`FR-22`, `NFR-01`–`NFR-05`, `UC1`–`UC21`, `UI-01`–`UI-12d`, and `TC-01`–`TC-27`.
+* **Quality Assurance Sign-Off:** All test cases in the [Test Plan & Traceability Matrix (`PACIS-QA-001`)](Test-Plan-and-Traceability-Matrix) pass in Airplane Mode with zero open Critical or High defects and $\ge 80\%$ automated line coverage.
+* **Budget & Scope Adherence:** Final delivery conforms to the **$0.00** operational cost baseline and MVP v1.0 scope boundaries without unauthorized network or cloud dependencies.
+
+### 7.2 Project Approval & Sign-Off
+
+| Role | Name | Approval Status | Date |
+| :--- | :--- | :--- | :--- |
+| **Project Manager & Lead Engineer** | Matthew Heino | Approved & Baselined | December 19, 2026 |
+
+---
+
+[← Back to Project Charter](Project-Charter)  
+[← Back to Wiki Home](Home)  
+[← Back to Code Repository](https://github.com/HeinoPortfolio/PaCIS-code)
+
+
+
+
+
+
+
+
