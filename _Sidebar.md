@@ -16,6 +16,7 @@
 > **[9. Software Requirements (SRS)](Software-Requirements-Specification)** <br> 
 > **[10. System Architecture & Data Design (SDD)](System-Architecture-and-Data-Design)** <br>
 > **[11. Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** <br>
+> **[12. Test Playbooks & End-User Manual](Test-Playbooks-and-End-User-Manual)** <br>
 
 </details>
 
