@@ -6,7 +6,7 @@
 **[Home](Home)** <br>
 
 ---
-<details open>
+<details>
 <summary><strong>1. Initiation & Governance</strong></summary>
 
 > **[1. Feasibility Study](Feasibility-Study)** <br>
@@ -19,7 +19,7 @@
 </details>
 
 ---
-<details open>
+<details>
 <summary><strong>2. Discovery, Requirements & UX</strong></summary>
 
 > **[7. User Persona (Leo)](Leo-Persona)** <br>
@@ -32,7 +32,9 @@
 </details>
 
 ---
-<details open>
+
+
+<details>
 <summary><strong>3. Architecture & Code Docs</strong></summary>
 
 > **[13. Domain Model](Domain-Model)** <br>
@@ -43,7 +45,7 @@
 </details>
 
 ---
-<details open>
+<details>
 <summary><strong>4. QA, Release & Closure</strong></summary>
 
 > **[17. Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** <br>
