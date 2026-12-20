@@ -10,7 +10,10 @@
 
 **Upstream Inputs:** [Statement of Work (`PACIS-SOW-001`)](Statement-of-Work) [Business Requirements (`PACIS-BRD-001`)](Business-Requirements) | [Software Requirements (`PACIS-SRS-001`)](Software-Requirements-Specification) | [Use Case Catalog (`PACIS-UC-001`)](Use-Case-Catalog) | [System Architecture & Data Design (`PACIS-SDD-001`)](System-Architecture-and-Data-Design) | [Relational Schema (`PACIS-DB-001`)](Relational-Schema) | [UI Wireframes (`PACIS-UI-001`)](UI-Wireframes)
 
-**Document Purpose:** This document defines the verification approach, testing scope, entry/exit criteria, and bidirectional traceability matrix validating that PaCIS v1.0 fulfills all functional, architectural, and offline-first requirements across SQLite and Hive persistence layers.
+**Downstream Documents:** [Test Playbooks & End-User Manual(`PACIS-PLAY-001` & `PACIS-MAN-001` )](Test-Playbooks)
+
+
+> **Document Purpose:** This document defines the verification approach, testing scope, entry/exit criteria, and bidirectional traceability matrix validating that PaCIS v1.0 fulfills all functional, architectural, and offline-first requirements across SQLite and Hive persistence layers.
 
 ## 1. Testing Scope & Objectives
 
