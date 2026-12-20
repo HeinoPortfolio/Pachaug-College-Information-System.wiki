@@ -58,7 +58,7 @@
 
 | Deliverable | Scope Details |
 | :--- | :--- |
-| **Documentation & Governance Suite (GitHub Wiki)** | Business Case (`PACIS-BCASE-001`), Project Charter (`PACIS-CHARTER-001`), Operational Scenario (`PACIS-OPS-001`), Business Requirements Document (`PACIS-BRD-001`), Software Requirements Specification (`PACIS-SRS-001`), System Architecture & Data Design (`PACIS-SDD-001`), and Test Plan & Requirements Traceability Matrix (`PACIS-QA-001`).|
+| **Documentation & Governance Suite (GitHub Wiki)** |Feasibility Study (`PACIS-FEAS-001`), Business Case (`PACIS-BCASE-001`), Project Charter (`PACIS-CHARTER-001`), Statement of Work (`PACIS-SOW-001`),Operational Scenario (`PACIS-OPS-001`), Business Requirements Document (`PACIS-BRD-001`), Software Requirements Specification (`PACIS-SRS-001`), System Architecture & Data Design (`PACIS-SDD-001`), and Test Plan & Requirements Traceability Matrix (`PACIS-QA-001`).|
 | **Local Profile & Access Control** | Device-local student profile initialization (username, display name, major/program, active term selection) with offline salted password authentication and zero remote dependencies. |
 | **Academic Hierarchy & Syllabus Management (SQLite)** | Full CRUD operations for Terms, Courses (course code, title, instructor, credit hours, meeting days/times, room), and Assessments/Deliverables (exams, quizzes, assignments, projects, due dates, weight percentages, completion status). |
 | **Timeline & Weekly Deadline Filtering** | Chronological dashboard filtering upcoming assessments by current week, next 7 days, course, and completion status. |
