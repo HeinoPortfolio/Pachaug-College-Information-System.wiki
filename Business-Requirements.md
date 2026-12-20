@@ -7,7 +7,7 @@
 **Effective Date:** November 26, 2026  
 **Status:** Phase 04 – Completed & Baselined <br>
 **Author / Business Analyst:** Matthew Heino  <br>
-**Upstream Input:** [Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)
+**Upstream Input:** [Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter) | [Statement of Work (`PACIS-SOW-001`)](Statement-of-Work) <br>
 **Downstream Documents:**  [Software Requirements Specification (`PACIS-SRS-001`)](Software-Requirements-Specification)  
 
 > **Document Purpose:** This Business Requirements Document translates the workflows and pain points identified in the Operational Scenario (`PACIS-OPS-001`) into formal, testable business objectives and high-level functional capabilities that govern the Project Charter (`PACIS-CHARTER-001`) and downstream Software Requirements Specification (`PACIS-SRS-001`).
