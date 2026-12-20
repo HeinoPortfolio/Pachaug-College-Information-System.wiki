@@ -58,9 +58,31 @@
 * **Collaboration Need:** Frictionless exchange of lecture notes and exam review checklists without onboarding onto proprietary note-sharing platforms.
 * **System Alignment (v1.0):** Supported via `ShareService` (`UC15`), exporting `StudyNote` titles and bodies directly into the student's native device email client (`BR-05`).
 
+-----
 
+## 3. Power/Interest Classification & Communication Plan
 
+### 3.1 Power / Interest Engagement Strategy
 
+| Quadrant | Stakeholders | Engagement Strategy |
+| :--- | :--- | :--- |
+| **Manage Closely (High Power, High Interest)** | **Matthew Heino (`STK-01`)**, **Leo Vance (`STK-02`)** | Continuous alignment across all 17 SDLC artifacts, usability validation against daily student workflows (`PACIS-OPS-001`), and automated QA sign-off (`PACIS-QA-001`). |
+| **Keep Satisfied (High/Med Power, Low Direct Usage)** | **Campus IT Security (`STK-03`)** | Maintain strict offline-first sandbox isolation (`NFR-01`), zero network permissions, and salted local password hashing (`PACIS-DB-001` §6). |
+| **Monitor & Prepare Seams (Low Power, Indirect Interest)** | **Office of the Registrar (`STK-04`)**, **Academic Advisors (`STK-05`)**, **Study Peers (`STK-06`)** | Preserve official calendar/status conventions (`BR-03`), native email export compatibility (`UC15`), and clean RBAC extension interfaces (`PACIS-SDD-001` §6.1). |
 
+### 3.2 Communication & Governance Cadence
 
+| Stakeholder | Artifact / Channel | Frequency / Trigger | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Project Owner (`STK-01`)** | GitHub Repository & Wiki Pipeline | Per WBS Phase (`1.0`–`5.0`) | Baseline specifications, architecture decisions, and automated test results. |
+| **Primary Student Actor (`STK-02`)** | In-App Contextual Help (`?`), Validation Banners & Local Alerts | Real-Time (Offline On-Device) | Guide data entry, enforce date boundaries, and trigger deadline reminders (`UC14`, `UC19`). |
+| **Campus IT Security (`STK-03`)** | [Relational Schema & Security (`PACIS-DB-001`)](Relational-Schema) | Phase Gate Review | Audit offline sandbox boundaries, cryptographic hashing, and zero-network posture. |
+| **Advisors & Study Peers (`STK-05`, `STK-06`)** | Native Device Email Share (`UC15`) | On-Demand by Student | Transmit exported study notes and checklists externally via native mail clients. |
+
+---
+
+[← Back to Statement of Work](Statement-of-Work)  
+[← Back to User Persona: Leo](Leo-Persona)  
+[← Back to Wiki Home](Home)  
+[← Back to Code Repository](https://github.com/HeinoPortfolio/PaCIS-code)
 
