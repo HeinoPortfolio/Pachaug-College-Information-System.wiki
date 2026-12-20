@@ -8,11 +8,16 @@ Welcome to the official project documentation for **PaCIS**—a self-contained, 
 
 ---
 
-## Pre-Code Documentation Pipeline
+## Documentation Roadmap & Index
 
-This repository follows a structured, sequential documentation pipeline before writing application code. Track the progress and explore each phase below:
+> This repository follows a structured, sequential documentation pipeline before writing application code. Track the progress and explore each phase below:
 
-| Phase | Document | Primary Focus | Status |
+
+### 1. Initiation & Governance
+
+<details>
+
+|# | Document | Primary Focus | Status |
 | :--- | :--- | :--- | :--- |
 | **01** | **[Feasibility Study](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki/Feasibility-Study)** | Technical, operational, economic (`$0.00`), schedule, and privacy viability | 🟢 Complete |
 | **02** | **[Business Case](Business-Case%3A-Pachaug-College-Information-System)** | Problem statement, strategic justification, feasibility, and value proposition | 🟢 Complete  |
@@ -20,29 +25,57 @@ This repository follows a structured, sequential documentation pipeline before w
 | **04** | **[Statement of Work (SOW)](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki/Statement-of-Work)** | Binding scope, WBS `1.0`–`5.0` deliverables, quality gates, and `$0.00` cost baseline | 🟢 Complete |
 | **05** | **[Stakeholder Register](Stakeholder-Register)** | Primary student actor (`Leo`), institutional touchpoints (`IT Security`, `Registrar`, `Advisors`), and engagement plan | 🟢 Complete |
 | **06** | **[Project Management Plan](Project-Management-Plan)** | Hybrid SDLC governance, solo ownership roles (`$0.00` baseline), and 14-day build & QA sprint schedule | 🟢 Complete |
-| **07** | **[Operational Scenario](Operational-Scenario)** | Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
-| **08** | **[Business Requirements Document (BRD)](Business-Requirements)** | Business objectives, capabilities (`BR-01`–`BR-07`), and ROI | 🟢 Complete |
-| **09** | **[Software Requirements Specification (SRS)](Software-Requirements-Specification)** | Technical functional (`FR`) and non-functional (`NFR`) specs | 🟢 Complete|
-| **10** | **[System Architecture & Data Design (SDD)](System-Architecture-and-Data-Design)** | Layered Flutter architecture, SQLite ERD, and Hive schemas | 🟢 Complete |
-| **11** | **[Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** | Unit/widget/integration strategy mapped to requirements | 🟢 Complete |
-| 12 | **[Test Playbooks & End-User Manual](Test-Playbooks-and-End-User-Manual)** | `PACIS-PLAY-001` / `PACIS-MAN-001` Step-by-step manual QA playbooks (`PB-01`–`PB-08`) and end-user guide translated from `UC1`–`UC21` and `UI-01`–`UI-12d`. |🟢 Complete |
 
+</details>
+
+
+### 2. Discovery, Requirements & UX
+
+<details>
+
+| #| Document | Primary Focus | Status |
+| :--- | :--- | :--- | :--- |
+| **07** | **[User Persona (Leo)](Leo-Persona)** | Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
+| **08** | **[Operational Scenario](Operational-Scenario)** | Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
+| **09** | **[Business Requirements Document (BRD)](Business-Requirements)** | Business objectives, capabilities (`BR-01`–`BR-07`), and ROI | 🟢 Complete |
+| **10** | **[Software Requirements Specification (SRS)](Software-Requirements-Specification)** | Technical functional (`FR`) and non-functional (`NFR`) specs | 🟢 Complete|
+| **11** | **[Use Case Catalog (UC1–UC21)](Use-Case-Catalog)** | Unit/widget/integration strategy mapped to requirements | 🟢 Complete |<br>
+| **12** | **[UI Wireframes & Prototypes](UI-Wireframes)** | `PACIS-PLAY-001` / `PACIS-MAN-001` Step-by-step manual QA playbooks (`PB-01`–`PB-08`) and end-user guide translated from `UC1`–`UC21` and `UI-01`–`UI-12d`. |🟢 Complete |
+
+
+</details>
+
+-----
+
+
+### 3. Architecture & Code Docs
+
+<details>
+
+|# | Document | Primary Focus | Status |
+| :--- | :--- | :--- | :--- |
+| **13** | **[Domain Model](Domain-Model)** | Core domain entities, business invariants, and conceptual class diagram. |🟢 Complete |
+| **14** | **[Relational Schema & Security](Relational-Schema)** | Normalized SQLite DDL, Hive persistence boundary, and local security controls.| 🟢 Complete |
+| **15** | **[System Architecture & Data Design (SDD)](System-Architecture-and-Data-Design)** | Layered Flutter architecture, SQLite ERD, and Hive schemas | 🟢 Complete |
+|**16**| **[Architecture Diagram](Architecture-Diagram)** | Low- and high-fidelity screen layouts and user navigation flows. | | 🟢 Complete |
+
+</details>
 
 ----
 
-### Supporting Reference Artifacts
+### 4. QA, Release & Closure
 
-> **[User Persona (Leo)](Leo-Persona)** – Detailed profile of Leo Vance, the primary student actor. <br>
-> **[Use Case Catalog (UC1–UC21)](Use-Case-Catalog)** – Detailed actor-system interactions supporting the SRS. <br>
-> **[Domain Model](Domain-Model)** – Core domain entities, business invariants, and conceptual class diagram. <br>
-> **[Relational Schema & Security](Relational-Schema)** – Normalized SQLite DDL, Hive persistence boundary, and local security controls. <br>
-> **[Architecture Diagram](Architecture-Diagram)** – Visual overview of the layered Flutter and dual-engine architecture. <br>
-> **[UI Wireframes & Prototypes](UI-Wireframes)** – Low- and high-fidelity screen layouts and user navigation flows.
+<details>
+
+| # | Document | Primary Focus | Status |
+| :--- | :--- | :--- | :--- |
+| **17** | **[Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** | Verifying that PaCIS v1.0 meets all functional, architectural, and offline-first requirements across both SQLite and Hive storage layer |  🟢 Complete |
+| **18** | **[Test Playbooks & End-User Manual](Test-Playbooks-and-End-User-Manual)** |  |  🟢 Complete |
+
+</details>
 
 
----
-
-
+----
 
 
 ## Core Architectural Pillars
