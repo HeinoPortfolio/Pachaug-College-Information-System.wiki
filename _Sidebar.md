@@ -4,7 +4,7 @@
 <details>
 <summary><strong>PaCIS Documentation</strong></summary>
 
-> **[Home](Home)** <br>
+ **[Home](Home)** <br>
 > **[1. Feasibility Study](Feasibility-Study)** <br>
 > **[2. Business Case](Business-Case%3A-Pachaug-College-Information-System)** <br>
 > **[3. Project Charter](Project-Charter)** <br>
