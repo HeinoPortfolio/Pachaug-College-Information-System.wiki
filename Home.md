@@ -19,11 +19,12 @@ This repository follows a structured, sequential documentation pipeline before w
 | **03** | **[Project Charter](Project-Charter)** | Vision, target users, constraints, and V1 scope boundaries | 🟢 Complete  |
 | **04** | **[Statement of Work (SOW)](https://github.com/HeinoPortfolio/Pachaug-College-Information-System/wiki/Statement-of-Work)** | Binding scope, WBS `1.0`–`5.0` deliverables, quality gates, and `$0.00` cost baseline | 🟢 Complete |
 | **05** | **[Stakeholder Register](Stakeholder-Register)** | Primary student actor (`Leo`), institutional touchpoints (`IT Security`, `Registrar`, `Advisors`), and engagement plan | 🟢 Complete |
-| **06** | **[Operational Scenario](Operational-Scenario)** | Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
-| **07** | **[Business Requirements Document (BRD)](Business-Requirements)** | Business objectives, capabilities (`BR-01`–`BR-07`), and ROI | 🟢 Complete |
-| **08** | **[Software Requirements Specification (SRS)](Software-Requirements-Specification)** | Technical functional (`FR`) and non-functional (`NFR`) specs | 🟢 Complete|
-| **09** | **[System Architecture & Data Design (SDD)](System-Architecture-and-Data-Design)** | Layered Flutter architecture, SQLite ERD, and Hive schemas | 🟢 Complete |
-| **10** | **[Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** | Unit/widget/integration strategy mapped to requirements | 🟢 Complete |
+| **06** | **[Project Management Plan](Project-Management-Plan)** | Hybrid SDLC governance, solo ownership roles (`$0.00` baseline), and 14-day build & QA sprint schedule | 🟢 Complete |
+| **07** | **[Operational Scenario](Operational-Scenario)** | Real-world user narrative (*Leo's day-to-day workflow*) | 🟢 Complete |
+| **08** | **[Business Requirements Document (BRD)](Business-Requirements)** | Business objectives, capabilities (`BR-01`–`BR-07`), and ROI | 🟢 Complete |
+| **09** | **[Software Requirements Specification (SRS)](Software-Requirements-Specification)** | Technical functional (`FR`) and non-functional (`NFR`) specs | 🟢 Complete|
+| **10** | **[System Architecture & Data Design (SDD)](System-Architecture-and-Data-Design)** | Layered Flutter architecture, SQLite ERD, and Hive schemas | 🟢 Complete |
+| **11** | **[Test Plan & Traceability Matrix](Test-Plan-and-Traceability-Matrix)** | Unit/widget/integration strategy mapped to requirements | 🟢 Complete |
 
 ----
 
