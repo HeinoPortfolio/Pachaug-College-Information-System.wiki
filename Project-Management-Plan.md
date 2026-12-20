@@ -76,8 +76,29 @@ The **14-day build and verification sprint** translates the baselined design art
 
 </details>
 
+-------------
 
 
+
+
+## 3. Quality Control, Risk Monitoring & Closure Gates
+
+### 3.1 Sprint Checkpoints & Risk Triggers
+* **Daily Build Gate:** Every daily commit must pass `dart analyze --fatal-infos` and existing `flutter_test` suites before advancing to the next WBS task (`NFR-04`).
+* **Mid-Sprint Checkpoint (Day 7):** Confirms complete SQLite/Hive CRUD, parent-child date boundaries (`BR-03`), and cascading course cleanup (`RSK-01`, `TC-01`–`TC-16`) prior to building OS bridges.
+* **Pre-Release Freeze (Day 13):** Locks feature code and runs end-to-end Airplane Mode verification (`NFR-01`), SHA-256 backup rollback tests (`RSK-02`), and 500+ record query benchmarks (`NFR-02`, `TC-25`).
+
+### 3.2 Release Closure Criteria (`v1.0`)
+* **100% Test Case Pass Rate:** All 27 test cases (`TC-01`–`TC-27`) pass with **zero open Critical or High defects** ([Test Plan & Traceability Matrix (`PACIS-QA-001`)](Test-Plan-and-Traceability-Matrix)).
+* **Coverage & Performance Compliance:** Automated line coverage reaches `≥ 80%` (`NFR-05`), cold start executes in `≤ 1.5s`, and deadline/keyword searches complete in `≤ 100ms` (`NFR-02`).
+* **Budget & Scope Integrity:** Delivery adheres strictly to the **$0.00** operational cost baseline and offline-first sandbox boundaries ([Statement of Work (`PACIS-SOW-001`)](Statement-of-Work)).
+
+---
+
+[← Back to Stakeholder Register](Stakeholder-Register)  
+[← Back to Statement of Work](Statement-of-Work)  
+[← Back to Wiki Home](Home)  
+[← Back to Code Repository](https://github.com/HeinoPortfolio/PaCIS-code)
 
 
 
