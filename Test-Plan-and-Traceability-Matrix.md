@@ -8,7 +8,7 @@
 **Status:** Phase 07 – Quality Assurance & Verification <br>
 **Author / QA Lead:** Matthew Heino 
 
-**Upstream Inputs:** [Business Requirements (`PACIS-BRD-001`)](Business-Requirements) | [Software Requirements (`PACIS-SRS-001`)](Software-Requirements-Specification) | [Use Case Catalog (`PACIS-UC-001`)](Use-Case-Catalog) | [System Architecture & Data Design (`PACIS-SDD-001`)](System-Architecture-and-Data-Design) | [Relational Schema (`PACIS-DB-001`)](Relational-Schema) | [UI Wireframes (`PACIS-UI-001`)](UI-Wireframes)
+**Upstream Inputs:** [Statement of Work (`PACIS-SOW-001`)](Statement-of-Work) [Business Requirements (`PACIS-BRD-001`)](Business-Requirements) | [Software Requirements (`PACIS-SRS-001`)](Software-Requirements-Specification) | [Use Case Catalog (`PACIS-UC-001`)](Use-Case-Catalog) | [System Architecture & Data Design (`PACIS-SDD-001`)](System-Architecture-and-Data-Design) | [Relational Schema (`PACIS-DB-001`)](Relational-Schema) | [UI Wireframes (`PACIS-UI-001`)](UI-Wireframes)
 
 **Document Purpose:** This document defines the verification approach, testing scope, entry/exit criteria, and bidirectional traceability matrix validating that PaCIS v1.0 fulfills all functional, architectural, and offline-first requirements across SQLite and Hive persistence layers.
 
