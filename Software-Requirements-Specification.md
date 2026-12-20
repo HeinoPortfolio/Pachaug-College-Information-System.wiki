@@ -7,7 +7,7 @@
 **Effective Date:** November 28, 2026  
 **Status:** Phase 05 – Completed & Baselined
 **Author / Systems Engineer:** Matthew Heino  
-**Upstream Inputs:** [Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario) | [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)  
+**Upstream Inputs:** [Operational Scenario (`PACIS-OPS-001`)](Operational-Scenario) | [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter)  | [Statement of Work (`PACIS-SOW-001`)](Statement-of-Work)
 **Downstream Documents:** [System Architecture & Data Design (`PACIS-SDD-001`)](System-Architecture-and-Data-Design) | [Test Plan & Traceability Matrix (`PACIS-QA-001`)](Test-Plan-and-Traceability-Matrix)  
 
 **Document Purpose:** This Software Requirements Specification defines the complete functional (`FR`) and non-functional (`NFR`) requirements for PaCIS v1.0, establishing functional parity with the legacy baseline while enforcing dual-engine local persistence (SQLite + Hive) and 100% offline execution.
