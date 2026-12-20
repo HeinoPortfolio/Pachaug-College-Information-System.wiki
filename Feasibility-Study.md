@@ -10,7 +10,7 @@
 **Status:** Phase 01 – Completed & Baselined <br>
 **Author / Systems Analyst:** Matthew Heino <br>
 **Upstream Inputs:** Legacy Baseline Evaluation | Student Operational Pain Points <br>
-**Downstream Documents:** [Business Case(`PACIS-BCASE-001`)](Business-Case%3A-Pachaug-College-Information-System) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter) | [Operational Scenario(`PACIS-OPS-001`)](Operational-Scenario) | [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) <br>
+**Downstream Documents:** [Business Case(`PACIS-BCASE-001`)](Business-Case%3A-Pachaug-College-Information-System) | [Project Charter (`PACIS-CHARTER-001`)](Project-Charter) | [Statement of Work (`PACIS-SOW-001`)](Statement-of-Work)| [Operational Scenario(`PACIS-OPS-001`)](Operational-Scenario) | [Business Requirements Document (`PACIS-BRD-001`)](Business-Requirements) <br>
 
 -----
 
