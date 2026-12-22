@@ -1,8 +1,5 @@
 <img src="https://github.com/HeinoPortfolio/Pachaug-College-Information-System/blob/main/Resources/Images/Banner.png" alt="Pachaug College Information System Banner" width="100%">
 
-
-<img src="https://github.com" alt="Pachaug College Information System Banner" width="100%">
-
 **[Home](Home)** <br>
 
 ---
